@@ -252,7 +252,6 @@ const DAP_DIMENSIONS = [
   {
     id: "DAP-1",
     num: 1,
-    uri: "http://hector.org/vocab/dap/DAP-1",
     badgeColor: "badge-primary",
     titleDe:
       "Dimension 1 von 5: Materielle Spuren und Merkmale (Ausgangsbefund am Objekt)",
@@ -274,7 +273,6 @@ const DAP_DIMENSIONS = [
   {
     id: "DAP-2",
     num: 2,
-    uri: "http://hector.org/vocab/dap/DAP-2",
     badgeColor: "badge-secondary",
     titleDe: "Dimension 2 von 5: Aufnahmeprozess und Erfassungsumfang",
     titleEn: "Dimension 2 of 5: Acquisition Process and Coverage",
@@ -294,7 +292,6 @@ const DAP_DIMENSIONS = [
   {
     id: "DAP-3",
     num: 3,
-    uri: "http://hector.org/vocab/dap/DAP-3",
     badgeColor: "badge-accent",
     titleDe: "Dimension 3 von 5: Geometrie-Bearbeitung",
     titleEn: "Dimension 3 of 5: Geometry Processing",
@@ -314,7 +311,6 @@ const DAP_DIMENSIONS = [
   {
     id: "DAP-4",
     num: 4,
-    uri: "http://hector.org/vocab/dap/DAP-4",
     badgeColor: "badge-info",
     titleDe: "Dimension 4 von 5: Textur, Shader und Material",
     titleEn: "Dimension 4 of 5: Texture, Shader and Material",
@@ -334,7 +330,6 @@ const DAP_DIMENSIONS = [
   {
     id: "DAP-5",
     num: 5,
-    uri: "http://hector.org/vocab/dap/DAP-5",
     badgeColor: "badge-success",
     titleDe: "Dimension 5 von 5: Abbildungsbilanz",
     titleEn: "Dimension 5 of 5: Representation Balance",
@@ -464,7 +459,6 @@ const syncToConsistsOf = () => {
           methods: val,
           "methods#lang": entryLang,
           "methods#preferred": Boolean(entry.preferred),
-          "methods#termUID": dim.uri,
         });
       }
     });

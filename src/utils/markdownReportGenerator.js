@@ -684,7 +684,6 @@ export function generateMarkdownReport(allData = {}, locale = "de") {
       question: isDe
         ? "Welche materielle Evidenz seiner Geschichte trägt das Objekt (Beschädigungen, Bearbeitungs- und Gebrauchsspuren, Restaurierungen)?"
         : "What material evidence of its history does the asset carry?",
-      uri: "http://hector.org/vocab/dap/DAP-1",
     },
     {
       id: "DAP-2",
@@ -697,7 +696,6 @@ export function generateMarkdownReport(allData = {}, locale = "de") {
       question: isDe
         ? "Was wurde erfasst, was nicht, und warum? (Standflächen, Hohlräume, Sensorauflösung, optische Grenzen)."
         : "What physical areas were captured, what was omitted, and why?",
-      uri: "http://hector.org/vocab/dap/DAP-2",
     },
     {
       id: "DAP-3",
@@ -710,7 +708,6 @@ export function generateMarkdownReport(allData = {}, locale = "de") {
       question: isDe
         ? "Welche Eingriffe gab es an der Form (Rauschfilterung, Löcherschließung, Dezimierung, Glättung)?"
         : "What interventions altered the 3D geometry?",
-      uri: "http://hector.org/vocab/dap/DAP-3",
     },
     {
       id: "DAP-4",
@@ -723,7 +720,6 @@ export function generateMarkdownReport(allData = {}, locale = "de") {
       question: isDe
         ? "Welche Eingriffe gab es an der Oberfläche (Delighting, ColorChecker-Kalibrierung, PBR-Shader, Normal-Maps)?"
         : "What interventions were performed on texture, lighting and color?",
-      uri: "http://hector.org/vocab/dap/DAP-4",
     },
     {
       id: "DAP-5",
@@ -734,7 +730,6 @@ export function generateMarkdownReport(allData = {}, locale = "de") {
       question: isDe
         ? "Warum wurde so entschieden (London Charter Prinzip 4, Sevilla-Prinzipien, minimale Intervention)?"
         : "What methodological principles justified the interventions?",
-      uri: "http://hector.org/vocab/dap/DAP-5",
     },
     {
       id: "DAP-6",
@@ -745,7 +740,6 @@ export function generateMarkdownReport(allData = {}, locale = "de") {
       question: isDe
         ? "Was ist aus den Spuren und Merkmalen aus DAP-1 im Endprodukt geworden: erhalten, verändert, verloren oder nicht erfasst?"
         : "What became of the material traces from DAP-1 in the final 3D asset?",
-      uri: "http://hector.org/vocab/dap/DAP-6",
     },
   ];
 

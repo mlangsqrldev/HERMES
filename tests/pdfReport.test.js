@@ -74,16 +74,14 @@ describe("PDF Report (generatePdfReport)", () => {
             {
               isDap: true,
               dapId: "DAP-1",
-              hadSpecificPurpose: "Dimension 1 von 5 (DAP-1)",
+              hadSpecificPurpose: "Digital Authenticity Profile, Dimension 1 von 5 (DAP-1)",
               methods: "Feine Rissbildung und Bestossungen dokumentiert.",
-              "methods#termUID": "http://hector.org/vocab/dap/DAP-1",
             },
             {
               isDap: true,
               dapId: "DAP-5",
-              hadSpecificPurpose: "Dimension 5 von 5 (DAP-5)",
+              hadSpecificPurpose: "Digital Authenticity Profile, Dimension 5 von 5 (DAP-5)",
               methods: "Alle sichtbaren Spuren massstabsgetreu abgebildet.",
-              "methods#termUID": "http://hector.org/vocab/dap/DAP-5",
             },
           ],
         },

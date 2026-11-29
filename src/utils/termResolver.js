@@ -322,35 +322,35 @@ export const HECTOR_VOCABULARY_INDEX = {
     label: "Late Antiquity",
   },
 
-  // 4. DAP 6 Dimensions (HECTOR DAP Vocabulary)
+  // 4. DAP Dimensions (textual labels only — no external URI namespace)
   "dap-1": {
-    uri: "http://hector.org/vocab/dap/DAP-1",
-    namespace: "http://hector.org/vocab/dap/",
+    uri: "",
+    namespace: "",
     label: "DAP-1: Materielle Spuren & Merkmale",
   },
   "dap-2": {
-    uri: "http://hector.org/vocab/dap/DAP-2",
-    namespace: "http://hector.org/vocab/dap/",
+    uri: "",
+    namespace: "",
     label: "DAP-2: Aufnahmeprozess & Erfassungsumfang",
   },
   "dap-3": {
-    uri: "http://hector.org/vocab/dap/DAP-3",
-    namespace: "http://hector.org/vocab/dap/",
+    uri: "",
+    namespace: "",
     label: "DAP-3: Geometrie-Bearbeitung",
   },
   "dap-4": {
-    uri: "http://hector.org/vocab/dap/DAP-4",
-    namespace: "http://hector.org/vocab/dap/",
+    uri: "",
+    namespace: "",
     label: "DAP-4: Textur, Shader & Material",
   },
   "dap-5": {
-    uri: "http://hector.org/vocab/dap/DAP-5",
-    namespace: "http://hector.org/vocab/dap/",
+    uri: "",
+    namespace: "",
     label: "DAP-5: Wissenschaftliche Begründung",
   },
   "dap-6": {
-    uri: "http://hector.org/vocab/dap/DAP-6",
-    namespace: "http://hector.org/vocab/dap/",
+    uri: "",
+    namespace: "",
     label: "DAP-6: Abbildungsbilanz",
   },
 

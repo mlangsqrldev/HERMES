@@ -41,18 +41,18 @@ In **Step 4 (Activities)**, each digitization campaign is structured into five c
 
 Each DAP dimension is entered as a dedicated free-text statement guided by a concrete scholarly prompt and exported as a standards-compliant CARARE `<consistsOf>` block:
 
-| Dimension | Focus | Vocabulary URI |
-| :--- | :--- | :--- |
-| **DAP-1** | **Original Physical State** — material traces, damage, losses, historic restorations | `http://hector.org/vocab/dap/DAP-1` |
-| **DAP-2** | **Capture Scope & Omissions** — covered areas, uncaptured/occluded zones, conservation constraints | `http://hector.org/vocab/dap/DAP-2` |
-| **DAP-3** | **Geometry Processing & Modeling** — hole filling, smoothing, hypothetical reconstructions/simulations | `http://hector.org/vocab/dap/DAP-3` |
-| **DAP-4** | **Texture, Color & Surface Material** — color calibration, normal maps, visual distinction of simulated parts | `http://hector.org/vocab/dap/DAP-4` |
-| **DAP-5** | **Representational Balance** — research questions the 3D model supports and methodological limits | `http://hector.org/vocab/dap/DAP-5` |
+| Dimension | Focus |
+| :--- | :--- |
+| **DAP-1** | **Original Physical State** — material traces, damage, losses, historic restorations |
+| **DAP-2** | **Capture Scope & Omissions** — covered areas, uncaptured/occluded zones, conservation constraints |
+| **DAP-3** | **Geometry Processing & Modeling** — hole filling, smoothing, hypothetical reconstructions/simulations |
+| **DAP-4** | **Texture, Color & Surface Material** — color calibration, normal maps, visual distinction of simulated parts |
+| **DAP-5** | **Representational Balance** — research questions the 3D model supports and methodological limits |
 
 ### CARARE XML Serialization
 ```xml
 <consistsOf>
-  <hadSpecificPurpose lang="de">Digital Authenticity Profile, Dimension 1 von 5: Ausgangsbefund am Objekt (http://hector.org/vocab/dap/DAP-1)</hadSpecificPurpose>
+  <hadSpecificPurpose lang="de">Digital Authenticity Profile, Dimension 1 von 5: Materielle Spuren und Merkmale (Ausgangsbefund am Objekt)</hadSpecificPurpose>
   <methods lang="de">An der linken Körperseite befindet sich eine Kriegsbeschädigung...</methods>
 </consistsOf>
 ```

@@ -6996,6 +6996,41 @@ const buildXmlString = (
       );
     }
 
+    // Enforce CARARE 2.0.6 XSD maxOccurs="1" for non-repeatable text elements
+    // (merge multiple language variants into a single element so no text is lost)
+    const singleOccurrenceTags = new Set([
+      "conditionAssessment",
+      "hasGeneralPurpose",
+      "hadSpecificPurpose",
+    ]);
+    if (node.children.length > 1) {
+      const seenSingle = new Map();
+      const deduped = [];
+      for (const child of node.children) {
+        if (!singleOccurrenceTags.has(child.name)) {
+          deduped.push(child);
+          continue;
+        }
+        const childText = String(child.text || "").trim();
+        if (!seenSingle.has(child.name)) {
+          seenSingle.set(child.name, child);
+          deduped.push(child);
+        } else if (childText) {
+          const primary = seenSingle.get(child.name);
+          const primaryText = String(primary.text || "").trim();
+          const childLang = String(child.attributes?.lang || "").trim().toUpperCase();
+          if (!primaryText) {
+            primary.text = childText;
+            if (child.attributes?.lang) primary.attributes.lang = child.attributes.lang;
+          } else if (!primaryText.includes(childText)) {
+            const prefix = childLang ? `[${childLang}] ` : "";
+            primary.text = `${primaryText}\n\n${prefix}${childText}`;
+          }
+        }
+      }
+      node.children = deduped;
+    }
+
     node.children.forEach((c) => cleanAndValidateNode(c, node.name, node));
   };
 
@@ -7335,6 +7370,7 @@ const buildXmlString = (
         (c.dapId === "DAP-1" ||
           String(c["methods#termUID"] || "").endsWith("/DAP-1") ||
           String(c.hadSpecificPurpose || "").includes("Dimension 1 von 5") ||
+          String(c.hadSpecificPurpose || "").includes("Dimension 1 of 5") ||
           String(c.hadSpecificPurpose || "").includes("DAP-1")),
     );
 
@@ -7358,6 +7394,7 @@ const buildXmlString = (
         (c.dapId === "DAP-5" ||
           String(c["methods#termUID"] || "").endsWith("/DAP-5") ||
           String(c.hadSpecificPurpose || "").includes("Dimension 5 von 5") ||
+          String(c.hadSpecificPurpose || "").includes("Dimension 5 of 5") ||
           String(c.hadSpecificPurpose || "").includes("DAP-5") ||
           String(c.hadSpecificPurpose || "").includes("DAP-6")),
     );

@@ -1101,7 +1101,7 @@
             "startDate": "2021-03-10",
             "endDate": "2021-03-12",
             "methods": [
-              "DAP-1 Materielle Spuren & Merkmale (http://hector.org/vocab/dap/DAP-1)"
+              "DAP-1 Materielle Spuren & Merkmale"
             ],
             "techniques": [
               "Beschädigungen: Bestoßungen an Lippe und Fuß; Rissbildung am Gefäßkörper; antike Drehspuren; Brand- und Rußspuren ritueller Nutzung; moderne Restaurierungskittungen am Hals."
@@ -1117,7 +1117,7 @@
             "startDate": "2021-03-10",
             "endDate": "2021-03-12",
             "methods": [
-              "DAP-2 Aufnahmeprozess & Erfassungsumfang (http://hector.org/vocab/dap/DAP-2)"
+              "DAP-2 Aufnahmeprozess & Erfassungsumfang"
             ],
             "techniques": [
               "Vollständige 360°-Rundumerfassung der Sichtflächen; Standfläche/Sockelunterseite ausgespart (Standsicherheit); Hohlraum innen optisch abgeschattet; Berührungslose Erfassung ohne Marker auf Objekt; Streifenlichtscan (SLS) 0.05 mm."
@@ -1134,7 +1134,7 @@
             "startDate": "2021-03-15",
             "endDate": "2021-06-30",
             "methods": [
-              "DAP-3 Geometrie-Bearbeitung (http://hector.org/vocab/dap/DAP-3)"
+              "DAP-3 Geometrie-Bearbeitung"
             ],
             "techniques": [
               "Konservative Rauschbereinigung ohne Kantenverrundung; Planare Schließung der verdeckten Standfläche; Keine spekulative Rekonstruktion an Fehlstellen; Dezimation / Retopologie für Web-3D (Low-Poly LOD); Master-Mesh (Archival Master) gesichert."
@@ -1151,7 +1151,7 @@
             "startDate": "2021-03-15",
             "endDate": "2021-06-30",
             "methods": [
-              "DAP-4 Textur, Shader & Material (http://hector.org/vocab/dap/DAP-4)"
+              "DAP-4 Textur, Shader & Material"
             ],
             "techniques": [
               "Delighting: Blitzschatten & Glanzlichter rechnerisch neutralisiert; Farbecht kalibriert nach ColorChecker (Delta E < 2.0); PBR-Materialmaps: Albedo, Roughness und Normal Map; Normal-Map-Bake zur Detailübertragung auf Low-Poly."
@@ -1167,7 +1167,7 @@
             "startDate": "2021-03-10",
             "endDate": "2021-06-30",
             "methods": [
-              "DAP-5 Wissenschaftliche Begründung (http://hector.org/vocab/dap/DAP-5)"
+              "DAP-5 Wissenschaftliche Begründung"
             ],
             "techniques": [
               "London Charter Prinzip 4: Transparenz aller Modellierungsentscheidungen; Sevilla-Prinzip 7: Klare visuelle Unterscheidung zwischen Evidenz und Rekonstruktion; Konservatorisches Minimalinventionsprinzip (keine historische Fiktion); Wissenschaftlicher Zweck: Digitale Schadenskartierung und Lesbarkeit."
@@ -1180,7 +1180,7 @@
             "startDate": "2021-03-10",
             "endDate": "2021-06-30",
             "methods": [
-              "DAP-6 Abbildungsbilanz (http://hector.org/vocab/dap/DAP-6)"
+              "DAP-6 Abbildungsbilanz"
             ],
             "techniques": [
               "Erhalten: Relief, Werkzeugspuren und Risse treu abgebildet. Verändert: Glanzgrad und Patina durch PBR-Shader angenähert. Nicht erfasst: Wandabgewandte Rückseite und Standfläche blieben ausgespart. Kernaussage: Grenzen der Transformation transparent dokumentiert; hohe wissenschaftliche Validität."
@@ -1343,7 +1343,7 @@
             "startDate": "2021-03-10",
             "endDate": "2021-03-12",
             "methods": [
-              "DAP-1 Materielle Spuren & Merkmale (http://hector.org/vocab/dap/DAP-1)"
+              "DAP-1 Materielle Spuren & Merkmale"
             ],
             "techniques": [
               "Beschädigungen: Bestoßungen an Lippe und Fuß; Rissbildung am Gefäßkörper; antike Drehspuren; Brand- und Rußspuren ritueller Nutzung; moderne Restaurierungskittungen am Hals."
@@ -1359,7 +1359,7 @@
             "startDate": "2021-03-10",
             "endDate": "2021-03-12",
             "methods": [
-              "DAP-2 Aufnahmeprozess & Erfassungsumfang (http://hector.org/vocab/dap/DAP-2)"
+              "DAP-2 Aufnahmeprozess & Erfassungsumfang"
             ],
             "techniques": [
               "Vollständige 360°-Rundumerfassung der Sichtflächen; Standfläche/Sockelunterseite ausgespart (Standsicherheit); Hohlraum innen optisch abgeschattet; Berührungslose Erfassung ohne Marker auf Objekt; Streifenlichtscan (SLS) 0.05 mm."
@@ -1376,7 +1376,7 @@
             "startDate": "2021-03-15",
             "endDate": "2021-06-30",
             "methods": [
-              "DAP-3 Geometrie-Bearbeitung (http://hector.org/vocab/dap/DAP-3)"
+              "DAP-3 Geometrie-Bearbeitung"
             ],
             "techniques": [
               "Konservative Rauschbereinigung ohne Kantenverrundung; Planare Schließung der verdeckten Standfläche; Keine spekulative Rekonstruktion an Fehlstellen; Dezimation / Retopologie für Web-3D (Low-Poly LOD); Master-Mesh (Archival Master) gesichert."
@@ -1393,7 +1393,7 @@
             "startDate": "2021-03-15",
             "endDate": "2021-06-30",
             "methods": [
-              "DAP-4 Textur, Shader & Material (http://hector.org/vocab/dap/DAP-4)"
+              "DAP-4 Textur, Shader & Material"
             ],
             "techniques": [
               "Delighting: Blitzschatten & Glanzlichter rechnerisch neutralisiert; Farbecht kalibriert nach ColorChecker (Delta E < 2.0); PBR-Materialmaps: Albedo, Roughness und Normal Map; Normal-Map-Bake zur Detailübertragung auf Low-Poly."
@@ -1409,7 +1409,7 @@
             "startDate": "2021-03-10",
             "endDate": "2021-06-30",
             "methods": [
-              "DAP-5 Wissenschaftliche Begründung (http://hector.org/vocab/dap/DAP-5)"
+              "DAP-5 Wissenschaftliche Begründung"
             ],
             "techniques": [
               "London Charter Prinzip 4: Transparenz aller Modellierungsentscheidungen; Sevilla-Prinzip 7: Klare visuelle Unterscheidung zwischen Evidenz und Rekonstruktion; Konservatorisches Minimalinventionsprinzip (keine historische Fiktion); Wissenschaftlicher Zweck: Digitale Schadenskartierung und Lesbarkeit."
@@ -1422,7 +1422,7 @@
             "startDate": "2021-03-10",
             "endDate": "2021-06-30",
             "methods": [
-              "DAP-6 Abbildungsbilanz (http://hector.org/vocab/dap/DAP-6)"
+              "DAP-6 Abbildungsbilanz"
             ],
             "techniques": [
               "Erhalten: Relief, Werkzeugspuren und Risse treu abgebildet. Verändert: Glanzgrad und Patina durch PBR-Shader angenähert. Nicht erfasst: Wandabgewandte Rückseite und Standfläche blieben ausgespart. Kernaussage: Grenzen der Transformation transparent dokumentiert; hohe wissenschaftliche Validität."
