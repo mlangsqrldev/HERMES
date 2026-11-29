@@ -56,3 +56,5 @@ Each DAP dimension is entered as a dedicated free-text statement guided by a con
   <methods lang="de">An der linken Körperseite befindet sich eine Kriegsbeschädigung...</methods>
 </consistsOf>
 ```
+
+> **Why only DAP-1 and DAP-5 are additionally mapped to `<assessments>`:** All five DAP dimensions are stored in full under `<consistsOf>`. In CARARE 2.0.6, `<assessments>` is specifically intended for evaluative judgements — **DAP-1** (pre-capture physical state assessment) and **DAP-5** (post-capture representational balance). **DAP-2, DAP-3, and DAP-4** document acquisition and processing steps (capture, geometry, texture/shaders) and therefore remain exclusively in `<consistsOf>`.

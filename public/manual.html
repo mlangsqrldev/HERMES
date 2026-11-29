@@ -2174,6 +2174,17 @@
           </span>
         </p>
 
+        <div class="callout callout-info" style="margin-bottom:1rem;">
+          <p class="lang-de" style="margin:0;">
+            <strong>Warum werden im CARARE-XML nur DAP-1 und DAP-5 zusätzlich nach <code>&lt;assessments&gt;</code> übertragen?</strong>
+            Alle fünf DAP-Dimensionen werden vollständig unter <code>&lt;consistsOf&gt;</code> gespeichert. Das CARARE-Element <code>&lt;assessments&gt;</code> ist im Schema jedoch gezielt für <em>fachliche Bewertungen und Beurteilungen</em> vorgesehen: <strong>DAP-1 (Ausgangsbefund)</strong> dokumentiert die Befundbewertung vor der Erfassung, <strong>DAP-5 (Abbildungsbilanz)</strong> die abschließende Bewertung der Aussagekraft und Grenzen des 3D-Modells. <strong>DAP-2, DAP-3 und DAP-4</strong> beschreiben dagegen Prozess- und Bearbeitungsschritte (Aufnahme, Geometrie, Textur/Shader) und verbleiben daher semantisch sauber ausschließlich in <code>&lt;consistsOf&gt;</code>.
+          </p>
+          <p class="lang-en" style="margin:0;">
+            <strong>Why are only DAP-1 and DAP-5 additionally mapped to <code>&lt;assessments&gt;</code> in CARARE XML?</strong>
+            All five DAP dimensions are stored in full under <code>&lt;consistsOf&gt;</code>. In the CARARE 2.0.6 schema, however, <code>&lt;assessments&gt;</code> is specifically reserved for <em>scholarly evaluations and condition/quality assessments</em>: <strong>DAP-1 (Original Physical State)</strong> records the pre-capture physical assessment, and <strong>DAP-5 (Representation Balance)</strong> records the final evaluation of the 3D model's scholarly validity and limits. By contrast, <strong>DAP-2, DAP-3, and DAP-4</strong> document acquisition and processing workflows (capture, geometry, texture/shaders) and therefore remain semantically scoped to <code>&lt;consistsOf&gt;</code>.
+          </p>
+        </div>
+
         <!-- 5-Dimension DAP Pipeline SVG -->
         <div class="diagram-box">
           <svg viewBox="0 0 920 132" width="100%" style="max-width:920px;display:block;margin:0 auto;" role="img" aria-label="5-Dimension DAP Transformation Pipeline">
