@@ -99,11 +99,19 @@ For platform-specific native prerequisites (`libwebkit2gtk-4.1-dev`, Xcode Comma
 
 <p align="left">
   <a href="https://www.bcdh.uni-bonn.de/">
-    <img src="public/bcdh-logo.png" alt="Bonn Center for Digital Humanities (BCDH)" height="68" />
+    <img src="public/bcdh-logo.png" alt="Bonn Center for Digital Humanities (BCDH)" height="52" />
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.smb.museum/">
+    <img src="public/spk-smb-logo.png" alt="Staatliche Museen zu Berlin – Preußischer Kulturbesitz (SPK)" height="52" />
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.dfg.de/en">
+    <img src="public/dfg-logo.webp" alt="Funded by Deutsche Forschungsgemeinschaft (DFG)" height="52" />
   </a>
 </p>
 
-**HERMES** is developed at the **[Bonn Center for Digital Humanities (BCDH)](https://www.bcdh.uni-bonn.de/)**, University of Bonn.
+**HERMES** is jointly developed by the **[Bonn Center for Digital Humanities (BCDH)](https://www.bcdh.uni-bonn.de/)** (University of Bonn) and the **[Staatliche Museen zu Berlin – Preußischer Kulturbesitz (SMB / SPK)](https://www.smb.museum/)**.
 
 This project is funded by the **Deutsche Forschungsgemeinschaft (DFG, German Research Foundation)** within the **[NFDI4Objects](https://www.nfdi4objects.net/)** consortium (*National Research Data Infrastructure for the Material Remains of Human History*).
 
