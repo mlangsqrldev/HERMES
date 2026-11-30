@@ -1,12 +1,16 @@
 # HERMES — Heritage Metadata Entry System
 
 <p align="left">
-  <img src="images/bcdh-logo.png" alt="Bonn Center for Digital Humanities (BCDH)" height="58" />
+  <img src="images/bcdh-logo.png" alt="Bonn Center for Digital Humanities (BCDH)" height="52" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="images/spk-smb-logo.png" alt="Staatliche Museen zu Berlin – Preußischer Kulturbesitz (SPK)" height="52" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="images/dfg-logo.webp" alt="Funded by Deutsche Forschungsgemeinschaft (DFG)" height="52" />
 </p>
 
 Welcome to the **HERMES** project wiki!
 
-**HERMES** (*Heritage Metadata Entry System*) is a bilingual (**German / English**) desktop and web application developed at the **[Bonn Center for Digital Humanities (BCDH)](https://www.bcdh.uni-bonn.de/), University of Bonn**, funded by the **Deutsche Forschungsgemeinschaft (DFG, German Research Foundation)** within the **[NFDI4Objects](https://www.nfdi4objects.net/)** consortium (*National Research Data Infrastructure for the Material Remains of Human History*).
+**HERMES** (*Heritage Metadata Entry System*) is a bilingual (**German / English**) desktop and web application jointly developed by the **[Bonn Center for Digital Humanities (BCDH)](https://www.bcdh.uni-bonn.de/)** (University of Bonn) and the **[Staatliche Museen zu Berlin – Preußischer Kulturbesitz (SMB / SPK)](https://www.smb.museum/)**, funded by the **Deutsche Forschungsgemeinschaft (DFG, German Research Foundation)** within the **[NFDI4Objects](https://www.nfdi4objects.net/)** consortium (*National Research Data Infrastructure for the Material Remains of Human History*).
 
 It enables museums, archaeologists, and 3D digitization teams to create, validate, link, and archive standards-compliant **CARARE 2.0.6** (CIDOC-CRM / Europeana 3D) metadata, **Digital Authenticity Profiles (DAP)**, **BagIt (RFC 8493)** archival packages, scholarly **PDF reports**, and optional **BonnData / Dataverse** submissions (built as an adaptable repository extension template).
 
@@ -57,5 +61,5 @@ flowchart LR
 
 ## Funding & Institutional Support
 
-Developed at the **[Bonn Center for Digital Humanities (BCDH)](https://www.bcdh.uni-bonn.de/)**, University of Bonn.
+Jointly developed by the **[Bonn Center for Digital Humanities (BCDH)](https://www.bcdh.uni-bonn.de/)** (University of Bonn) and the **[Staatliche Museen zu Berlin – Preußischer Kulturbesitz (SMB / SPK)](https://www.smb.museum/)**.
 Funded by the **Deutsche Forschungsgemeinschaft (DFG, German Research Foundation)** as part of the **[NFDI4Objects](https://www.nfdi4objects.net/)** consortium (*National Research Data Infrastructure for the Material Remains of Human History*).

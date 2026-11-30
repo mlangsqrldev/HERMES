@@ -30,7 +30,7 @@
 
 ## Overview
 
-**HERMES** (*Heritage Metadata Entry System*) is a bilingual (**German / English**) desktop and web application developed at the **Bonn Center for Digital Humanities (BCDH), University of Bonn**. It guides museums, archaeologists, and 3D digitization teams through creating, validating, linking, and archiving scholarly **CARARE 2.0.6** (CIDOC-CRM / Europeana 3D) metadata — without requiring XML expertise.
+**HERMES** (*Heritage Metadata Entry System*) is a bilingual (**German / English**) desktop and web application jointly developed by the **Bonn Center for Digital Humanities (BCDH, University of Bonn)** and the **Staatliche Museen zu Berlin – Preußischer Kulturbesitz (SPK)**. It guides museums, archaeologists, and 3D digitization teams through creating, validating, linking, and archiving scholarly **CARARE 2.0.6** (CIDOC-CRM / Europeana 3D) metadata — without requiring XML expertise.
 
 ### Why HERMES?
 
