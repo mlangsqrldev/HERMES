@@ -35,6 +35,9 @@ When a user picks a suggestion from any vocabulary autocomplete, HERMES stores b
 - **Free text** → exported cleanly as plain text without inventing fake URIs.
 - **Offline mode** → if an API endpoint is unreachable (e.g. during fieldwork), HERMES seamlessly falls back to bundled bilingual dictionaries (`src/utils/hector3dVocab.js`, `src/utils/termResolver.js`) and local "Recently used" history.
 
+### Using or Extending HECTOR for Your Project
+If you would like to use **HECTOR** / **HECTOR 3D Documentation** for your own collection or project (or need additional domain terms), please contact the **[Bonn Center for Digital Humanities (BCDH)](https://www.bcdh.uni-bonn.de/)** (`bcdh@uni-bonn.de`) — we will be happy to discuss the best workflow together.
+
 ### Adapting HERMES to Your Own SKOS / Skosmos Vocabularies
 Institutions can point HERMES to their own Skosmos servers (e.g., **iDAI.vocab**, **DANTE**, **Getty AAT**, or domain-specific SKOS endpoints):
 1. **Skosmos REST endpoints:** `SkosmosAutocomplete.vue`, `HectorMonumentTypeInput.vue`, `HectorMaterialInput.vue`, and `HectorKeywordInput.vue` consume standard Skosmos REST endpoints (`/rest/v1/<vocab>/search`, `topConcepts`).
