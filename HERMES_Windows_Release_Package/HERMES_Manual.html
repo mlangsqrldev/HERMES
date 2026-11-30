@@ -2448,6 +2448,46 @@
             </p>
           </div>
         </div>
+
+        <h3 class="sec-subhead">
+          <span>⚙️</span>
+          <span class="lang-de">Wie funktionieren Vokabulare im Hintergrund — und wie binde ich eigene ein?</span>
+          <span class="lang-en">How Vocabularies Work Under the Hood — and How to Plug In Your Own</span>
+        </h3>
+
+        <div class="grid-2">
+          <div class="card card-top-aegean">
+            <h3><span class="lang-de">🔗 Vom Vorschlag zum Linked-Open-Data-XML</span><span class="lang-en">🔗 From Autocomplete to Linked Open Data XML</span></h3>
+            <p>
+              <span class="lang-de">Wählen Sie einen Begriff aus einem Vorschlagsmenü, speichert HERMES Label und URI gemeinsam. Beim Export in CARARE 2.0.6 werden automatisch <code>@term</code>, <code>@namespace</code> und <code>@termUID</code> geschrieben — und beim optionalen BonnData-Export direkt in kontrollierte <code>keyword</code>- bzw. <code>topicClassification</code>-Felder überführt:</span>
+              <span class="lang-en">Selecting a suggestion stores both label and URI. On CARARE 2.0.6 export, HERMES automatically writes <code>@term</code>, <code>@namespace</code>, and <code>@termUID</code> — and maps them directly to controlled <code>keyword</code> and <code>topicClassification</code> fields in the optional BonnData exporter:</span>
+            </p>
+            <div class="code-box" style="margin-top:0.65rem;">
+              <pre><code>&lt;!-- Aus Vokabular gewählt (mit URI) --&gt;
+&lt;heritageAssetType lang="de" term="Grabrelief"
+  namespace="http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/"
+  termUID="http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_9b922858"&gt;
+  Grabrelief
+&lt;/heritageAssetType&gt;
+
+&lt;!-- Freitext (ohne URI — niemals künstliche Fake-URIs) --&gt;
+&lt;heritageAssetType lang="de"&gt;Eigener Objektbegriff&lt;/heritageAssetType&gt;</code></pre>
+            </div>
+          </div>
+
+          <div class="card card-top-emerald">
+            <h3><span class="lang-de">🧩 Eigene SKOS-Vokabulare anbinden (Template-Architektur)</span><span class="lang-en">🧩 Plugging In Custom SKOS Vocabularies (Template Architecture)</span></h3>
+            <p>
+              <span class="lang-de">Alle Vokabular-Komponenten sind modular aufgebaut und lassen sich für andere Fächer oder Institutionen (z. B. <strong>iDAI.vocab</strong>, <strong>DANTE</strong>, <strong>Getty AAT</strong> oder eigene Skosmos-Instanzen) anpassen:</span>
+              <span class="lang-en">All vocabulary widgets are modular and can be pointed to other domains or Skosmos servers (e.g., <strong>iDAI.vocab</strong>, <strong>DANTE</strong>, <strong>Getty AAT</strong>, or institutional SKOS endpoints):</span>
+            </p>
+            <ul>
+              <li><span class="lang-de"><strong>Skosmos-REST-Anbindung:</strong> <code>SkosmosAutocomplete.vue</code>, <code>HectorMonumentTypeInput.vue</code>, <code>HectorMaterialInput.vue</code> &amp; <code>HectorKeywordInput.vue</code> fragen Standard-Skosmos-REST-Endpunkte ab (<code>/rest/v1/&lt;vocab&gt;/search</code> bzw. <code>topConcepts</code>).</span><span class="lang-en"><strong>Skosmos REST widgets:</strong> <code>SkosmosAutocomplete.vue</code>, <code>HectorMonumentTypeInput.vue</code>, <code>HectorMaterialInput.vue</code> &amp; <code>HectorKeywordInput.vue</code> query standard Skosmos REST endpoints (<code>/rest/v1/&lt;vocab&gt;/search</code> and <code>topConcepts</code>).</span></li>
+              <li><span class="lang-de"><strong>3D-/IPTC-Begriffe &amp; Offline-Fallback:</strong> <code>src/utils/hector3dVocab.js</code> und <code>src/utils/termResolver.js</code> enthalten kuratierte zweisprachige Wörterbücher, sodass HERMES auch <strong>komplett offline</strong> (z. B. auf Grabung) sofort funktioniert.</span><span class="lang-en"><strong>3D/IPTC concepts &amp; offline fallback:</strong> <code>src/utils/hector3dVocab.js</code> and <code>src/utils/termResolver.js</code> bundle curated bilingual dictionaries so HERMES keeps working <strong>100% offline</strong> (e.g., on excavation).</span></li>
+              <li><span class="lang-de"><strong>Auto-Erkennung im Exporter:</strong> Neue URIs aus HECTOR, Getty AAT, Wikidata, GND, PeriodO, Pleiades oder GeoNames werden in <code>bonndataExporter.js</code> (<code>inferVocabName</code>) automatisch dem jeweiligen Vokabular zugeordnet.</span><span class="lang-en"><strong>Auto-detection in exporter:</strong> URIs from HECTOR, Getty AAT, Wikidata, GND, PeriodO, Pleiades, or GeoNames are automatically classified in <code>bonndataExporter.js</code> (<code>inferVocabName</code>).</span></li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <!-- ====================================================================

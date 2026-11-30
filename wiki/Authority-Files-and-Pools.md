@@ -16,11 +16,34 @@ HERMES integrates live cultural-heritage authority services with resilient offli
 | **Modern Places & Coordinates** | GeoNames, OpenStreetMap Nominatim & Leaflet Map | `PlaceAutocomplete.vue`, `SpatialMapPicker.vue`, `SpatialSection.vue` | Interactive coordinate picker & manual entry |
 | **Coordinate Reference Systems** | SpatialReference.org (`projjson.json`) | `DigitalResource3DMetadata.vue` | Common EPSG lookup table (`4326`, `25832`, `3857`, etc.) |
 
-> **API Settings (`ApiSettingsModal.vue`):** Configure optional credentials such as a GeoNames username or BonnData API token directly inside the app; credentials are stored locally in `localStorage` under `hermes_api_credentials`.
+> **API Settings (`ApiSettingsModal.vue`):** Configure your GeoNames username and toggle optional repository extensions (such as **BonnData / Dataverse Export**, disabled by default) under `hermes_api_credentials` in `localStorage`. The BonnData API token itself is stored in `sessionStorage` by default (with an optional local opt-in and a 🗑️ clear button).
 
 ---
 
-## 2. Central Local Entity Pools (`src/utils/sharedState.js`)
+## 2. How Controlled Vocabularies Work (XML & Custom SKOS Integration)
+
+### Controlled Selection vs. Free Text → CARARE 2.0.6 XML
+When a user picks a suggestion from any vocabulary autocomplete, HERMES stores both the human-readable label and its persistent URI. On export:
+- **Controlled term** → serialized with `@term`, `@namespace`, and `@termUID` in CARARE 2.0.6 XML (and automatically mapped to controlled `keyword` / `topicClassification` fields in `bonndataExporter.js`):
+  ```xml
+  <heritageAssetType lang="de" term="Grabrelief"
+    namespace="http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/"
+    termUID="http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_9b922858">
+    Grabrelief
+  </heritageAssetType>
+  ```
+- **Free text** → exported cleanly as plain text without inventing fake URIs.
+- **Offline mode** → if an API endpoint is unreachable (e.g. during fieldwork), HERMES seamlessly falls back to bundled bilingual dictionaries (`src/utils/hector3dVocab.js`, `src/utils/termResolver.js`) and local "Recently used" history.
+
+### Adapting HERMES to Your Own SKOS / Skosmos Vocabularies
+Institutions can point HERMES to their own Skosmos servers (e.g., **iDAI.vocab**, **DANTE**, **Getty AAT**, or domain-specific SKOS endpoints):
+1. **Skosmos REST endpoints:** `SkosmosAutocomplete.vue`, `HectorMonumentTypeInput.vue`, `HectorMaterialInput.vue`, and `HectorKeywordInput.vue` consume standard Skosmos REST endpoints (`/rest/v1/<vocab>/search`, `topConcepts`).
+2. **Offline / 3D dictionaries:** Update or extend `src/utils/hector3dVocab.js` and `src/utils/termResolver.js` for domain-specific offline terms.
+3. **Repository exporter recognition:** Add your vocabulary URI prefix to `inferVocabName()` in `src/utils/bonndataExporter.js` so repository exports label your authority automatically.
+
+---
+
+## 3. Central Local Entity Pools (`src/utils/sharedState.js`)
 
 To eliminate repetitive typing across 30+ objects, HERMES maintains five local pools shared across all modules:
 
