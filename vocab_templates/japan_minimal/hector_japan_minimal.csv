@@ -1,0 +1,36 @@
+﻿concept_id,category,prefLabel_en,prefLabel_ja,prefLabel_de,wikidata_uri,getty_aat_uri,web_ndl_uri,scopeNote_en,review_status
+jp_jomon_pottery,heritageAssetType,Jōmon pottery,縄文土器,,https://www.wikidata.org/entity/Q4390366,,https://id.ndl.go.jp/auth/ndlsh/01181074,Prehistoric cord-marked pottery of the Jōmon period,draft_for_review
+jp_yayoi_pottery,heritageAssetType,Yayoi pottery,弥生土器,,https://www.wikidata.org/entity/Q11487461,,https://id.ndl.go.jp/auth/ndlsh/01215632,Earthenware pottery of the Yayoi period,draft_for_review
+jp_haniwa,heritageAssetType,haniwa,埴輪,Haniwa,https://www.wikidata.org/entity/Q849376,http://vocab.getty.edu/aat/300047520,https://id.ndl.go.jp/auth/ndlsh/00562932,Terracotta clay figures buried with the dead in the Kofun period,draft_for_review
+jp_dogu,heritageAssetType,dogū,土偶,Dogū,https://www.wikidata.org/entity/Q602082,,https://id.ndl.go.jp/auth/ndlsh/00561563,Small humanoid and animal clay figurines of the Jōmon period,draft_for_review
+jp_dotaku,heritageAssetType,Dōtaku,銅鐸,,https://www.wikidata.org/entity/Q107047976,,,Ritual bronze bells of the Yayoi period,draft_for_review
+jp_magatama,heritageAssetType,magatama,勾玉,Magatama,https://www.wikidata.org/entity/Q334232,http://vocab.getty.edu/aat/300310956,,Curved comma-shaped ceremonial beads,draft_for_review
+jp_kofun,heritageAssetType,kofun,古墳,Kofun,https://www.wikidata.org/entity/Q1141225,,https://id.ndl.go.jp/auth/ndlsh/00566228,Megalithic tomb or tumulus in Japan,draft_for_review
+jp_bronze_mirror,heritageAssetType,bronze mirror,銅鏡,,https://www.wikidata.org/entity/Q1041984,,https://id.ndl.go.jp/auth/ndlsh/01197754,Ancient cast bronze mirror (dōkyō),draft_for_review
+jp_stone_tool,heritageAssetType,stone tool,石器,Steingerät,https://www.wikidata.org/entity/Q479257,,https://id.ndl.go.jp/auth/ndlsh/00570629,Prehistoric lithic artifact / stone implement,draft_for_review
+jp_buddhist_statue,heritageAssetType,Buddharupa,仏像,Buddha-Statue,https://www.wikidata.org/entity/Q1000809,,https://id.ndl.go.jp/auth/ndlsh/00561133,Buddhist sculpture / statue (butsuzō),draft_for_review
+jp_shinto_shrine,heritageAssetType,Shinto shrine,神社,Shintō-Schrein,https://www.wikidata.org/entity/Q845945,http://vocab.getty.edu/aat/300007563,https://id.ndl.go.jp/auth/ndlsh/00574844,Historic Shinto shrine architecture (jinja),draft_for_review
+jp_buddhist_temple,heritageAssetType,Buddhist temple,仏教寺院,buddhistischer Tempel,https://www.wikidata.org/entity/Q5393308,,https://id.ndl.go.jp/auth/ndlsh/00574717,Historic Buddhist temple architecture (jiin),draft_for_review
+mat_earthenware,materials,earthenware,土器,Irdengut,https://www.wikidata.org/entity/Q1377111,http://vocab.getty.edu/aat/300140803,https://id.ndl.go.jp/auth/ndlsh/00561645,Low-fired unglazed ceramic / earthenware (doki),draft_for_review
+mat_stoneware,materials,stoneware,炻器,Steinzeug,https://www.wikidata.org/entity/Q830894,http://vocab.getty.edu/aat/300010672,,High-fired ceramic / stoneware (e.g. Sue ware),draft_for_review
+mat_stone,materials,rock,岩石,Gestein,https://www.wikidata.org/entity/Q8063,http://vocab.getty.edu/aat/300011692,https://id.ndl.go.jp/auth/ndlsh/00562239,Natural stone material,draft_for_review
+mat_obsidian,materials,obsidian,黒曜石,Obsidian,https://www.wikidata.org/entity/Q53754,http://vocab.getty.edu/aat/300011254,https://id.ndl.go.jp/auth/ndlsh/00575735,Volcanic glass used for lithic tools (kokuyōseki),draft_for_review
+mat_bronze,materials,bronze,青銅,Bronze,https://www.wikidata.org/entity/Q34095,http://vocab.getty.edu/aat/300010957,https://id.ndl.go.jp/auth/ndlsh/00570282,Copper-tin alloy (seidō),draft_for_review
+mat_iron,materials,iron,鉄,Eisen,https://www.wikidata.org/entity/Q677,http://vocab.getty.edu/aat/300011002,https://id.ndl.go.jp/auth/ndlsh/00572915,Iron / ferrous metal (tetsu),draft_for_review
+mat_wood,materials,wood,木材,Holz,https://www.wikidata.org/entity/Q287,http://vocab.getty.edu/aat/300011914,https://id.ndl.go.jp/auth/ndlsh/00567803,Timber / wood (e.g. hinoki cypress),draft_for_review
+mat_lacquer,materials,lacquer,ラッカー,Lack,https://www.wikidata.org/entity/Q11236878,http://vocab.getty.edu/aat/300014916,https://id.ndl.go.jp/auth/ndlsh/00569255,Natural Japanese lacquer (urushi),draft_for_review
+mat_jade,materials,Jade,ジェイド,Jade,https://www.wikidata.org/entity/Q761570,,,Jadeite / nephrite stone (hisui),draft_for_review
+per_jomon,temporal,Jōmon period,縄文時代,Jōmon-Zeit,https://www.wikidata.org/entity/Q52824,http://vocab.getty.edu/aat/300018523,https://id.ndl.go.jp/auth/ndlsh/00575031,"ca. 14,000–300 BCE",draft_for_review
+per_yayoi,temporal,Yayoi period,弥生時代,Yayoi-Zeit,https://www.wikidata.org/entity/Q207858,http://vocab.getty.edu/aat/300018529,https://id.ndl.go.jp/auth/ndlsh/00574249,ca. 300 BCE–300 CE,draft_for_review
+per_kofun,temporal,Kofun period,古墳時代,Kofun-Zeit,https://www.wikidata.org/entity/Q459939,http://vocab.getty.edu/aat/300018533,https://id.ndl.go.jp/auth/ndlsh/00566230,ca. 300–538 CE,draft_for_review
+per_asuka,temporal,Asuka period,飛鳥時代,Asuka-Zeit,https://www.wikidata.org/entity/Q210688,http://vocab.getty.edu/aat/300018543,https://id.ndl.go.jp/auth/ndlsh/00568286,538–710 CE,draft_for_review
+per_nara,temporal,Nara period,奈良時代,Nara-Zeit,https://www.wikidata.org/entity/Q189178,,https://id.ndl.go.jp/auth/ndlsh/00568299,710–794 CE,draft_for_review
+per_heian,temporal,Heian period,平安時代,Heian-Zeit,https://www.wikidata.org/entity/Q193292,http://vocab.getty.edu/aat/300018550,https://id.ndl.go.jp/auth/ndlsh/00568292,794–1185 CE,draft_for_review
+per_kamakura,temporal,Kamakura period,鎌倉時代,Kamakura-Zeit,https://www.wikidata.org/entity/Q236205,http://vocab.getty.edu/aat/300018558,https://id.ndl.go.jp/auth/ndlsh/00568293,1185–1333 CE,draft_for_review
+per_muromachi,temporal,Muromachi period,室町時代,Muromachi-Zeit,https://www.wikidata.org/entity/Q334845,http://vocab.getty.edu/aat/300018561,https://id.ndl.go.jp/auth/ndlsh/00568297,1336–1573 CE,draft_for_review
+per_edo,temporal,Edo period,江戸時代,Edo-Zeit,https://www.wikidata.org/entity/Q184963,http://vocab.getty.edu/aat/300106643,https://id.ndl.go.jp/auth/ndlsh/00568291,1603–1868 CE,draft_for_review
+m3d_photogrammetry,hector_3d_documentation,photogrammetry,写真測量法,Fotogrammetrie,https://www.wikidata.org/entity/Q190149,http://vocab.getty.edu/aat/300053580,,Image-based 3D reconstruction (SfM / MVS),draft_for_review
+m3d_3d_scanning,hector_3d_documentation,3D scanning,3Dスキャン,3D-Scan,https://www.wikidata.org/entity/Q94701573,,,Active 3D surface scanning (general),draft_for_review
+m3d_structured_light,hector_3d_documentation,Structured-light 3D scanner,構造光3Dスキャナー,,https://www.wikidata.org/entity/Q1485537,,,Structured-light 3D scanning (SLS),draft_for_review
+m3d_lidar,hector_3d_documentation,lidar,LIDAR,Lidar,https://www.wikidata.org/entity/Q504027,http://vocab.getty.edu/aat/300380469,,Terrestrial or airborne laser scanning (TLS / LiDAR),draft_for_review
+m3d_3d_modeling,hector_3d_documentation,3D computer graphics,3次元コンピュータグラフィックス,3D-Computergrafik,https://www.wikidata.org/entity/Q189177,,https://id.ndl.go.jp/auth/ndlsh/00566593,3D mesh processing and modeling,draft_for_review

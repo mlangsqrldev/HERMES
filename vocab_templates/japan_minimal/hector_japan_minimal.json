@@ -1,0 +1,543 @@
+{
+  "heritageAssetType": [
+    {
+      "id": "jp_jomon_pottery",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_jomon_pottery",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Jōmon pottery",
+        "ja": "縄文土器"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q4390366",
+        "https://id.ndl.go.jp/auth/ndlsh/01181074"
+      ],
+      "scopeNote": "Prehistoric cord-marked pottery of the Jōmon period"
+    },
+    {
+      "id": "jp_yayoi_pottery",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_yayoi_pottery",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Yayoi pottery",
+        "ja": "弥生土器"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q11487461",
+        "https://id.ndl.go.jp/auth/ndlsh/01215632"
+      ],
+      "scopeNote": "Earthenware pottery of the Yayoi period"
+    },
+    {
+      "id": "jp_haniwa",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_haniwa",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "haniwa",
+        "ja": "埴輪",
+        "de": "Haniwa"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q849376",
+        "http://vocab.getty.edu/aat/300047520",
+        "https://id.ndl.go.jp/auth/ndlsh/00562932"
+      ],
+      "scopeNote": "Terracotta clay figures buried with the dead in the Kofun period"
+    },
+    {
+      "id": "jp_dogu",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_dogu",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "dogū",
+        "ja": "土偶",
+        "de": "Dogū"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q602082",
+        "https://id.ndl.go.jp/auth/ndlsh/00561563"
+      ],
+      "scopeNote": "Small humanoid and animal clay figurines of the Jōmon period"
+    },
+    {
+      "id": "jp_dotaku",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_dotaku",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Dōtaku",
+        "ja": "銅鐸"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q107047976"
+      ],
+      "scopeNote": "Ritual bronze bells of the Yayoi period"
+    },
+    {
+      "id": "jp_magatama",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_magatama",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "magatama",
+        "ja": "勾玉",
+        "de": "Magatama"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q334232",
+        "http://vocab.getty.edu/aat/300310956"
+      ],
+      "scopeNote": "Curved comma-shaped ceremonial beads"
+    },
+    {
+      "id": "jp_kofun",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_kofun",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "kofun",
+        "ja": "古墳",
+        "de": "Kofun"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q1141225",
+        "https://id.ndl.go.jp/auth/ndlsh/00566228"
+      ],
+      "scopeNote": "Megalithic tomb or tumulus in Japan"
+    },
+    {
+      "id": "jp_bronze_mirror",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_bronze_mirror",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "bronze mirror",
+        "ja": "銅鏡"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q1041984",
+        "https://id.ndl.go.jp/auth/ndlsh/01197754"
+      ],
+      "scopeNote": "Ancient cast bronze mirror (dōkyō)"
+    },
+    {
+      "id": "jp_stone_tool",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_stone_tool",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "stone tool",
+        "ja": "石器",
+        "de": "Steingerät"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q479257",
+        "https://id.ndl.go.jp/auth/ndlsh/00570629"
+      ],
+      "scopeNote": "Prehistoric lithic artifact / stone implement"
+    },
+    {
+      "id": "jp_buddhist_statue",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_buddhist_statue",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Buddharupa",
+        "ja": "仏像",
+        "de": "Buddha-Statue"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q1000809",
+        "https://id.ndl.go.jp/auth/ndlsh/00561133"
+      ],
+      "scopeNote": "Buddhist sculpture / statue (butsuzō)"
+    },
+    {
+      "id": "jp_shinto_shrine",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_shinto_shrine",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Shinto shrine",
+        "ja": "神社",
+        "de": "Shintō-Schrein"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q845945",
+        "http://vocab.getty.edu/aat/300007563",
+        "https://id.ndl.go.jp/auth/ndlsh/00574844"
+      ],
+      "scopeNote": "Historic Shinto shrine architecture (jinja)"
+    },
+    {
+      "id": "jp_buddhist_temple",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/jp_buddhist_temple",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Buddhist temple",
+        "ja": "仏教寺院",
+        "de": "buddhistischer Tempel"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q5393308",
+        "https://id.ndl.go.jp/auth/ndlsh/00574717"
+      ],
+      "scopeNote": "Historic Buddhist temple architecture (jiin)"
+    }
+  ],
+  "materials": [
+    {
+      "id": "mat_earthenware",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/mat_earthenware",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "earthenware",
+        "ja": "土器",
+        "de": "Irdengut"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q1377111",
+        "http://vocab.getty.edu/aat/300140803",
+        "https://id.ndl.go.jp/auth/ndlsh/00561645"
+      ],
+      "scopeNote": "Low-fired unglazed ceramic / earthenware (doki)"
+    },
+    {
+      "id": "mat_stoneware",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/mat_stoneware",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "stoneware",
+        "ja": "炻器",
+        "de": "Steinzeug"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q830894",
+        "http://vocab.getty.edu/aat/300010672"
+      ],
+      "scopeNote": "High-fired ceramic / stoneware (e.g. Sue ware)"
+    },
+    {
+      "id": "mat_stone",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/mat_stone",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "rock",
+        "ja": "岩石",
+        "de": "Gestein"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q8063",
+        "http://vocab.getty.edu/aat/300011692",
+        "https://id.ndl.go.jp/auth/ndlsh/00562239"
+      ],
+      "scopeNote": "Natural stone material"
+    },
+    {
+      "id": "mat_obsidian",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/mat_obsidian",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "obsidian",
+        "ja": "黒曜石",
+        "de": "Obsidian"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q53754",
+        "http://vocab.getty.edu/aat/300011254",
+        "https://id.ndl.go.jp/auth/ndlsh/00575735"
+      ],
+      "scopeNote": "Volcanic glass used for lithic tools (kokuyōseki)"
+    },
+    {
+      "id": "mat_bronze",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/mat_bronze",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "bronze",
+        "ja": "青銅",
+        "de": "Bronze"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q34095",
+        "http://vocab.getty.edu/aat/300010957",
+        "https://id.ndl.go.jp/auth/ndlsh/00570282"
+      ],
+      "scopeNote": "Copper-tin alloy (seidō)"
+    },
+    {
+      "id": "mat_iron",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/mat_iron",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "iron",
+        "ja": "鉄",
+        "de": "Eisen"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q677",
+        "http://vocab.getty.edu/aat/300011002",
+        "https://id.ndl.go.jp/auth/ndlsh/00572915"
+      ],
+      "scopeNote": "Iron / ferrous metal (tetsu)"
+    },
+    {
+      "id": "mat_wood",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/mat_wood",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "wood",
+        "ja": "木材",
+        "de": "Holz"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q287",
+        "http://vocab.getty.edu/aat/300011914",
+        "https://id.ndl.go.jp/auth/ndlsh/00567803"
+      ],
+      "scopeNote": "Timber / wood (e.g. hinoki cypress)"
+    },
+    {
+      "id": "mat_lacquer",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/mat_lacquer",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "lacquer",
+        "ja": "ラッカー",
+        "de": "Lack"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q11236878",
+        "http://vocab.getty.edu/aat/300014916",
+        "https://id.ndl.go.jp/auth/ndlsh/00569255"
+      ],
+      "scopeNote": "Natural Japanese lacquer (urushi)"
+    },
+    {
+      "id": "mat_jade",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/mat_jade",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Jade",
+        "ja": "ジェイド",
+        "de": "Jade"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q761570"
+      ],
+      "scopeNote": "Jadeite / nephrite stone (hisui)"
+    }
+  ],
+  "temporal": [
+    {
+      "id": "per_jomon",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/per_jomon",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Jōmon period",
+        "ja": "縄文時代",
+        "de": "Jōmon-Zeit"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q52824",
+        "http://vocab.getty.edu/aat/300018523",
+        "https://id.ndl.go.jp/auth/ndlsh/00575031"
+      ],
+      "scopeNote": "ca. 14,000–300 BCE"
+    },
+    {
+      "id": "per_yayoi",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/per_yayoi",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Yayoi period",
+        "ja": "弥生時代",
+        "de": "Yayoi-Zeit"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q207858",
+        "http://vocab.getty.edu/aat/300018529",
+        "https://id.ndl.go.jp/auth/ndlsh/00574249"
+      ],
+      "scopeNote": "ca. 300 BCE–300 CE"
+    },
+    {
+      "id": "per_kofun",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/per_kofun",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Kofun period",
+        "ja": "古墳時代",
+        "de": "Kofun-Zeit"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q459939",
+        "http://vocab.getty.edu/aat/300018533",
+        "https://id.ndl.go.jp/auth/ndlsh/00566230"
+      ],
+      "scopeNote": "ca. 300–538 CE"
+    },
+    {
+      "id": "per_asuka",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/per_asuka",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Asuka period",
+        "ja": "飛鳥時代",
+        "de": "Asuka-Zeit"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q210688",
+        "http://vocab.getty.edu/aat/300018543",
+        "https://id.ndl.go.jp/auth/ndlsh/00568286"
+      ],
+      "scopeNote": "538–710 CE"
+    },
+    {
+      "id": "per_nara",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/per_nara",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Nara period",
+        "ja": "奈良時代",
+        "de": "Nara-Zeit"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q189178",
+        "https://id.ndl.go.jp/auth/ndlsh/00568299"
+      ],
+      "scopeNote": "710–794 CE"
+    },
+    {
+      "id": "per_heian",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/per_heian",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Heian period",
+        "ja": "平安時代",
+        "de": "Heian-Zeit"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q193292",
+        "http://vocab.getty.edu/aat/300018550",
+        "https://id.ndl.go.jp/auth/ndlsh/00568292"
+      ],
+      "scopeNote": "794–1185 CE"
+    },
+    {
+      "id": "per_kamakura",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/per_kamakura",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Kamakura period",
+        "ja": "鎌倉時代",
+        "de": "Kamakura-Zeit"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q236205",
+        "http://vocab.getty.edu/aat/300018558",
+        "https://id.ndl.go.jp/auth/ndlsh/00568293"
+      ],
+      "scopeNote": "1185–1333 CE"
+    },
+    {
+      "id": "per_muromachi",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/per_muromachi",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Muromachi period",
+        "ja": "室町時代",
+        "de": "Muromachi-Zeit"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q334845",
+        "http://vocab.getty.edu/aat/300018561",
+        "https://id.ndl.go.jp/auth/ndlsh/00568297"
+      ],
+      "scopeNote": "1336–1573 CE"
+    },
+    {
+      "id": "per_edo",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/per_edo",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Edo period",
+        "ja": "江戸時代",
+        "de": "Edo-Zeit"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q184963",
+        "http://vocab.getty.edu/aat/300106643",
+        "https://id.ndl.go.jp/auth/ndlsh/00568291"
+      ],
+      "scopeNote": "1603–1868 CE"
+    }
+  ],
+  "hector_3d_documentation": [
+    {
+      "id": "m3d_photogrammetry",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/m3d_photogrammetry",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "photogrammetry",
+        "ja": "写真測量法",
+        "de": "Fotogrammetrie"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q190149",
+        "http://vocab.getty.edu/aat/300053580"
+      ],
+      "scopeNote": "Image-based 3D reconstruction (SfM / MVS)"
+    },
+    {
+      "id": "m3d_3d_scanning",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/m3d_3d_scanning",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "3D scanning",
+        "ja": "3Dスキャン",
+        "de": "3D-Scan"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q94701573"
+      ],
+      "scopeNote": "Active 3D surface scanning (general)"
+    },
+    {
+      "id": "m3d_structured_light",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/m3d_structured_light",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "Structured-light 3D scanner",
+        "ja": "構造光3Dスキャナー"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q1485537"
+      ],
+      "scopeNote": "Structured-light 3D scanning (SLS)"
+    },
+    {
+      "id": "m3d_lidar",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/m3d_lidar",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "lidar",
+        "ja": "LIDAR",
+        "de": "Lidar"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q504027",
+        "http://vocab.getty.edu/aat/300380469"
+      ],
+      "scopeNote": "Terrestrial or airborne laser scanning (TLS / LiDAR)"
+    },
+    {
+      "id": "m3d_3d_modeling",
+      "uri": "http://vocabs.bcdh.uni-bonn.de/hector_japan/m3d_3d_modeling",
+      "namespace": "http://vocabs.bcdh.uni-bonn.de/hector_japan/",
+      "prefLabel": {
+        "en": "3D computer graphics",
+        "ja": "3次元コンピュータグラフィックス",
+        "de": "3D-Computergrafik"
+      },
+      "exactMatch": [
+        "https://www.wikidata.org/entity/Q189177",
+        "https://id.ndl.go.jp/auth/ndlsh/00566593"
+      ],
+      "scopeNote": "3D mesh processing and modeling"
+    }
+  ]
+}

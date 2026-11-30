@@ -1,0 +1,285 @@
+@prefix hj: <http://vocabs.bcdh.uni-bonn.de/hector_japan/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+hj:scheme a skos:ConceptScheme ;
+    dct:title "HECTOR Japan Minimal Vocabulary (HERMES Prototype)"@en,
+        "HECTOR 日本語ミニマル語彙（HERMESプロトタイプ）"@ja,
+        "HECTOR Japan Minimal-Vokabular (HERMES-Prototyp)"@de ;
+    dct:creator "Bonn Center for Digital Humanities (BCDH), University of Bonn"@en ;
+    dct:modified "2026-11-30"^^xsd:date ;
+    skos:hasTopConcept hj:cat_heritageAssetType, hj:cat_materials, hj:cat_temporal, hj:cat_hector_3d_documentation .
+
+hj:cat_heritageAssetType a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:topConceptOf hj:scheme ;
+    skos:prefLabel "Heritage Asset Types (Japan)"@en,
+        "文化財種別（日本）"@ja,
+        "Kulturgut-Objektarten (Japan)"@de .
+
+hj:cat_materials a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:topConceptOf hj:scheme ;
+    skos:prefLabel "Materials (Japan)"@en,
+        "材質・素材（日本）"@ja,
+        "Materialien (Japan)"@de .
+
+hj:cat_temporal a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:topConceptOf hj:scheme ;
+    skos:prefLabel "Historical Periods (Japan)"@en,
+        "時代区分（日本）"@ja,
+        "Historische Epochen (Japan)"@de .
+
+hj:cat_hector_3d_documentation a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:topConceptOf hj:scheme ;
+    skos:prefLabel "3D Documentation Methods"@en,
+        "3D計測・記録手法"@ja,
+        "3D-Dokumentationsmethoden"@de .
+
+hj:jp_jomon_pottery a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "Jōmon pottery"@en, "縄文土器"@ja ;
+    skos:scopeNote "Prehistoric cord-marked pottery of the Jōmon period"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q4390366>, <https://id.ndl.go.jp/auth/ndlsh/01181074> .
+
+hj:jp_yayoi_pottery a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "Yayoi pottery"@en, "弥生土器"@ja ;
+    skos:scopeNote "Earthenware pottery of the Yayoi period"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q11487461>, <https://id.ndl.go.jp/auth/ndlsh/01215632> .
+
+hj:jp_haniwa a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "haniwa"@en, "埴輪"@ja, "Haniwa"@de ;
+    skos:scopeNote "Terracotta clay figures buried with the dead in the Kofun period"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q849376>, <http://vocab.getty.edu/aat/300047520>, <https://id.ndl.go.jp/auth/ndlsh/00562932> .
+
+hj:jp_dogu a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "dogū"@en, "土偶"@ja, "Dogū"@de ;
+    skos:scopeNote "Small humanoid and animal clay figurines of the Jōmon period"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q602082>, <https://id.ndl.go.jp/auth/ndlsh/00561563> .
+
+hj:jp_dotaku a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "Dōtaku"@en, "銅鐸"@ja ;
+    skos:scopeNote "Ritual bronze bells of the Yayoi period"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q107047976> .
+
+hj:jp_magatama a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "magatama"@en, "勾玉"@ja, "Magatama"@de ;
+    skos:scopeNote "Curved comma-shaped ceremonial beads"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q334232>, <http://vocab.getty.edu/aat/300310956> .
+
+hj:jp_kofun a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "kofun"@en, "古墳"@ja, "Kofun"@de ;
+    skos:scopeNote "Megalithic tomb or tumulus in Japan"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q1141225>, <https://id.ndl.go.jp/auth/ndlsh/00566228> .
+
+hj:jp_bronze_mirror a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "bronze mirror"@en, "銅鏡"@ja ;
+    skos:scopeNote "Ancient cast bronze mirror (dōkyō)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q1041984>, <https://id.ndl.go.jp/auth/ndlsh/01197754> .
+
+hj:jp_stone_tool a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "stone tool"@en, "石器"@ja, "Steingerät"@de ;
+    skos:scopeNote "Prehistoric lithic artifact / stone implement"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q479257>, <https://id.ndl.go.jp/auth/ndlsh/00570629> .
+
+hj:jp_buddhist_statue a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "Buddharupa"@en, "仏像"@ja, "Buddha-Statue"@de ;
+    skos:scopeNote "Buddhist sculpture / statue (butsuzō)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q1000809>, <https://id.ndl.go.jp/auth/ndlsh/00561133> .
+
+hj:jp_shinto_shrine a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "Shinto shrine"@en, "神社"@ja, "Shintō-Schrein"@de ;
+    skos:scopeNote "Historic Shinto shrine architecture (jinja)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q845945>, <http://vocab.getty.edu/aat/300007563>, <https://id.ndl.go.jp/auth/ndlsh/00574844> .
+
+hj:jp_buddhist_temple a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_heritageAssetType ;
+    skos:prefLabel "Buddhist temple"@en, "仏教寺院"@ja, "buddhistischer Tempel"@de ;
+    skos:scopeNote "Historic Buddhist temple architecture (jiin)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q5393308>, <https://id.ndl.go.jp/auth/ndlsh/00574717> .
+
+hj:mat_earthenware a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_materials ;
+    skos:prefLabel "earthenware"@en, "土器"@ja, "Irdengut"@de ;
+    skos:scopeNote "Low-fired unglazed ceramic / earthenware (doki)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q1377111>, <http://vocab.getty.edu/aat/300140803>, <https://id.ndl.go.jp/auth/ndlsh/00561645> .
+
+hj:mat_stoneware a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_materials ;
+    skos:prefLabel "stoneware"@en, "炻器"@ja, "Steinzeug"@de ;
+    skos:scopeNote "High-fired ceramic / stoneware (e.g. Sue ware)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q830894>, <http://vocab.getty.edu/aat/300010672> .
+
+hj:mat_stone a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_materials ;
+    skos:prefLabel "rock"@en, "岩石"@ja, "Gestein"@de ;
+    skos:scopeNote "Natural stone material"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q8063>, <http://vocab.getty.edu/aat/300011692>, <https://id.ndl.go.jp/auth/ndlsh/00562239> .
+
+hj:mat_obsidian a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_materials ;
+    skos:prefLabel "obsidian"@en, "黒曜石"@ja, "Obsidian"@de ;
+    skos:scopeNote "Volcanic glass used for lithic tools (kokuyōseki)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q53754>, <http://vocab.getty.edu/aat/300011254>, <https://id.ndl.go.jp/auth/ndlsh/00575735> .
+
+hj:mat_bronze a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_materials ;
+    skos:prefLabel "bronze"@en, "青銅"@ja, "Bronze"@de ;
+    skos:scopeNote "Copper-tin alloy (seidō)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q34095>, <http://vocab.getty.edu/aat/300010957>, <https://id.ndl.go.jp/auth/ndlsh/00570282> .
+
+hj:mat_iron a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_materials ;
+    skos:prefLabel "iron"@en, "鉄"@ja, "Eisen"@de ;
+    skos:scopeNote "Iron / ferrous metal (tetsu)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q677>, <http://vocab.getty.edu/aat/300011002>, <https://id.ndl.go.jp/auth/ndlsh/00572915> .
+
+hj:mat_wood a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_materials ;
+    skos:prefLabel "wood"@en, "木材"@ja, "Holz"@de ;
+    skos:scopeNote "Timber / wood (e.g. hinoki cypress)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q287>, <http://vocab.getty.edu/aat/300011914>, <https://id.ndl.go.jp/auth/ndlsh/00567803> .
+
+hj:mat_lacquer a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_materials ;
+    skos:prefLabel "lacquer"@en, "ラッカー"@ja, "Lack"@de ;
+    skos:scopeNote "Natural Japanese lacquer (urushi)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q11236878>, <http://vocab.getty.edu/aat/300014916>, <https://id.ndl.go.jp/auth/ndlsh/00569255> .
+
+hj:mat_jade a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_materials ;
+    skos:prefLabel "Jade"@en, "ジェイド"@ja, "Jade"@de ;
+    skos:scopeNote "Jadeite / nephrite stone (hisui)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q761570> .
+
+hj:per_jomon a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_temporal ;
+    skos:prefLabel "Jōmon period"@en, "縄文時代"@ja, "Jōmon-Zeit"@de ;
+    skos:scopeNote "ca. 14,000–300 BCE"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q52824>, <http://vocab.getty.edu/aat/300018523>, <https://id.ndl.go.jp/auth/ndlsh/00575031> .
+
+hj:per_yayoi a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_temporal ;
+    skos:prefLabel "Yayoi period"@en, "弥生時代"@ja, "Yayoi-Zeit"@de ;
+    skos:scopeNote "ca. 300 BCE–300 CE"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q207858>, <http://vocab.getty.edu/aat/300018529>, <https://id.ndl.go.jp/auth/ndlsh/00574249> .
+
+hj:per_kofun a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_temporal ;
+    skos:prefLabel "Kofun period"@en, "古墳時代"@ja, "Kofun-Zeit"@de ;
+    skos:scopeNote "ca. 300–538 CE"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q459939>, <http://vocab.getty.edu/aat/300018533>, <https://id.ndl.go.jp/auth/ndlsh/00566230> .
+
+hj:per_asuka a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_temporal ;
+    skos:prefLabel "Asuka period"@en, "飛鳥時代"@ja, "Asuka-Zeit"@de ;
+    skos:scopeNote "538–710 CE"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q210688>, <http://vocab.getty.edu/aat/300018543>, <https://id.ndl.go.jp/auth/ndlsh/00568286> .
+
+hj:per_nara a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_temporal ;
+    skos:prefLabel "Nara period"@en, "奈良時代"@ja, "Nara-Zeit"@de ;
+    skos:scopeNote "710–794 CE"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q189178>, <https://id.ndl.go.jp/auth/ndlsh/00568299> .
+
+hj:per_heian a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_temporal ;
+    skos:prefLabel "Heian period"@en, "平安時代"@ja, "Heian-Zeit"@de ;
+    skos:scopeNote "794–1185 CE"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q193292>, <http://vocab.getty.edu/aat/300018550>, <https://id.ndl.go.jp/auth/ndlsh/00568292> .
+
+hj:per_kamakura a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_temporal ;
+    skos:prefLabel "Kamakura period"@en, "鎌倉時代"@ja, "Kamakura-Zeit"@de ;
+    skos:scopeNote "1185–1333 CE"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q236205>, <http://vocab.getty.edu/aat/300018558>, <https://id.ndl.go.jp/auth/ndlsh/00568293> .
+
+hj:per_muromachi a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_temporal ;
+    skos:prefLabel "Muromachi period"@en, "室町時代"@ja, "Muromachi-Zeit"@de ;
+    skos:scopeNote "1336–1573 CE"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q334845>, <http://vocab.getty.edu/aat/300018561>, <https://id.ndl.go.jp/auth/ndlsh/00568297> .
+
+hj:per_edo a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_temporal ;
+    skos:prefLabel "Edo period"@en, "江戸時代"@ja, "Edo-Zeit"@de ;
+    skos:scopeNote "1603–1868 CE"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q184963>, <http://vocab.getty.edu/aat/300106643>, <https://id.ndl.go.jp/auth/ndlsh/00568291> .
+
+hj:m3d_photogrammetry a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_hector_3d_documentation ;
+    skos:prefLabel "photogrammetry"@en, "写真測量法"@ja, "Fotogrammetrie"@de ;
+    skos:scopeNote "Image-based 3D reconstruction (SfM / MVS)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q190149>, <http://vocab.getty.edu/aat/300053580> .
+
+hj:m3d_3d_scanning a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_hector_3d_documentation ;
+    skos:prefLabel "3D scanning"@en, "3Dスキャン"@ja, "3D-Scan"@de ;
+    skos:scopeNote "Active 3D surface scanning (general)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q94701573> .
+
+hj:m3d_structured_light a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_hector_3d_documentation ;
+    skos:prefLabel "Structured-light 3D scanner"@en, "構造光3Dスキャナー"@ja ;
+    skos:scopeNote "Structured-light 3D scanning (SLS)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q1485537> .
+
+hj:m3d_lidar a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_hector_3d_documentation ;
+    skos:prefLabel "lidar"@en, "LIDAR"@ja, "Lidar"@de ;
+    skos:scopeNote "Terrestrial or airborne laser scanning (TLS / LiDAR)"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q504027>, <http://vocab.getty.edu/aat/300380469> .
+
+hj:m3d_3d_modeling a skos:Concept ;
+    skos:inScheme hj:scheme ;
+    skos:broader hj:cat_hector_3d_documentation ;
+    skos:prefLabel "3D computer graphics"@en, "3次元コンピュータグラフィックス"@ja, "3D-Computergrafik"@de ;
+    skos:scopeNote "3D mesh processing and modeling"@en ;
+    skos:exactMatch <https://www.wikidata.org/entity/Q189177>, <https://id.ndl.go.jp/auth/ndlsh/00566593> .
