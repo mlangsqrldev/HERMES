@@ -43,7 +43,7 @@ Each DAP dimension is entered as a dedicated free-text statement guided by a con
 
 | Dimension | Focus |
 | :--- | :--- |
-| **DAP-1** | **Original Physical State** — material traces, damage, losses, historic restorations |
+| **DAP-1** | **Material Traces and Features (Object Condition)** — material traces, damage, losses, historic restorations |
 | **DAP-2** | **Capture Scope & Omissions** — covered areas, uncaptured/occluded zones, conservation constraints |
 | **DAP-3** | **Geometry Processing & Modeling** — hole filling, smoothing, hypothetical reconstructions/simulations |
 | **DAP-4** | **Texture, Color & Surface Material** — color calibration, normal maps, visual distinction of simulated parts |

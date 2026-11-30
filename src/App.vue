@@ -7363,8 +7363,12 @@ const buildXmlString = (
       rec["consistsOf"] = [...regularCo, ...dapCo];
     }
 
-    // Auto-derive CARARE <assessments> from DAP-1 (physical evidence) and DAP-5 (evaluation balance) if not already present
-    const dap1 = consistsOfList.find(
+    // Auto-derive CARARE <assessments> from DAP-1 (physical evidence) and DAP-5 (representation balance)
+    // across all entered languages using the exact same canonical titles as ActivityParadata.vue
+    const extractAssessText = (a) =>
+      typeof a === "string" ? a : String(a?._value || "");
+
+    const dap1Entries = consistsOfList.filter(
       (c) =>
         c &&
         (c.dapId === "DAP-1" ||
@@ -7374,21 +7378,44 @@ const buildXmlString = (
           String(c.hadSpecificPurpose || "").includes("DAP-1")),
     );
 
-    if (dap1) {
-      const dap1Text =
+    dap1Entries.forEach((dap1) => {
+      const dap1Text = (
         (Array.isArray(dap1.methods)
           ? dap1.methods.join("; ")
           : dap1.methods) ||
         dap1.materials ||
         dap1.techniques ||
-        "";
-
-      if (dap1Text && !assessList.some((a) => String(a).includes("DAP-1"))) {
-        assessList.push(`DAP-1 Ausgangsbefund: ${dap1Text}`);
+        ""
+      )
+        .toString()
+        .trim();
+      if (!dap1Text) return;
+      const lang = String(
+        dap1["methods#lang"] || dap1["hadSpecificPurpose#lang"] || "de",
+      )
+        .toLowerCase()
+        .trim();
+      const prefix =
+        lang === "en"
+          ? "DAP-1 Material Traces and Features (Object Condition)"
+          : "DAP-1 Materielle Spuren und Merkmale (Ausgangsbefund am Objekt)";
+      const alreadyPresent = assessList.some((a) => {
+        const txt = extractAssessText(a);
+        const aLang =
+          typeof a === "object"
+            ? String(a?.["assessments#lang"] || a?.lang || "").toLowerCase()
+            : "";
+        return txt.includes("DAP-1") && (!aLang || aLang === lang);
+      });
+      if (!alreadyPresent) {
+        assessList.push({
+          _value: `${prefix}: ${dap1Text}`,
+          "assessments#lang": lang,
+        });
       }
-    }
+    });
 
-    const dap5 = consistsOfList.find(
+    const dap5Entries = consistsOfList.filter(
       (c) =>
         c &&
         (c.dapId === "DAP-5" ||
@@ -7399,18 +7426,41 @@ const buildXmlString = (
           String(c.hadSpecificPurpose || "").includes("DAP-6")),
     );
 
-    if (dap5) {
-      const dap5Text =
+    dap5Entries.forEach((dap5) => {
+      const dap5Text = (
         (Array.isArray(dap5.methods)
           ? dap5.methods.join("; ")
           : dap5.methods) ||
         dap5.techniques ||
-        "";
-
-      if (dap5Text && !assessList.some((a) => String(a).includes("DAP-5"))) {
-        assessList.push(`DAP-5 Abbildungsbilanz: ${dap5Text}`);
+        ""
+      )
+        .toString()
+        .trim();
+      if (!dap5Text) return;
+      const lang = String(
+        dap5["methods#lang"] || dap5["hadSpecificPurpose#lang"] || "de",
+      )
+        .toLowerCase()
+        .trim();
+      const prefix =
+        lang === "en"
+          ? "DAP-5 Representation Balance"
+          : "DAP-5 Abbildungsbilanz";
+      const alreadyPresent = assessList.some((a) => {
+        const txt = extractAssessText(a);
+        const aLang =
+          typeof a === "object"
+            ? String(a?.["assessments#lang"] || a?.lang || "").toLowerCase()
+            : "";
+        return txt.includes("DAP-5") && (!aLang || aLang === lang);
+      });
+      if (!alreadyPresent) {
+        assessList.push({
+          _value: `${prefix}: ${dap5Text}`,
+          "assessments#lang": lang,
+        });
       }
-    }
+    });
 
     if (assessList.length > 0) {
       rec["assessments"] = assessList;
