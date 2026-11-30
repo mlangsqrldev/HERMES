@@ -4,6 +4,21 @@ Consolidated release history for **HERMES (Heritage Metadata Entry System)**.
 
 ---
 
+## `v0.1.37` (2026-11-30) — Optional BonnData Extension Template, Security & Triple-Agent Audit Polish
+- **Optional Repository Extension (`BonnData / Dataverse`)**:
+  - Made the BonnData / Dataverse integration opt-in (`apiCredentials.bonnDataExportEnabled: false` by default, toggleable under **🔑 APIs**), keeping the export sidebar clean and repository-agnostic for external users.
+  - Refactored `src/utils/bonndataExporter.js` with a centralized `BONNDATA_TEMPLATE_CONFIG` so institutions can use it directly as a template for other Dataverse instances or repositories (Zenodo, RADAR, ARCHE, IANUS, DaSCH).
+- **Legal, Security & Mapper Hardening (Triple-Agent Audit Remediation)**:
+  - **Dataset-level license prompt & strict mapping**: `BonnDataExportModal.vue` now requires explicit selection of the overall dataset license and target collection (no silent `CC BY 4.0` default or pre-selected `3D` collection) and displays high-contrast warnings for mixed licenses, license downgrades, `Restricted access`, and missing contact emails.
+  - **Token security & resilient uploads**: Stores BonnData API tokens in `sessionStorage` by default (optional local opt-in + 🗑️ clear button), resets modal state cleanly on reopen, resumes partial file uploads without creating duplicate datasets, and adds `AbortController` timeouts.
+  - **Mapper accuracy**: Added `topicClassification` (HECTOR / PeriodO / HECTOR Epochs / HECTOR 3D), `distributor`, `grantNumber`, ISBN & `IsReferencedBy` publication parsing, institutional `contributor` separation without author duplication, 45+ mapped countries (including Mediterranean & Near Eastern archaeology), strict URI & lat/lon validation, and unambiguous `geospatial` bounding boxes.
+- **CARARE 2.0.6 XSD & DAP Consistency**:
+  - Removed all synthetic `http://hector.org/vocab/dap/` URIs, enforced CARARE 2.0.6 `maxOccurs="1"` merging on `conditionAssessment`/`hasGeneralPurpose`/`hadSpecificPurpose`, and unified multilingual DE/EN `DAP-1` / `DAP-5` `<assessments>` titles.
+- **Documentation & Tests**:
+  - Added bilingual **Section 15 (Repository Extension: BonnData / Dataverse — Template & Field-by-Field Mapping)** to `public/manual.html` and `wiki/Exports-and-BonnData.md`, removed the outdated § 08 duplicate table, and expanded `tests/bonndataExporter.test.js` (30/30 tests passing).
+
+---
+
 ## `v0.1.36` (2026-11-26) — Triple-Agent Quality, XSD Conformance & Security Release
 - **Strict CARARE 2.0.6 XSD Conformance (0 Validation Errors)**:
   - Enforced strict XSD child-element and attribute whitelists in the XML serializer (`App.vue`), fixing illegal attributes on `<keywords>`/`<materials>`/`<methods>`/`<techniques>`, dropping invalid `<contacts><type>`, `<activity><rights>`, `<activity><isSuccessorOf>`, `<digitalResource><wasDigitizedBy>`, `<collectionInformation><recordInformation>`, and `<quickpoint><uri>`, and enforcing `maxOccurs="1"` on `<activity><spatial>`.

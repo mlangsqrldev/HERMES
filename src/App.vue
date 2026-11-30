@@ -617,6 +617,10 @@
             }}</span>
           </button>
 
+          <div class="divider my-1 text-[10px] uppercase tracking-wider text-base-content/45">
+            {{ currentLocale === "de" ? "Export" : "Export" }}
+          </div>
+
           <button
             class="btn btn-sm btn-outline gap-2 justify-start font-medium hover:border-primary hover:text-primary transition-all"
             @click="exportToBagInfoTxt"
@@ -717,20 +721,49 @@
             }}
           </button>
 
-          <!-- BonnData / Dataverse Direct Export & JSON -->
-          <button
-            class="btn btn-sm btn-outline gap-2 justify-start font-medium hover:border-primary hover:text-primary transition-all"
-            @click="isBonnDataModalOpen = true"
-            :disabled="currentFile != '' && progress != 100"
-            :title="
-              currentLocale === 'de'
-                ? 'Direkt nach bonndata.uni-bonn.de hochladen (mit API-Key & Dateien) oder als JSON speichern'
-                : 'Upload directly to bonndata.uni-bonn.de (with API key & files) or save as JSON'
-            "
+          <!-- Optional Repository Extensions (BonnData / Dataverse) -->
+          <div
+            v-if="apiCredentials.bonnDataExportEnabled"
+            class="pt-1.5 mt-1 border-t border-base-300/70 space-y-1.5"
           >
-            <span class="text-base">🏛️</span>
+            <div class="text-[10px] uppercase tracking-wider text-base-content/50 font-semibold px-1">
+              {{ currentLocale === "de" ? "Repository-Extension" : "Repository Extension" }}
+            </div>
+            <button
+              class="btn btn-sm btn-outline w-full gap-2 justify-start font-medium hover:border-primary hover:text-primary transition-all"
+              @click="isBonnDataModalOpen = true"
+              :disabled="currentFile != '' && progress != 100"
+              :title="
+                currentLocale === 'de'
+                  ? 'Direkt nach bonndata.uni-bonn.de hochladen (mit API-Key & Dateien) oder als JSON speichern'
+                  : 'Upload directly to bonndata.uni-bonn.de (with API key & files) or save as JSON'
+              "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="16px"
+                viewBox="0 -960 960 960"
+                width="16px"
+                fill="currentColor"
+              >
+                <path
+                  d="M200-280v-280h80v280h-80Zm240 0v-280h80v280h-80ZM80-120v-80h800v80H80Zm600-160v-280h80v280h-80ZM80-640v-80l400-200 400 200v80H80Z"
+                />
+              </svg>
+              <span>BonnData Export</span>
+            </button>
+          </div>
+          <button
+            v-else
+            type="button"
+            class="btn btn-xs btn-ghost text-base-content/50 hover:text-primary justify-start gap-1.5 font-normal px-1 mt-0.5"
+            @click="openApiSettings"
+          >
+            <span>⚙️</span>
             <span>{{
-              currentLocale === "de" ? "BonnData Export" : "BonnData Export"
+              currentLocale === "de"
+                ? "Repository-Erweiterungen verwalten"
+                : "Manage repository extensions"
             }}</span>
           </button>
 
@@ -1386,6 +1419,7 @@
   />
 
   <BonnDataExportModal
+    v-if="apiCredentials.bonnDataExportEnabled"
     :is-open="isBonnDataModalOpen"
     :current-locale="currentLocale"
     :default-metadata-language="defaultMetadataLanguage"
@@ -1393,7 +1427,7 @@
     :get-xml-string="getCurrentCarareXmlString"
     :get-markdown-report="getCurrentMarkdownReport"
     @close="isBonnDataModalOpen = false"
-    @download-json="(lang) => exportToBonnDataJson(lang)"
+    @download-json="(lang, lic) => exportToBonnDataJson(lang, lic)"
   />
 </template>
 
@@ -1456,6 +1490,7 @@ import {
   addOrUpdateOrganization,
   normalizeYearDate,
   resolveLicenceUri,
+  apiCredentials,
   isApiSettingsOpen,
   openApiSettings,
   closeApiSettings,
@@ -8009,23 +8044,23 @@ const getCurrentCarareXmlString = () =>
 const getCurrentMarkdownReport = () =>
   generateMarkdownReport(getBonnDataRawSections(), currentLocale.value);
 
-const exportToBonnDataJson = async (metadataLanguageOverride = "") => {
+const exportToBonnDataJson = async (
+  metadataLanguageOverride = "",
+  licenseOverride = "",
+) => {
   isExporting.value = true;
   exportStatus.value = null;
   errorMessage.value = "";
 
   try {
     const payload = buildBonnDataJson({
-      collectionForm: getChildComp(collectionRef)?.form || {},
-      heritageItems: getChildComp(heritageRef)?.items || [],
-      digitalItems: getChildComp(digitalRef)?.items || [],
-      activityItems: getChildComp(activityRef)?.items || [],
-      globalRights,
-      defaultMetadataLanguage: defaultMetadataLanguage.value || "de",
+      ...bonnDataExportPayload.value,
       metadataLanguage:
         typeof metadataLanguageOverride === "string"
           ? metadataLanguageOverride
           : "",
+      licenseOverride:
+        typeof licenseOverride === "string" ? licenseOverride : "",
     });
 
     const jsonString = JSON.stringify(payload, null, 2);

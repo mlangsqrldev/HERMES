@@ -22,14 +22,16 @@
           <div>
             <h3 class="font-bold text-lg leading-tight">
               {{
-                currentLocale === "de" ? "API-Zugangsdaten" : "API Credentials"
+                currentLocale === "de"
+                  ? "API-Zugangsdaten & Erweiterungen"
+                  : "API Credentials & Extensions"
               }}
             </h3>
-            <p class="text-xs text-base-content/60 mt-0.5">
+            <p class="text-xs text-base-content/65 mt-0.5">
               {{
                 currentLocale === "de"
-                  ? "Zugangsdaten & Webservice-Status für GeoNames"
-                  : "Credentials & webservice status for GeoNames"
+                  ? "GeoNames-Webservice & optionale Repository-Erweiterungen (z. B. BonnData)"
+                  : "GeoNames webservice & optional repository extensions (e.g. BonnData)"
               }}
             </p>
           </div>
@@ -46,15 +48,15 @@
       <!-- Body -->
       <div class="p-6 flex flex-col gap-5 overflow-y-auto">
         <!-- GeoNames -->
-        <div class="border border-base-200 rounded-xl p-4">
+        <div class="border border-base-300 bg-base-200/30 rounded-xl p-4">
           <div class="flex items-center gap-2 mb-3">
             <span class="text-xl">🌍</span>
             <div>
               <h4 class="font-bold text-sm">GeoNames</h4>
-              <p class="text-xs text-base-content/60">
+              <p class="text-xs text-base-content/65">
                 {{
                   currentLocale === "de"
-                    ? "Kostenloser Account unter geonames.org erforderlich"
+                    ? "Kostenloser Account unter geonames.org erforderlich (moderne Ortssuche)"
                     : "Free account at geonames.org required (modern place search)"
                 }}
               </p>
@@ -62,6 +64,7 @@
             <a
               href="https://www.geonames.org/login"
               target="_blank"
+              rel="noopener noreferrer"
               class="ml-auto btn btn-xs btn-ghost btn-outline gap-1"
             >
               <svg
@@ -209,9 +212,9 @@
             class="mt-3 p-3 rounded-xl bg-warning/15 border border-warning/40 text-xs space-y-2"
           >
             <div
-              class="font-bold text-warning-content flex items-center gap-1.5"
+              class="font-bold text-base-content flex items-center gap-1.5"
             >
-              <span>⚠️</span>
+              <span class="text-warning">⚠️</span>
               <span>{{
                 currentLocale === "de"
                   ? "GeoNames-Account muss einmalig freigeschaltet werden"
@@ -241,6 +244,59 @@
               </a>
             </div>
           </div>
+        </div>
+
+        <!-- Optional Institutional Integrations: BonnData / Dataverse Export -->
+        <div class="border border-base-300 bg-base-200/30 rounded-xl p-4">
+          <label
+            for="api-bonndata-toggle"
+            class="flex items-center justify-between gap-3 cursor-pointer"
+          >
+            <div class="flex items-start gap-2.5">
+              <span class="text-xl mt-0.5">🏛️</span>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h4 class="font-bold text-sm">BonnData / Dataverse Export</h4>
+                  <span
+                    class="badge badge-xs font-semibold"
+                    :class="
+                      form.bonnDataExportEnabled
+                        ? 'badge-primary'
+                        : 'badge-ghost'
+                    "
+                  >
+                    {{
+                      form.bonnDataExportEnabled
+                        ? currentLocale === "de"
+                          ? "Aktiv"
+                          : "Active"
+                        : currentLocale === "de"
+                          ? "Aus"
+                          : "Off"
+                    }}
+                  </span>
+                </div>
+                <p class="text-xs text-base-content/65 mt-0.5 leading-relaxed">
+                  {{
+                    currentLocale === "de"
+                      ? "Optionaler Direkt-Upload & JSON-Export für bonndata.uni-bonn.de (Universität Bonn / BCDH). Standardmäßig deaktiviert, damit externe Nutzende eine aufgeräumte Exportleiste sehen."
+                      : "Optional direct upload & JSON export for bonndata.uni-bonn.de (University of Bonn / BCDH). Disabled by default to keep the export panel clean for external users."
+                  }}
+                </p>
+              </div>
+            </div>
+            <input
+              id="api-bonndata-toggle"
+              type="checkbox"
+              v-model="form.bonnDataExportEnabled"
+              :aria-label="
+                currentLocale === 'de'
+                  ? 'BonnData / Dataverse Export aktivieren'
+                  : 'Enable BonnData / Dataverse Export'
+              "
+              class="toggle toggle-primary toggle-sm shrink-0"
+            />
+          </label>
         </div>
       </div>
 
@@ -321,13 +377,26 @@ const handleModalEscape = (e) => {
     emit("close");
   }
 };
+let closeTimerId = null;
+
+const clearCloseTimer = () => {
+  if (closeTimerId !== null) {
+    clearTimeout(closeTimerId);
+    closeTimerId = null;
+  }
+};
+
 onMounted(() => window.addEventListener("keydown", handleModalEscape));
-onBeforeUnmount(() => window.removeEventListener("keydown", handleModalEscape));
+onBeforeUnmount(() => {
+  window.removeEventListener("keydown", handleModalEscape);
+  clearCloseTimer();
+});
 const saved = ref(false);
 
 const form = reactive({
   geonamesUsername: apiCredentials.geonamesUsername || "",
   geonamesPassword: apiCredentials.geonamesPassword || "",
+  bonnDataExportEnabled: Boolean(apiCredentials.bonnDataExportEnabled),
 });
 
 watch(
@@ -336,6 +405,7 @@ watch(
     if (val) {
       form.geonamesUsername = apiCredentials.geonamesUsername || "";
       form.geonamesPassword = apiCredentials.geonamesPassword || "";
+      form.bonnDataExportEnabled = Boolean(apiCredentials.bonnDataExportEnabled);
       saved.value = false;
       testResult.value = null;
     }
@@ -410,9 +480,11 @@ const testGeonamesConnection = async () => {
 };
 
 const saveSettings = () => {
+  clearCloseTimer();
   saveApiCredentials({ ...form });
   saved.value = true;
-  setTimeout(() => {
+  closeTimerId = setTimeout(() => {
+    closeTimerId = null;
     saved.value = false;
     emit("close");
   }, 1200);

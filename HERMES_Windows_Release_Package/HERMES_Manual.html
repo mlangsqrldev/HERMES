@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HERMES — Wissenschaftliches Handbuch &amp; Funktionsreferenz | Scholarly Manual &amp; Feature Reference</title>
-  <meta name="description" content="Vollständiges Handbuch für HERMES (Heritage Metadata Entry System, v0.1.36): CARARE 2.0.6, 3D-Digitalisierung, IPTC-KI-Transparenz, 5-Dimensionen-DAP, Normdaten, BagIt RFC 8493 und BonnData/Dataverse." />
+  <meta name="description" content="Vollständiges Handbuch für HERMES (Heritage Metadata Entry System, v0.1.37): CARARE 2.0.6, 3D-Digitalisierung, IPTC-KI-Transparenz, 5-Dimensionen-DAP, Normdaten, BagIt RFC 8493 und BonnData/Dataverse." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1235,7 +1235,7 @@
         <div class="brand-meta">
           <div class="brand-meta-top">
             <span class="brand-name">HERMES</span>
-            <span class="version-chip">v0.1.36</span>
+            <span class="version-chip">v0.1.37</span>
           </div>
           <span class="brand-sub">
             <span class="lang-de">Wissenschaftliches Benutzerhandbuch &amp; CARARE 2.0.6 Referenz</span>
@@ -1393,6 +1393,7 @@
         <li><a class="toc-link" href="#fields"><span class="toc-num">12</span><span class="lang-de">CARARE-2.0.6-Feldlexikon</span><span class="lang-en">CARARE 2.0.6 Field Directory</span></a></li>
         <li><a class="toc-link" href="#checklist"><span class="toc-num">13</span><span class="lang-de">Checkliste &amp; Tastenkürzel</span><span class="lang-en">Checklist &amp; Shortcuts</span></a></li>
         <li><a class="toc-link" href="#faq"><span class="toc-num">14</span><span class="lang-de">FAQ &amp; Fehlerbehebung</span><span class="lang-en">FAQ &amp; Troubleshooting</span></a></li>
+        <li><a class="toc-link" href="#bonndata-extension"><span class="toc-num">15</span><span class="lang-de">Repository-Extension: BonnData</span><span class="lang-en">Repository Extension: BonnData</span></a></li>
       </ul>
     </aside>
 
@@ -1595,8 +1596,8 @@
             <text x="698" y="254" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#b4bfd0">• Klick auf Zeile → Feld</text>
           </svg>
           <p class="diagram-caption">
-            <span class="lang-de">Abb. 1: Aufbau der HERMES-Oberfläche (v0.1.36) mit globaler Kopfzeile, Qualitätsampel-Seitenleiste, Formularbereich und ein-/ausblendbarem Live-XML-Splitscreen.</span>
-            <span class="lang-en">Fig. 1: HERMES workspace layout (v0.1.36) showing the global header bar, traffic-light navigation dock, form workspace, and toggleable Live XML split-screen.</span>
+            <span class="lang-de">Abb. 1: Aufbau der HERMES-Oberfläche (v0.1.37) mit globaler Kopfzeile, Qualitätsampel-Seitenleiste, Formularbereich und ein-/ausblendbarem Live-XML-Splitscreen.</span>
+            <span class="lang-en">Fig. 1: HERMES workspace layout (v0.1.37) showing the global header bar, traffic-light navigation dock, form workspace, and toggleable Live XML split-screen.</span>
           </p>
         </div>
 
@@ -2332,16 +2333,16 @@
           </div>
 
           <div class="card card-top-violet" style="grid-column: span 2;">
-            <div class="card-header-row"><span class="card-icon">🏛️</span><span class="pill pill-violet">Export 5 · Direct API &amp; JSON</span></div>
-            <h3><span class="lang-de">BonnData / Dataverse Direkt-Export</span><span class="lang-en">BonnData / Dataverse Direct Export</span></h3>
+            <div class="card-header-row"><span class="card-icon">🏛️</span><span class="pill pill-violet">Export 5 · Optional Extension</span></div>
+            <h3><span class="lang-de">BonnData / Dataverse Direkt-Export (optionale Repository-Extension)</span><span class="lang-en">BonnData / Dataverse Direct Export (Optional Repository Extension)</span></h3>
             <p>
-              <span class="lang-de">Öffnet das dedizierte <strong>BonnData-Export-Modal</strong> für <code>bonndata.uni-bonn.de</code> (und kompatible Dataverse-Instanzen):</span>
-              <span class="lang-en">Opens the dedicated <strong>BonnData Export Modal</strong> for <code>bonndata.uni-bonn.de</code> (and compatible Dataverse instances):</span>
+              <span class="lang-de">Standardmäßig <strong>deaktiviert</strong> (aktivierbar unter <strong>🔑 APIs → BonnData / Dataverse Export</strong>), damit externe Nutzende eine aufgeräumte Exportleiste sehen. Dient zugleich als Vorlage für andere Repositorien:</span>
+              <span class="lang-en"><strong>Disabled by default</strong> (enable under <strong>🔑 APIs → BonnData / Dataverse Export</strong>) to keep the export sidebar clean for external users. Also serves as an open template for other repositories:</span>
             </p>
             <ul>
-              <li><span class="lang-de"><strong>API-Token (<code>X-Dataverse-key</code>):</strong> Lokal gespeichert, umschaltbar sichtbar/verdeckt.</span><span class="lang-en"><strong>API Token (<code>X-Dataverse-key</code>):</strong> Stored locally with show/hide toggle.</span></li>
-              <li><span class="lang-de"><strong>Ziel-Collection &amp; Metadatensprache:</strong> Lädt verfügbare Dataverses per Klick (<code>↻ Dataverses laden</code>) und prüft automatisch die erlaubte <code>metadataLanguage</code> der Collection (z. B. <code>en</code> für <code>3D</code>, <code>en</code>/<code>de-DE</code> für <code>bcdh</code>).</span><span class="lang-en"><strong>Target Collection &amp; Language:</strong> Fetches available Dataverses in 1 click (<code>↻ Load Dataverses</code>) and automatically checks allowed <code>metadataLanguage</code> values (e.g., <code>en</code> for <code>3D</code>, <code>en</code>/<code>de-DE</code> for <code>bcdh</code>).</span></li>
-              <li><span class="lang-de"><strong>Direkt-Upload oder JSON-Download:</strong> Lädt Datensatz-Metadaten, CARARE-XML, Markdown-Bericht und ausgewählte 3D-Dateien direkt hoch — oder speichert das fertige Dataverse-JSON lokal.</span><span class="lang-en"><strong>Direct Upload or JSON Download:</strong> Uploads dataset metadata, CARARE XML, Markdown report, and selected 3D files directly — or downloads the ready-to-import Dataverse JSON locally.</span></li>
+              <li><span class="lang-de"><strong>API-Token (<code>X-Dataverse-key</code>):</strong> Standardmäßig nur für die aktuelle Sitzung (<code>sessionStorage</code>), optional lokal merkbar und jederzeit per 🗑️ löschbar.</span><span class="lang-en"><strong>API Token (<code>X-Dataverse-key</code>):</strong> Stored in <code>sessionStorage</code> by default, with optional local persistence and a 🗑️ clear button.</span></li>
+              <li><span class="lang-de"><strong>Ziel-Collection, Metadatensprache &amp; Gesamtlizenz:</strong> Explizite Auswahl der Ziel-Collection und Gesamtlizenz (inkl. automatischer Warnung bei Mischlizenzen, Lizenz-Herabstufung oder <code>Restricted access</code>).</span><span class="lang-en"><strong>Target Collection, Language &amp; Overall License:</strong> Explicit target collection and dataset-level license choice (with automatic warnings for mixed licenses, downgrades, or <code>Restricted access</code>).</span></li>
+              <li><span class="lang-de"><strong>Vollständiges Feld-für-Feld-Mapping &amp; Template-Anleitung:</strong> Siehe <a href="#bonndata-extension"><strong>Abschnitt 15 (Repository-Extension: BonnData / Dataverse)</strong></a>.</span><span class="lang-en"><strong>Complete Field-by-Field Mapping &amp; Template Guide:</strong> See <a href="#bonndata-extension"><strong>Section 15 (Repository Extension: BonnData / Dataverse)</strong></a>.</span></li>
             </ul>
           </div>
         </div>
@@ -2360,43 +2361,6 @@
               <span class="lang-en">Toggle <strong>💻 XML Preview</strong> in the top-right header to inspect generated CARARE 2.0.6 XML side-by-side with your forms. Drag the vertical <strong>resizer handle</strong> to adjust width (persisted automatically). The resource jump bar leaps to Collection, any Heritage Asset, Digital Resource, or Activity; <strong>clicking an XML line</strong> jumps right back to the matching form field! <em>Tip for 30+ records:</em> Closing the XML preview automatically pauses live XML rebuilding for maximum typing speed.</span>
             </p>
           </div>
-        </div>
-
-        <h3 class="sec-subhead">
-          <span>🗺️</span>
-          <span class="lang-de">Vollständiges Schema-Mapping: CARARE 2.0.6 → BonnData / Dataverse</span>
-          <span class="lang-en">Complete Schema Mapping: CARARE 2.0.6 → BonnData / Dataverse</span>
-        </h3>
-
-        <div class="table-wrap">
-          <table class="doc-table">
-            <thead>
-              <tr>
-                <th>CARARE 2.0.6 (HERMES)</th>
-                <th>BonnData / Dataverse Native JSON</th>
-                <th><span class="lang-de">Hinweise</span><span class="lang-en">Notes</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>xml:lang</code> / Metadatensprache</td><td><code>metadataLanguage</code> (Top-Level)</td><td><span class="lang-de"><code>"en"</code> (<code>3D</code>/<code>bcdh</code>) oder <code>"de-DE"</code> (<code>bcdh</code>)</span><span class="lang-en"><code>"en"</code> (<code>3D</code>/<code>bcdh</code>) or <code>"de-DE"</code> (<code>bcdh</code>)</span></td></tr>
-              <tr><td><span class="lang-de">Globale Rechte / Lizenz</span><span class="lang-en">Global Rights / License</span></td><td><code>datasetVersion.license</code></td><td>CC BY 4.0, CC0 1.0, CC BY-SA 4.0 …</td></tr>
-              <tr><td><code>collectionInformation/title</code> (preferred)</td><td><code>citation.title</code></td><td><span class="lang-de">Haupttitel des Datasets</span><span class="lang-en">Primary dataset title</span></td></tr>
-              <tr><td><span class="lang-de">Weitere Titel &amp; <code>appellation/name</code></span><span class="lang-en">Additional titles &amp; <code>appellation/name</code></span></td><td><code>citation.alternativeTitle</code></td><td><span class="lang-de">CARARE hat kein <code>&lt;subtitle&gt;</code>; alle Alternativtitel gehen hierher</span><span class="lang-en">CARARE has no <code>&lt;subtitle&gt;</code>; all secondary titles map here</span></td></tr>
-              <tr><td><code>digitalResource/isShownAt</code> / <code>link</code></td><td><code>citation.alternativeURL</code> &amp; <code>accessToSources</code></td><td><span class="lang-de">Direktlink / 3D-Viewer-URL</span><span class="lang-en">Direct resource / 3D viewer URL</span></td></tr>
-              <tr><td><span class="lang-de">Sammlungs-, Inventar-, Datensatz- &amp; Aktivitäts-IDs</span><span class="lang-en">Collection, accession, record &amp; activity IDs</span></td><td><code>citation.otherId</code></td><td><span class="lang-de">inkl. <code>otherIdAgency</code></span><span class="lang-en">incl. <code>otherIdAgency</code></span></td></tr>
-              <tr><td><span class="lang-de">Kontakte &amp; Akteure (<code>actors</code>)</span><span class="lang-en">Contacts &amp; actors (<code>actors</code>)</span></td><td><code>citation.author</code> &amp; <code>citation.contributor</code></td><td><span class="lang-de">GND / ORCID / ROR ohne URL-Präfix</span><span class="lang-en">GND / ORCID / ROR without URL prefix</span></td></tr>
-              <tr><td><code>creation/contacts</code></td><td><code>citation.datasetContact</code> &amp; <code>depositor</code></td><td><span class="lang-de">Name, Organisation, E-Mail (Dataverse verbirgt E-Mails öffentlich als Spamschutz)</span><span class="lang-en">Name, org, email (Dataverse masks raw emails publicly for spam protection)</span></td></tr>
-              <tr><td><code>statement</code>, <code>description</code>, <code>DAP-1..5</code></td><td><code>citation.dsDescription</code></td><td><span class="lang-de">inkl. <code>dsDescriptionDate</code></span><span class="lang-en">incl. <code>dsDescriptionDate</code></span></td></tr>
-              <tr><td><span class="lang-de">Schlagwörter, Material, Objekttyp</span><span class="lang-en">Keywords, material, object type</span></td><td><code>citation.freeKeyword</code>, <code>keyword</code>, <code>topicClassification</code></td><td><span class="lang-de">inkl. HECTOR / Getty AAT / Wikidata URIs</span><span class="lang-en">incl. HECTOR / Getty AAT / Wikidata URIs</span></td></tr>
-              <tr><td><code>activity/consistsOf/software</code></td><td><code>citation.software</code></td><td><span class="lang-de">Aufgetrennt in Name &amp; Version</span><span class="lang-en">Split into name &amp; version</span></td></tr>
-              <tr><td><code>collectionInformation/source</code> &amp; <code>creation/date</code></td><td><code>citation.producer</code>, <code>productionDate</code>, <code>dateOfDeposit</code></td><td><span class="lang-de">Einrichtung &amp; Erstellungsdatum</span><span class="lang-en">Provider institution &amp; creation date</span></td></tr>
-              <tr><td><code>activity/temporal</code></td><td><code>citation.dateOfCollection</code></td><td><span class="lang-de">Kampagnen-/Erhebungszeitraum</span><span class="lang-en">Campaign / capture time span</span></td></tr>
-              <tr><td><code>provenance</code> &amp; <code>repositoryLocation</code></td><td><code>citation.originOfSources</code></td><td><span class="lang-de">Herkunft &amp; Aufbewahrungsort</span><span class="lang-en">Provenance &amp; repository</span></td></tr>
-              <tr><td><code>heritageAssetType</code> &amp; <code>materials</code></td><td><code>citation.characteristicOfSources</code></td><td><span class="lang-de">Objektart &amp; Werkstoff</span><span class="lang-en">Object type &amp; material</span></td></tr>
-              <tr><td><code>heritageAsset/references</code></td><td><code>citation.publication</code></td><td><span class="lang-de">Literaturzitat + DOI/URL</span><span class="lang-en">Citation + DOI/URL</span></td></tr>
-              <tr><td><code>spatial</code> (Land, Ort, <code>historicalName</code>, Lat/Lon)</td><td><code>geospatial.geographicCoverage</code> &amp; <code>geographicBoundingBox</code></td><td><span class="lang-de">inkl. Pleiades-/GeoNames-URI</span><span class="lang-en">incl. Pleiades / GeoNames URI</span></td></tr>
-            </tbody>
-          </table>
         </div>
       </section>
 
@@ -2819,7 +2783,7 @@
             <span class="lang-de">Druckbare Qualitäts-Checkliste &amp; Tastenkürzel</span>
             <span class="lang-en">Printable Quality Checklist &amp; Keyboard Shortcuts</span>
           </h2>
-          <span class="pill pill-emerald">v0.1.36 Ready</span>
+          <span class="pill pill-emerald">v0.1.37 Ready</span>
         </div>
 
         <div class="grid-2" style="margin-bottom:1.5rem;">
@@ -2853,7 +2817,7 @@
               <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--ink);">HERMES — <span class="lang-de">Freigabe- &amp; Export-Checkliste</span><span class="lang-en">Release &amp; Export Checklist</span></h3>
               <span style="font-size:0.78rem;color:var(--ink-muted);">CARARE 2.0.6 XSD · HECTOR 3D · IPTC AI · 5-Dimension DAP · RFC 8493 BagIt · BonnData</span>
             </div>
-            <span class="pill pill-accent">HERMES v0.1.36</span>
+            <span class="pill pill-accent">HERMES v0.1.37</span>
           </div>
 
           <div class="grid-2">
@@ -2962,9 +2926,226 @@
               <span class="faq-chevron">▼</span>
             </button>
             <div class="faq-a">
-              <span class="lang-de"><strong>• CARARE XML (Batch):</strong> Ein gemeinsames Dokument für Europeana/DDB oder zum Weiterbearbeiten in HERMES.<br><strong>• Einzel-XMLs (ZIP):</strong> Wenn ein Zielsystem pro Objekt exakt eine XML-Datei verlangt.<br><strong>• BagIt (ZIP):</strong> Langzeitarchivierung inkl. 3D-Dateien und SHA-256-Prüfsummen (RFC 8493).<br><strong>• PDF-Bericht:</strong> Lesbare Projektdokumentation für Museen, Gutachten und Publikationen.<br><strong>• BonnData Export:</strong> Veröffentlichung mit zitierbarem DOI in einem Dataverse-Repositorium.</span>
-              <span class="lang-en"><strong>• CARARE XML (Batch):</strong> One combined file for Europeana/aggregators or re-importing into HERMES.<br><strong>• Split Single-XMLs (ZIP):</strong> When a repository requires one standalone XML per heritage object.<br><strong>• BagIt (ZIP):</strong> Long-term preservation bundling 3D files and SHA-256 manifests (RFC 8493).<br><strong>• PDF Report:</strong> Human-readable scholarly documentation for museums and publications.<br><strong>• BonnData Export:</strong> Publishing with a citable DOI in a Dataverse repository.</span>
+              <span class="lang-de"><strong>• CARARE XML (Batch):</strong> Ein gemeinsames Dokument für Europeana/DDB oder zum Weiterbearbeiten in HERMES.<br><strong>• Einzel-XMLs (ZIP):</strong> Wenn ein Zielsystem pro Objekt exakt eine XML-Datei verlangt.<br><strong>• BagIt (ZIP):</strong> Langzeitarchivierung inkl. 3D-Dateien und SHA-256-Prüfsummen (RFC 8493).<br><strong>• PDF-Bericht:</strong> Lesbare Projektdokumentation für Museen, Gutachten und Publikationen.<br><strong>• BonnData Export:</strong> Optionale Repository-Extension (standardmäßig deaktiviert; per Toggle unter <strong>🔑 APIs</strong> aktivierbar) zur Veröffentlichung mit zitierbarem DOI in BonnData / Dataverse — zugleich als Template für andere Repositorien nutzbar.</span>
+              <span class="lang-en"><strong>• CARARE XML (Batch):</strong> One combined file for Europeana/aggregators or re-importing into HERMES.<br><strong>• Split Single-XMLs (ZIP):</strong> When a repository requires one standalone XML per heritage object.<br><strong>• BagIt (ZIP):</strong> Long-term preservation bundling 3D files and SHA-256 manifests (RFC 8493).<br><strong>• PDF Report:</strong> Human-readable scholarly documentation for museums and publications.<br><strong>• BonnData Export:</strong> Optional repository extension (disabled by default; toggle in API Settings 🔑) for publishing with a citable DOI in BonnData / Dataverse — also usable as a template for other repositories.</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           15 · REPOSITORY-EXTENSION: BONNDATA / DATAVERSE (TEMPLATE & MAPPING)
+           ==================================================================== -->
+      <section class="doc-section" id="bonndata-extension">
+        <div class="sec-head">
+          <h2>
+            <span class="sec-num">15</span>
+            <span class="lang-de">Repository-Extension: BonnData / Dataverse (Vorlage &amp; Feld-für-Feld-Mapping)</span>
+            <span class="lang-en">Repository Extension: BonnData / Dataverse (Template &amp; Field-by-Field Mapping)</span>
+          </h2>
+          <span class="pill pill-emerald">Optional Extension · Template</span>
+        </div>
+
+        <p class="lead">
+          <span class="lang-de">
+            Die <strong>BonnData-Anbindung</strong> ist eine <strong>optionale, institutionelle Erweiterung (Extension)</strong> für das Forschungsdatenrepositorium der Universität Bonn (<code>bonndata.uni-bonn.de</code>, basierend auf Dataverse). Sie ist für externe Nutzende <strong>standardmäßig deaktiviert</strong>, damit die Exportleiste schlank und neutral bleibt — und dient gleichzeitig als <strong>offene Referenz-Vorlage (Template)</strong>, um HERMES mit geringem Aufwand an andere Repositorien (weitere Dataverse-Instanzen, Zenodo, RADAR, ARCHE, IANUS, DaSCH) anzubinden.
+          </span>
+          <span class="lang-en">
+            The <strong>BonnData integration</strong> is an <strong>optional institutional extension</strong> built for the University of Bonn's research data repository (<code>bonndata.uni-bonn.de</code>, powered by Dataverse). It is <strong>disabled by default</strong> to keep the export panel clean and repository-agnostic for external users — while serving as an <strong>open-source reference template</strong> for adapting HERMES to other repositories (other Dataverse instances, Zenodo, RADAR, ARCHE, IANUS, DaSCH).
+          </span>
+        </p>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">🧩</div>
+          <div class="callout-body">
+            <h4>
+              <span class="lang-de">Aktivierung &amp; Nutzung als Template für eigene Repositorien</span>
+              <span class="lang-en">Activation &amp; Using This Extension as a Template for Other Repositories</span>
+            </h4>
+            <p>
+              <span class="lang-de">
+                <strong>Aktivieren / Deaktivieren:</strong> Öffnen Sie oben rechts die <strong>API-Einstellungen (🔑)</strong> und schalten Sie <strong>„BonnData / Dataverse Export“</strong> ein oder aus. Die Einstellung wird lokal im Browser gespeichert (<code>hermes_api_credentials.bonnDataExportEnabled</code>).<br />
+                <strong>Als Vorlage anpassen:</strong> Die gesamte Transformationslogik ist sauber gekapselt in <code>src/utils/bonndataExporter.js</code> (CARARE 2.0.6 → Dataverse JSON) und <code>src/components/BonnDataExportModal.vue</code> (API-Client &amp; Upload-Dialog). Für andere Dataverse-Repositorien reicht oft das Ändern der <code>baseUrl</code>; für Zenodo, RADAR oder ARCHE lässt sich <code>buildBonnDataJson()</code> direkt als Blaupause für einen eigenen Exporter kopieren.
+              </span>
+              <span class="lang-en">
+                <strong>Enable / Disable:</strong> Open <strong>API Settings (🔑)</strong> in the top bar and toggle <strong>"BonnData / Dataverse Export"</strong> on or off. The preference is stored locally (<code>hermes_api_credentials.bonnDataExportEnabled</code>).<br />
+                <strong>Adapt as a Template:</strong> All mapping and upload logic is cleanly isolated in <code>src/utils/bonndataExporter.js</code> (CARARE 2.0.6 → Dataverse JSON) and <code>src/components/BonnDataExportModal.vue</code> (API client &amp; upload modal). For other Dataverse installations, changing <code>baseUrl</code> is often sufficient; for Zenodo, RADAR, or ARCHE, <code>buildBonnDataJson()</code> can be copied directly as a blueprint.
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <h3 class="sec-subhead">
+          <span>🗺️</span>
+          <span class="lang-de">Feld-für-Feld-Mapping: CARARE 2.0.6 → BonnData / Dataverse Citation &amp; Geospatial Metadata</span>
+          <span class="lang-en">Field-by-Field Mapping: CARARE 2.0.6 → BonnData / Dataverse Citation &amp; Geospatial Metadata</span>
+        </h3>
+
+        <div class="table-wrap">
+          <table class="doc-table" style="table-layout:fixed;width:100%;">
+            <colgroup>
+              <col style="width:23%;" />
+              <col style="width:31%;" />
+              <col style="width:46%;" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th><span class="lang-de">BonnData / Dataverse Feld</span><span class="lang-en">BonnData / Dataverse Field</span></th>
+                <th><span class="lang-de">CARARE 2.0.6 Quelle in HERMES</span><span class="lang-en">CARARE 2.0.6 Source in HERMES</span></th>
+                <th><span class="lang-de">Mapping-Regel &amp; Bereinigung</span><span class="lang-en">Mapping Rule &amp; Normalization</span></th>
+              </tr>
+            </thead>
+            <tbody style="overflow-wrap:anywhere;">
+              <tr>
+                <td><code>metadataLanguage</code></td>
+                <td><span class="lang-de">Auswahl im BonnData-Modal (geprüft gegen Ziel-Collection)</span><span class="lang-en">Selection in BonnData modal (validated against target collection)</span></td>
+                <td><span class="lang-de">Top-Level-Feld der Dataverse-API (z. B. <code>"en"</code> für <code>3D</code>, <code>"en"</code> oder <code>"de-DE"</code> für <code>bcdh</code>).</span><span class="lang-en">Top-level Dataverse API field (e.g., <code>"en"</code> for <code>3D</code>, <code>"en"</code> or <code>"de-DE"</code> for <code>bcdh</code>).</span></td>
+              </tr>
+              <tr>
+                <td><code>title</code></td>
+                <td><code>collectionInformation.title</code> → <span class="lang-de">Fallback</span><span class="lang-en">fallback</span> <code>digitalResource</code> / <code>heritageAsset</code> <code>appellation.name</code></td>
+                <td><span class="lang-de">Bevorzugter Haupttitel (<code>preferred="true"</code>).</span><span class="lang-en">Preferred primary title (<code>preferred="true"</code>).</span></td>
+              </tr>
+              <tr>
+                <td><code>alternativeTitle</code></td>
+                <td><span class="lang-de">Weitere Titel aus</span><span class="lang-en">Additional titles from</span> <code>collectionInformation.title</code> &amp; <code>heritageAsset.appellation.name</code></td>
+                <td><span class="lang-de">Dedupliziert gegen <code>title</code>; einzelne Dateititel (<code>digitalResource</code>) werden bewusst <em>nicht</em> eingemischt.</span><span class="lang-en">Deduplicated against <code>title</code>; per-file <code>digitalResource</code> derivative titles are intentionally excluded.</span></td>
+              </tr>
+              <tr>
+                <td><code>alternativeURL</code></td>
+                <td><code>digitalResource.isShownAt</code> (<span class="lang-de">Fallback</span><span class="lang-en">fallback</span> <code>link</code>)</td>
+                <td><span class="lang-de">Erste gültige <code>http(s)://</code>-URL (z. B. Museumskatalog-Permalink).</span><span class="lang-en">First valid <code>http(s)://</code> URL (e.g., museum catalog permalink).</span></td>
+              </tr>
+              <tr>
+                <td><code>otherId</code></td>
+                <td><code>heritageAsset.appellation.id</code>, <code>repositoryLocation.inventoryNumber</code>, <code>dcRelation</code> (<span class="lang-de">z. B.</span><span class="lang-en">e.g.</span> Arachne)</td>
+                <td><span class="lang-de">Nur externe Objekt-/Katalog-IDs; interne CARARE-Record-IDs von DigitalResources/Activities werden ausgefiltert.</span><span class="lang-en">External object/catalog IDs only; internal CARARE record IDs of DigitalResources/Activities are omitted.</span></td>
+              </tr>
+              <tr>
+                <td><code>author</code></td>
+                <td><span class="lang-de">Personen aus</span><span class="lang-en">Persons from</span> <code>collection.contacts</code>, <code>activity.actors</code>, <code>digitalResource.actors</code></td>
+                <td><span class="lang-de">Name, Affiliation sowie Schema-Erkennung (<code>ORCID</code>, <code>GND</code>, <code>ROR</code> ohne URL-Präfix). Historische Künstler aus <code>heritageAsset.actors</code> werden <em>nicht</em> als Datensatz-Autoren geführt.</span><span class="lang-en">Name, affiliation, and identifier scheme detection (<code>ORCID</code>, <code>GND</code>, <code>ROR</code> without URL prefix). Historical creators from <code>heritageAsset.actors</code> are excluded.</span></td>
+              </tr>
+              <tr>
+                <td><code>datasetContact</code> &amp; <code>depositor</code></td>
+                <td><code>collection.contacts</code>, <code>digitalResource/heritageAsset.recordInformation.creation.contacts</code></td>
+                <td><span class="lang-de">Name, Organisation und E-Mail (Pflichtfeld in BonnData; fehlende E-Mail erzeugt Warnung im Modal). Der erste Kontaktname wird zusätzlich als <code>depositor</code> gesetzt.</span><span class="lang-en">Name, organization, and email (required on BonnData; missing email triggers a warning in the modal). First contact name is also mapped to <code>depositor</code>.</span></td>
+              </tr>
+              <tr>
+                <td><code>dsDescription</code></td>
+                <td><code>heritageAsset.characters.description</code> (<span class="lang-de">Fallback</span><span class="lang-en">fallback</span> <code>collection.statement</code>) + <span class="lang-de">DAP-Hinweis aus</span><span class="lang-en">DAP summary note from</span> <code>activity.consistsOf</code></td>
+                <td><span class="lang-de">Prägnante Objektbeschreibung plus sauberer Verweis auf das vollständige 5-Dimensionen-DAP (über alle Activities aggregiert) im CARARE-XML-/BagIt-Paket.</span><span class="lang-en">Concise object description plus a clean reference to the full 5-dimension DAP (aggregated across all activities) in the CARARE XML / BagIt package.</span></td>
+              </tr>
+              <tr>
+                <td><code>subject</code></td>
+                <td><span class="lang-de">Konstante (Dataverse-Vokabular)</span><span class="lang-en">Constant (Dataverse vocabulary)</span></td>
+                <td><code>Arts and Humanities</code></td>
+              </tr>
+              <tr>
+                <td><code>freeKeyword</code></td>
+                <td><code>collection.keywords</code>, <code>heritageAsset.keywords</code>, <code>materials</code>, <code>monumentType</code> (<span class="lang-de">ohne URI</span><span class="lang-en">without URI</span>)</td>
+                <td><span class="lang-de">Reine Schlagwörter ohne rohe URLs; Begriffe, die bereits als kontrolliertes <code>keyword</code> mit URI existieren, werden dedupliziert.</span><span class="lang-en">Plain terms without raw URLs; terms already promoted to controlled <code>keyword</code> entries are deduplicated.</span></td>
+              </tr>
+              <tr>
+                <td><code>keyword</code></td>
+                <td><span class="lang-de">Kontrollierte Begriffe mit <code>termUID</code> oder eingebetteter <code>(https://...)</code>-URI</span><span class="lang-en">Controlled terms with <code>termUID</code> or embedded <code>(https://...)</code> URI</span></td>
+                <td><span class="lang-de">Automatische Trennung in <code>keywordValue</code>, <code>keywordVocabulary</code> (HECTOR, Getty AAT, Wikidata, GND, PeriodO, Pleiades, GeoNames) und geprüfte <code>http(s)://</code>-<code>keywordVocabularyURI</code>.</span><span class="lang-en">Splits cleanly into <code>keywordValue</code>, <code>keywordVocabulary</code> (HECTOR, Getty AAT, Wikidata, GND, PeriodO, Pleiades, GeoNames), and validated <code>http(s)://</code> <code>keywordVocabularyURI</code>.</span></td>
+              </tr>
+              <tr>
+                <td><code>topicClassification</code></td>
+                <td><code>heritageAssetType</code> (URI), <code>temporal.dateRangeQualifier</code> (PeriodO / HECTOR Epochs), <code>activity.methods</code> (HECTOR 3D)</td>
+                <td><span class="lang-de">Befüllt <code>topicClassKey</code>, <code>topicClassValue</code>, <code>topicClassVocab</code> und <code>topicClassVocabURI</code> automatisch aus validierten Normdaten-URIs.</span><span class="lang-en">Automatically populates <code>topicClassKey</code>, <code>topicClassValue</code>, <code>topicClassVocab</code>, and <code>topicClassVocabURI</code> from validated authority URIs.</span></td>
+              </tr>
+              <tr>
+                <td><code>publication</code></td>
+                <td><code>heritageAsset.references</code></td>
+                <td><span class="lang-de">Zitation, Relationstyp (<code>References</code> oder <code>IsReferencedBy</code>), automatisch erkannte DOI oder ISBN inkl. <code>publicationURL</code>.</span><span class="lang-en">Citation, relation type (<code>References</code> or <code>IsReferencedBy</code>), auto-parsed DOI or ISBN and <code>publicationURL</code>.</span></td>
+              </tr>
+              <tr>
+                <td><code>language</code></td>
+                <td><code>collection.recordInformation.language</code> / <span class="lang-de">Default-Sprache</span><span class="lang-en">default metadata language</span></td>
+                <td><span class="lang-de">ISO-Code (String oder Array) → Dataverse-Vokabular (<code>de</code> → <code>German</code>, <code>en</code> → <code>English</code> usw.).</span><span class="lang-en">ISO code (string or array) → Dataverse vocabulary (<code>de</code> → <code>German</code>, <code>en</code> → <code>English</code>, etc.).</span></td>
+              </tr>
+              <tr>
+                <td><code>producer</code></td>
+                <td><code>collection.recordInformation.source</code> + <code>dcRelation</code>-URL</td>
+                <td><span class="lang-de">Befüllt <code>producerName</code> und (falls vorhanden) <code>producerURL</code>; weitere Felder (Affiliation/Abkürzung) sind im Exporter-Template vorbereitet.</span><span class="lang-en">Populates <code>producerName</code> and (if available) <code>producerURL</code>; additional fields (affiliation/abbreviation) are supported in the exporter template.</span></td>
+              </tr>
+              <tr>
+                <td><code>distributor</code></td>
+                <td><code>digitalResource.publicationStatement.publisher</code></td>
+                <td><span class="lang-de">Befüllt <code>distributorName</code>; optionale Felder (Affiliation/Abkürzung/URL) sind im Exporter-Template vorbereitet.</span><span class="lang-en">Populates <code>distributorName</code>; optional fields (affiliation/abbreviation/URL) are supported in the exporter template.</span></td>
+              </tr>
+              <tr>
+                <td><code>grantNumber</code></td>
+                <td><code>collection.funding</code> / <code>collection.grantNumber</code></td>
+                <td><span class="lang-de">Fördergeber (<code>grantNumberAgency</code>, z. B. DFG – NFDI4Objects) und Förderkennzeichen (<code>grantNumberValue</code>, z. B. <code>501836407</code>).</span><span class="lang-en">Funding agency (<code>grantNumberAgency</code>, e.g., DFG – NFDI4Objects) and award number (<code>grantNumberValue</code>, e.g., <code>501836407</code>).</span></td>
+              </tr>
+              <tr>
+                <td><code>contributor</code></td>
+                <td><span class="lang-de">Institutionelle Kontakte &amp; weitere Akteure aus Collection, Activity &amp; DigitalResource</span><span class="lang-en">Institutional contacts &amp; remaining actors from Collection, Activity &amp; DigitalResource</span></td>
+                <td><span class="lang-de">Personen, die bereits unter <code>author</code> stehen, werden <em>nicht</em> dupliziert; institutionelle Kontakte (z. B. Museen, Zentren) werden sauber als Contributor geführt.</span><span class="lang-en">Persons already listed under <code>author</code> are never duplicated; institutional contacts (e.g., museums, centers) are cleanly recorded as contributors.</span></td>
+              </tr>
+              <tr>
+                <td><code>productionDate</code> / <code>dateOfDeposit</code> / <code>dateOfCollection</code> / <code>timePeriodCovered</code></td>
+                <td><code>collection.creation.date</code>, <code>activity.temporal</code>, <code>heritageAsset.temporal</code></td>
+                <td><span class="lang-de">ISO-Datum normalisiert auf Dataverse-Format (<code>YYYY</code>, <code>YYYY-MM</code>, <code>YYYY-MM-DD</code>; 3-stellige n.-Chr.-Jahre werden auf <code>0320</code> aufgefüllt). <em>Hinweis:</em> Dataverse unterstützt keine v.-Chr.-Daten in <code>timePeriodCovered</code> — antike Epochen werden daher über <code>topicClassification</code> (PeriodO / HECTOR Epochs) abgebildet.</span><span class="lang-en">ISO dates normalized to Dataverse format (<code>YYYY</code>, <code>YYYY-MM</code>, <code>YYYY-MM-DD</code>; 3-digit CE years padded to <code>0320</code>). <em>Note:</em> Dataverse does not support BCE dates in <code>timePeriodCovered</code> — ancient periods are instead represented via <code>topicClassification</code> (PeriodO / HECTOR Epochs).</span></td>
+              </tr>
+              <tr>
+                <td><code>kindOfData</code> &amp; <code>software</code></td>
+                <td><code>digitalResource</code> (<code>3d-model</code>) &amp; <code>activity.consistsOf.software</code></td>
+                <td><span class="lang-de">Trennt Softwarename und Versionsnummer automatisch (z. B. <code>Artec Studio</code> + <code>19</code>).</span><span class="lang-en">Automatically splits software name and version (e.g., <code>Artec Studio</code> + <code>19</code>).</span></td>
+              </tr>
+              <tr>
+                <td><code>series</code></td>
+                <td><code>collectionInformation.title</code> &amp; <code>collectionInformation.id</code></td>
+                <td><span class="lang-de">Verknüpft ein Einzelobjekt-Dataset mit seiner übergeordneten Sammlung.</span><span class="lang-en">Links an individual object dataset to its parent collection.</span></td>
+              </tr>
+              <tr>
+                <td><code>originOfSources</code> / <code>characteristicOfSources</code> / <code>accessToSources</code></td>
+                <td><code>heritageAsset.provenance</code>, <code>repositoryLocation</code>, <code>heritageAssetType</code>, <code>materials</code>, <code>isShownAt</code></td>
+                <td><span class="lang-de">Lesbare Kurzfassung ohne eingebettete URLs bei Materialien/Typen.</span><span class="lang-en">Human-readable summary with embedded material/type URLs stripped.</span></td>
+              </tr>
+              <tr>
+                <td><code>notesText</code></td>
+                <td><span class="lang-de">Projektstatistik (HERMES)</span><span class="lang-en">Project statistics (HERMES)</span></td>
+                <td><span class="lang-de">Zusammenfassung der enthaltenen Assets, 3D-Ressourcen und Activities (CARARE 2.0.6).</span><span class="lang-en">Summary of included Heritage Assets, 3D Resources, and Activities (CARARE 2.0.6).</span></td>
+              </tr>
+              <tr>
+                <td><code>geospatial.geographicCoverage</code> &amp; <code>geographicBoundingBox</code></td>
+                <td><code>heritageAsset.spatial</code> (<span class="lang-de">Fallback</span><span class="lang-en">fallback</span> <code>collection/activity.spatial</code>)</td>
+                <td><span class="lang-de">Objektspezifische Herkunft wird bevorzugt; über 45 ISO-Ländercodes (inkl. Mittelmeer- &amp; Vorderasien-Archäologie) werden auf Dataverse-Ländernamen gemappt. Punkt-Koordinaten werden nur als <code>geographicBoundingBox</code> ausgegeben, wenn genau ein Ort vorliegt (eindeutige Zuordnung, Lat/Lon-Wertebereich geprüft).</span><span class="lang-en">Prefers object-level provenance; maps 45+ ISO country codes (including Mediterranean &amp; Near Eastern archaeology) to Dataverse controlled names. Point coordinates are emitted as <code>geographicBoundingBox</code> only when a single location is present (unambiguous mapping, lat/lon bounds validated).</span></td>
+              </tr>
+              <tr>
+                <td><code>datasetVersion.license</code></td>
+                <td><span class="lang-de">Explizite Pflichtauswahl im <strong>BonnData-Export-Dialog</strong> (vorbelegt nur bei eindeutig erkannter CC-Lizenz)</span><span class="lang-en">Explicit mandatory choice in the <strong>BonnData Export Modal</strong> (pre-filled only when a recognized CC license is set)</span></td>
+                <td><span class="lang-de">Da BonnData/Dataverse <strong>genau eine Lizenz für den gesamten Datensatz</strong> vergibt, fragt HERMES vor Upload und JSON-Export gezielt nach der Gesamtlizenz (<code>CC BY 4.0</code>, <code>CC BY-SA 4.0</code>, <code>CC BY-NC 4.0</code>, <code>CC BY-NC-SA 4.0</code>, <code>CC BY-ND 4.0</code>, <code>CC BY-NC-ND 4.0</code>, <code>CC0 1.0</code>) und warnt automatisch bei Mischlizenzen, Lizenz-Herabstufung oder <code>Restricted access</code>.</span><span class="lang-en">Because BonnData/Dataverse assigns <strong>a single license to the entire dataset</strong>, HERMES explicitly requires selecting the overall dataset license before upload or JSON export (<code>CC BY 4.0</code>, <code>CC BY-SA 4.0</code>, <code>CC BY-NC 4.0</code>, <code>CC BY-NC-SA 4.0</code>, <code>CC BY-ND 4.0</code>, <code>CC BY-NC-ND 4.0</code>, <code>CC0 1.0</code>) and warns automatically on mixed licenses, license downgrades, or <code>Restricted access</code>.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-tip">
+          <div class="callout-icon">📁</div>
+          <div class="callout-body">
+            <h4>
+              <span class="lang-de">Empfohlene Ordnerstruktur im Repositorium (Dataverse Tree View)</span>
+              <span class="lang-en">Recommended Repository Folder Layout (Dataverse Tree View)</span>
+            </h4>
+            <p>
+              <span class="lang-de">
+                Für maximale Übersichtlichkeit bei 3D-Datensätzen in BonnData/Dataverse empfehlen wir eine dreiteilige Ordnerstruktur über <code>directoryLabel</code> (in Dataverse manuell im Draft oder per File-Metadata-API setzbar, ohne Einfluss auf die File-DOIs):<br />
+                <code>01_3D_Models/</code> (High-Poly-Master, Low-Poly-Derivat, Game-Ready <code>.glb</code>) ·
+                <code>02_Texture_Images/</code> (Fotogrammetrie-/Textur-Bilddatensatz) ·
+                <code>03_Documentation/</code> (vollständiger entpackter RFC-8493-BagIt-Ordner inkl. CARARE-XML &amp; Manifesten + optional <code>.tar.gz</code>-Archiv).
+              </span>
+              <span class="lang-en">
+                For clean navigation of 3D datasets in BonnData/Dataverse, we recommend a three-folder layout via <code>directoryLabel</code> (configured manually in the Dataverse draft or via the File Metadata API, preserving all File DOIs):<br />
+                <code>01_3D_Models/</code> (high-poly master, low-poly derivative, game-ready <code>.glb</code>) ·
+                <code>02_Texture_Images/</code> (photogrammetry/texture image dataset) ·
+                <code>03_Documentation/</code> (complete unpacked RFC 8493 BagIt folder with CARARE XML &amp; manifests + optional <code>.tar.gz</code> archive).
+              </span>
+            </p>
           </div>
         </div>
       </section>
@@ -2983,7 +3164,7 @@
           <span style="color:#E07A42;font-family:var(--font-display);font-weight:800;font-size:0.85rem;letter-spacing:0.06em;">ΗΕΡΜΗΣ</span>
         </div>
         <div>
-          <strong style="color:var(--ink);">HERMES — Heritage Metadata Entry System (v0.1.36)</strong><br />
+          <strong style="color:var(--ink);">HERMES — Heritage Metadata Entry System (v0.1.37)</strong><br />
           <span>Bonn Center for Digital Humanities (BCDH) · University of Bonn · Funded by DFG within NFDI4Objects</span>
         </div>
       </div>

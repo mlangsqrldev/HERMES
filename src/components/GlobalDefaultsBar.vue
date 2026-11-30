@@ -172,8 +172,8 @@
           @click="isApiSettingsOpen = true"
           :title="
             currentLocale === 'de'
-              ? 'API-Zugangsdaten für GeoNames, Wikidata und Pleiades konfigurieren'
-              : 'Configure API credentials for GeoNames, Wikidata and Pleiades'
+              ? 'GeoNames-Zugangsdaten & optionale Repository-Erweiterungen (z. B. BonnData) konfigurieren'
+              : 'Configure GeoNames credentials & optional repository extensions (e.g. BonnData)'
           "
         >
           <span class="text-sm">🔑</span>

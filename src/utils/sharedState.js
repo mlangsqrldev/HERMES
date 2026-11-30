@@ -952,6 +952,7 @@ const defaultApiCredentials = {
   geonamesUsername: "", // free account at geonames.org required
   geonamesPassword: "", // optional password or token
   wikidataLang: "de", // preferred language for Wikidata labels
+  bonnDataExportEnabled: false, // optional institutional BonnData/Dataverse upload integration (off by default)
 };
 
 const savedApiCredentialsRaw = (() => {
