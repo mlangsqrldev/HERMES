@@ -18,52 +18,29 @@ const enhanceTable = (table) => {
       if (idx === ths.length - 1) return; // no handle on last column
       if (th.querySelector(`:scope > .${HANDLE_CLASS}`)) return;
 
-      const computedPos = window.getComputedStyle(th).position;
-      if (computedPos === "static") {
-        th.style.position = "relative";
-      }
-
       const handle = document.createElement("span");
       handle.className = HANDLE_CLASS;
       handle.title = "Spaltenbreite ziehen / Drag to resize column";
-      Object.assign(handle.style, {
-        position: "absolute",
-        right: "0",
-        top: "4px",
-        bottom: "4px",
-        width: "6px",
-        cursor: "col-resize",
-        userSelect: "none",
-        borderRadius: "3px",
-        zIndex: "5",
-      });
-
-      handle.addEventListener("mouseenter", () => {
-        handle.style.backgroundColor = "rgba(59, 130, 246, 0.35)";
-      });
-      handle.addEventListener("mouseleave", () => {
-        if (!handle.dataset.dragging) {
-          handle.style.backgroundColor = "transparent";
-        }
-      });
 
       handle.addEventListener("mousedown", (e) => {
         e.preventDefault();
         e.stopPropagation();
         handle.dataset.dragging = "1";
-        handle.style.backgroundColor = "rgba(59, 130, 246, 0.55)";
 
         const startX = e.clientX;
         const startWidth = th.getBoundingClientRect().width;
         const minWidth = 48;
 
-        // Lock current column widths once before resizing so sibling columns stay stable
+        // Lock current column widths once before resizing (read all widths first, then write)
         if (table.style.tableLayout !== "fixed") {
-          ths.forEach((cell) => {
-            if (!cell.style.width) {
-              const w = Math.round(cell.getBoundingClientRect().width);
-              if (w > 0) cell.style.width = `${w}px`;
-            }
+          const measured = ths.map((cell) => ({
+            cell,
+            width: cell.style.width
+              ? 0
+              : Math.round(cell.getBoundingClientRect().width),
+          }));
+          measured.forEach(({ cell, width }) => {
+            if (width > 0) cell.style.width = `${width}px`;
           });
           table.style.tableLayout = "fixed";
         }
@@ -79,7 +56,6 @@ const enhanceTable = (table) => {
 
         const onMouseUp = () => {
           delete handle.dataset.dragging;
-          handle.style.backgroundColor = "transparent";
           window.removeEventListener("mousemove", onMouseMove);
           window.removeEventListener("mouseup", onMouseUp);
         };
@@ -98,26 +74,46 @@ const scanTables = (root = document) => {
   root.querySelectorAll("table").forEach(enhanceTable);
 };
 
+const nodeMayContainTableHeader = (node) => {
+  if (!node || node.nodeType !== 1) return false;
+  if (node.classList?.contains(HANDLE_CLASS)) return false;
+  const tag = node.tagName ? node.tagName.toLowerCase() : "";
+  if (tag === "table" || tag === "thead" || tag === "tr" || tag === "th") {
+    return true;
+  }
+  return (
+    typeof node.querySelector === "function" &&
+    node.querySelector("table") !== null
+  );
+};
+
 export function installTableColumnResizer() {
   if (typeof window === "undefined" || typeof document === "undefined") return;
   if (window.__hermesTableResizerInstalled) return;
   window.__hermesTableResizerInstalled = true;
 
+  let scanScheduled = false;
   const scheduleScan = () => {
-    window.requestAnimationFrame(() => scanTables(document));
+    if (scanScheduled) return;
+    scanScheduled = true;
+    window.requestAnimationFrame(() => {
+      scanScheduled = false;
+      scanTables(document);
+    });
   };
 
   scheduleScan();
 
   const observer = new MutationObserver((mutations) => {
-    let hasAddedNodes = false;
     for (const m of mutations) {
-      if (m.addedNodes && m.addedNodes.length > 0) {
-        hasAddedNodes = true;
-        break;
+      if (!m.addedNodes || m.addedNodes.length === 0) continue;
+      for (const node of m.addedNodes) {
+        if (nodeMayContainTableHeader(node)) {
+          scheduleScan();
+          return;
+        }
       }
     }
-    if (hasAddedNodes) scheduleScan();
   });
 
   observer.observe(document.body, {

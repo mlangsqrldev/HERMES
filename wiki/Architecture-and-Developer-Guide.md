@@ -55,7 +55,7 @@ HERMES/
 ├── public/
 │   ├── manual.html                     # Embedded bilingual scholarly manual (DE/EN, CJK-ready)
 │   ├── hermes-logo.svg                 # Favicon
-│   ├── hermes-vase-icon.png            # App header signet
+│   ├── hermes-vase-icon.webp           # App header signet
 │   └── CARARE_Demo_Collection_3D_Master_and_Derivatives.xml   # Built-in Demo Project
 ├── samples/                            # Sample CARARE 2.0.6 XML datasets (e.g. Giza Pyramid)
 ├── tests/                              # Vitest unit & roundtrip test suites

@@ -294,3 +294,31 @@ section,
   opacity: 0.78 !important;
   border-style: dashed !important;
 }
+
+/* Zero-specificity base positioning for resizable table headers (avoids JS getComputedStyle forced reflows) */
+@layer base {
+  :where(table > thead > tr > th) {
+    position: relative;
+  }
+}
+
+.hermes-col-resize-handle {
+  position: absolute;
+  right: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 6px;
+  cursor: col-resize;
+  user-select: none;
+  border-radius: 3px;
+  z-index: 5;
+  background-color: transparent;
+}
+
+.hermes-col-resize-handle:hover {
+  background-color: rgba(59, 130, 246, 0.35);
+}
+
+.hermes-col-resize-handle[data-dragging="1"] {
+  background-color: rgba(59, 130, 246, 0.55);
+}

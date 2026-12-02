@@ -66,7 +66,7 @@
           title="ΗΕΡΜΗΣ — HERMES"
         >
           <img
-            src="/hermes-vase-icon.png?v=signet1"
+            src="/hermes-vase-icon.webp"
             alt="ΗΕΡΜΗΣ"
             class="w-10 h-10 object-contain rounded-lg shrink-0"
           />

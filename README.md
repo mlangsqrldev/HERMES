@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/hermes-vase-icon.png" alt="HERMES Emblem" width="92" />
+  <img src="public/hermes-vase-icon.webp" alt="HERMES Emblem" width="92" />
 </p>
 
 <h1 align="center">HERMES — Heritage Metadata Entry System</h1>
