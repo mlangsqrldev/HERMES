@@ -952,7 +952,11 @@ const defaultApiCredentials = {
   geonamesUsername: "", // free account at geonames.org required
   geonamesPassword: "", // optional password or token
   wikidataLang: "de", // preferred language for Wikidata labels
-  bonnDataExportEnabled: false, // optional institutional BonnData/Dataverse upload integration (off by default)
+  bonnDataExportEnabled: false, // optional Dataverse / BonnData repository plugin (off by default)
+  dataversePreset: "bonndata", // bonndata | heidata | darus | grodata | custom
+  dataverseCustomUrl: "", // custom Dataverse base URL when dataversePreset === "custom"
+  zenodoExportEnabled: false, // optional Zenodo / InvenioRDM repository plugin (off by default)
+  zenodoEnvironment: "zenodo", // zenodo | zenodo-sandbox
 };
 
 const savedApiCredentialsRaw = (() => {
@@ -2099,8 +2103,9 @@ export const clearAllEquipment = () => {
   syncEquipmentToStorage();
 };
 
-// Shared Recent Spatial Locations (Last 5 across HeritageAsset, Activity & Collection)
+// Shared Recent Spatial Locations (Last 3 across HeritageAsset, Activity & Collection)
 const RECENT_SPATIAL_KEY = "hermes_recent_spatial_v1";
+const RECENT_PLACES_KEY = "hermes_recent_places_v1";
 const loadJsonArr = (key) => {
   try {
     const raw = localStorage.getItem(key);
@@ -2111,7 +2116,9 @@ const loadJsonArr = (key) => {
   }
 };
 
-export const recentSpatialLocations = ref(loadJsonArr(RECENT_SPATIAL_KEY));
+export const recentSpatialLocations = ref(
+  loadJsonArr(RECENT_SPATIAL_KEY).slice(0, 3),
+);
 
 export const recordRecentSpatialLocation = (sp) => {
   if (!sp || typeof sp !== "object") return;
@@ -2141,11 +2148,46 @@ export const recordRecentSpatialLocation = (sp) => {
   const filtered = recentSpatialLocations.value.filter(
     (x) => (x.label || "").toLowerCase() !== entry.label.toLowerCase(),
   );
-  recentSpatialLocations.value = [entry, ...filtered].slice(0, 5);
+  recentSpatialLocations.value = [entry, ...filtered].slice(0, 3);
   try {
     localStorage.setItem(RECENT_SPATIAL_KEY, JSON.stringify(recentSpatialLocations.value));
   } catch {}
   addOrUpdateSavedSpatial(entry);
+};
+
+// Shared Recent Places from PlaceAutocomplete (Last 3 per mode: 'ancient' / 'modern')
+export const recentPlaces = ref(loadJsonArr(RECENT_PLACES_KEY));
+
+export const recordRecentPlace = (item, placeMode = "modern") => {
+  if (!item || typeof item !== "object") return;
+  const name = String(item.name || "").trim();
+  const uri = String(item.uri || "").trim();
+  if (!name && !uri) return;
+  const normalizedMode = placeMode === "ancient" ? "ancient" : "modern";
+  const entry = {
+    id: item.id || uri || `${normalizedMode}_${name}`,
+    mode: normalizedMode,
+    name,
+    uri,
+    country: item.country || "",
+    countryCode: item.countryCode || "",
+    adminName1: item.adminName1 || "",
+    lat: item.lat != null ? String(item.lat) : "",
+    lng: item.lng != null ? String(item.lng) : "",
+    source: item.source || (normalizedMode === "ancient" ? "pleiades" : "geonames"),
+    description: item.description || "",
+  };
+  const sameMode = recentPlaces.value.filter(
+    (p) =>
+      p.mode === normalizedMode &&
+      ((entry.uri && p.uri && p.uri === entry.uri) ||
+        (p.name || "").toLowerCase() === name.toLowerCase()) === false,
+  );
+  const otherModes = recentPlaces.value.filter((p) => p.mode !== normalizedMode);
+  recentPlaces.value = [entry, ...sameMode.slice(0, 2), ...otherModes];
+  try {
+    localStorage.setItem(RECENT_PLACES_KEY, JSON.stringify(recentPlaces.value));
+  } catch {}
 };
 
 // Shared Recent References (Last 10 bibliographic entries with short code)

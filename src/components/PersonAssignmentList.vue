@@ -171,6 +171,67 @@
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+        <!-- ORCID Online Lookup for modern persons/contacts -->
+        <div
+          v-if="mode !== 'historical'"
+          class="sm:col-span-2 p-2.5 bg-primary/5 rounded-xl border border-primary/20 space-y-1.5"
+        >
+          <label class="label py-0">
+            <span class="label-text text-xs font-bold text-primary flex items-center gap-1.5">
+              <span>🔍</span>
+              <span>{{
+                currentLocale === "de"
+                  ? "ORCID-Online-Suche (übernimmt Name, ORCID, Organisation & E-Mail direkt):"
+                  : "ORCID Online Search (auto-fills name, ORCID, organization & email):"
+              }}</span>
+            </span>
+          </label>
+          <div class="flex gap-1.5">
+            <input
+              type="text"
+              v-model="inlineOrcidQuery"
+              @input="onInlineOrcidInput"
+              @keydown.enter.prevent="runInlineOrcidSearch"
+              class="input input-sm input-bordered w-full bg-base-100 text-xs"
+              :placeholder="
+                currentLocale === 'de'
+                  ? 'Name oder ORCID-ID eintippen (z. B. Matthias Lang Bonn)...'
+                  : 'Type name or ORCID ID...'
+              "
+            />
+            <button
+              type="button"
+              class="btn btn-sm btn-primary shrink-0"
+              :disabled="inlineOrcidLoading || inlineOrcidQuery.trim().length < 2"
+              @click="runInlineOrcidSearch"
+            >
+              <span v-if="inlineOrcidLoading" class="loading loading-spinner loading-xs"></span>
+              <span v-else>{{ currentLocale === "de" ? "Suchen" : "Search" }}</span>
+            </button>
+          </div>
+          <div
+            v-if="inlineOrcidOpen && inlineOrcidResults.length > 0"
+            class="mt-1 max-h-48 overflow-y-auto rounded-xl border border-base-300 bg-base-100 shadow-lg divide-y divide-base-200"
+          >
+            <button
+              v-for="hit in inlineOrcidResults"
+              :key="hit.orcid"
+              type="button"
+              class="w-full text-left px-3 py-2 hover:bg-primary/10 transition-colors flex flex-col gap-0.5"
+              @click="selectInlineOrcid(hit)"
+            >
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-xs text-base-content">{{ hit.name }}</span>
+                <span class="badge badge-xs badge-success badge-outline font-mono">{{ hit.orcid }}</span>
+              </div>
+              <div class="flex flex-wrap gap-x-3 text-[11px] text-base-content/65">
+                <span v-if="hit.organization">🏛️ {{ hit.organization }}</span>
+                <span v-if="hit.email" class="text-primary font-medium">✉️ {{ hit.email }}</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
         <!-- Name -->
         <div>
           <label class="label py-1">
@@ -278,14 +339,15 @@
           />
         </div>
 
-        <!-- Single Role select + optional custom input for contact -->
+        <!-- Single Role select (Controlled Vocabulary: MARC / CRediT / AAT / HECTOR / GND) -->
         <div
           v-if="!isMultiRole"
-          class="sm:col-span-2"
+          class="sm:col-span-2 space-y-1.5"
         >
           <label class="label py-1">
-            <span class="label-text font-semibold">
-              {{ currentLocale === "de" ? "Rolle" : "Role" }}
+            <span class="label-text font-semibold flex items-center gap-1.5">
+              <span>{{ currentLocale === "de" ? "Rolle (Vokabular)" : "Role (Vocabulary)" }}</span>
+              <span class="badge badge-xs badge-outline badge-info font-mono">MARC · CRediT · HECTOR · GND</span>
             </span>
           </label>
           <div class="flex flex-col sm:flex-row gap-2">
@@ -297,89 +359,143 @@
               <option value="">
                 {{
                   currentLocale === "de"
-                    ? "— Rolle auswählen —"
-                    : "— Select role —"
+                    ? "— Rolle aus Vokabular wählen —"
+                    : "— Select role from vocabulary —"
                 }}
               </option>
-              <option v-for="r in suggestedRoles" :key="r" :value="r">
-                {{ r }}
+              <option
+                v-for="r in suggestedRoleEntries"
+                :key="r.id"
+                :value="formatRoleEntry(r, currentLocale)"
+              >
+                {{ currentLocale === "en" ? r.labelEn : r.labelDe }} [{{ r.scheme }}]
               </option>
               <option value="__custom__">
                 {{
                   currentLocale === "de"
-                    ? "Sonstige / Eigene Rolle eingeben…"
-                    : "Other / Enter custom role…"
+                    ? "Weitere Rolle suchen / eingeben…"
+                    : "Search / enter other role…"
                 }}
               </option>
             </select>
-            <input
-              v-if="selectedSingleRoleOption === '__custom__'"
-              type="text"
-              v-model="draft.singleRole"
-              class="input input-sm input-bordered w-full bg-base-100"
-              :placeholder="
-                mode === 'historical'
-                  ? currentLocale === 'de'
-                    ? 'z. B. Bildhauer, Architekt, Maler, Werkstatt...'
-                    : 'e.g. Sculptor, Architect, Painter...'
-                  : currentLocale === 'de'
-                    ? 'Eigene Rolle eingeben (z. B. Projektkoordination)...'
-                    : 'Enter custom role...'
-              "
-            />
+            <div v-if="selectedSingleRoleOption === '__custom__'" class="relative w-full">
+              <input
+                type="text"
+                v-model="draft.singleRole"
+                @input="onRoleVocabSearch(draft.singleRole, 'single')"
+                @focus="onRoleVocabSearch(draft.singleRole, 'single')"
+                @blur="hideRoleVocabDelayed"
+                class="input input-sm input-bordered w-full bg-base-100 pr-7"
+                :placeholder="
+                  currentLocale === 'de'
+                    ? 'Rolle suchen (MARC, CRediT, HECTOR, GND)...'
+                    : 'Search role (MARC, CRediT, HECTOR, GND)...'
+                "
+              />
+              <span
+                v-if="roleVocabLoading"
+                class="loading loading-spinner loading-xs absolute right-2 top-1/2 -translate-y-1/2 text-primary"
+              ></span>
+              <div
+                v-if="roleVocabOpen && roleVocabTarget === 'single' && roleVocabResults.length > 0"
+                class="absolute left-0 right-0 mt-1 max-h-52 overflow-y-auto bg-base-100 border border-base-300 rounded-xl shadow-xl z-50 divide-y divide-base-200"
+              >
+                <button
+                  v-for="(hit, hIdx) in roleVocabResults"
+                  :key="(hit.uri || hit.label) + hIdx"
+                  type="button"
+                  class="w-full text-left px-3 py-2 hover:bg-primary/10 flex items-center justify-between gap-2 transition-colors"
+                  @mousedown.prevent="selectRoleVocabHit(hit, 'single')"
+                >
+                  <div class="min-w-0">
+                    <div class="font-semibold text-xs text-base-content truncate">{{ hit.label }}</div>
+                    <div v-if="hit.uri" class="text-[10px] font-mono text-base-content/55 truncate">{{ hit.uri }}</div>
+                  </div>
+                  <span class="badge badge-xs badge-outline badge-info font-mono shrink-0">{{ hit.scheme }}</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Multi-Role Chips + Custom Input for Activity -->
+        <!-- Multi-Role Controlled Vocabulary Chips + Vocab Search for Activity / Historical -->
         <div v-else class="sm:col-span-2 space-y-2">
           <label class="label py-1">
-            <span class="label-text font-semibold">
-              {{
+            <span class="label-text font-semibold flex items-center gap-1.5 flex-wrap">
+              <span>{{
                 mode === "historical"
                   ? currentLocale === "de"
-                    ? "Rollen am Kulturgut (Mehrfachauswahl möglich)"
-                    : "Roles for this heritage asset (multiple allowed)"
+                    ? "Rollen am Kulturgut (Vokabular, Mehrfachauswahl)"
+                    : "Roles for this heritage asset (Vocabulary, multi-select)"
                   : currentLocale === "de"
-                    ? "Rollen in dieser Aktivität (Mehrfachauswahl möglich)"
-                    : "Roles in this Activity (multiple allowed)"
-              }}
+                    ? "Rollen in dieser Aktivität (Vokabular, Mehrfachauswahl)"
+                    : "Roles in this Activity (Vocabulary, multi-select)"
+              }}</span>
+              <span class="badge badge-xs badge-outline badge-info font-mono">MARC · CRediT · AAT · HECTOR · GND</span>
             </span>
           </label>
 
-          <!-- Quick role toggle pills -->
+          <!-- Quick controlled vocabulary role toggle pills -->
           <div class="flex flex-wrap gap-1.5">
             <button
-              v-for="roleOption in suggestedRoles"
-              :key="roleOption"
+              v-for="roleEntry in suggestedRoleEntries"
+              :key="roleEntry.id"
               type="button"
-              class="btn btn-xs transition-all"
+              class="btn btn-xs transition-all gap-1"
               :class="
-                draft.rolesList.includes(roleOption)
+                isDraftRoleActive(roleEntry)
                   ? 'btn-primary'
                   : 'btn-ghost border border-base-300 bg-base-100'
               "
-              @click="toggleDraftRole(roleOption)"
+              :title="`${currentLocale === 'en' ? roleEntry.labelEn : roleEntry.labelDe} — ${roleEntry.uri}`"
+              @click="toggleDraftRoleEntry(roleEntry)"
             >
-              <span>{{
-                draft.rolesList.includes(roleOption) ? "✓" : "+"
-              }}</span>
-              {{ roleOption }}
+              <span>{{ isDraftRoleActive(roleEntry) ? "✓" : "+" }}</span>
+              <span>{{ currentLocale === "en" ? roleEntry.labelEn : roleEntry.labelDe }}</span>
+              <span class="opacity-60 text-[9px] font-mono">{{ roleEntry.scheme }}</span>
             </button>
           </div>
 
-          <!-- Custom role input -->
-          <div class="flex items-center gap-2">
-            <input
-              type="text"
-              v-model="customRoleInput"
-              @keydown.enter.prevent="addCustomRole"
-              class="input input-sm input-bordered flex-1 bg-base-100"
-              :placeholder="
-                currentLocale === 'de'
-                  ? 'Weitere Rolle eingeben und Enter drücken...'
-                  : 'Type custom role and press Enter...'
-              "
-            />
+          <!-- Controlled Vocabulary Live Search + Custom Role Input -->
+          <div class="relative flex items-center gap-2">
+            <div class="relative flex-1">
+              <input
+                type="text"
+                v-model="customRoleInput"
+                @input="onRoleVocabSearch(customRoleInput, 'multi')"
+                @focus="onRoleVocabSearch(customRoleInput, 'multi')"
+                @blur="hideRoleVocabDelayed"
+                @keydown.enter.prevent="addCustomRole"
+                class="input input-sm input-bordered w-full bg-base-100 pr-7"
+                :placeholder="
+                  currentLocale === 'de'
+                    ? 'Rolle im Vokabular suchen (MARC, CRediT, HECTOR, GND) oder eigene eingeben...'
+                    : 'Search role in vocabulary (MARC, CRediT, HECTOR, GND) or type custom...'
+                "
+              />
+              <span
+                v-if="roleVocabLoading"
+                class="loading loading-spinner loading-xs absolute right-2 top-1/2 -translate-y-1/2 text-primary"
+              ></span>
+              <div
+                v-if="roleVocabOpen && roleVocabTarget === 'multi' && roleVocabResults.length > 0"
+                class="absolute left-0 right-0 mt-1 max-h-56 overflow-y-auto bg-base-100 border border-base-300 rounded-xl shadow-xl z-50 divide-y divide-base-200"
+              >
+                <button
+                  v-for="(hit, hIdx) in roleVocabResults"
+                  :key="(hit.uri || hit.label) + hIdx"
+                  type="button"
+                  class="w-full text-left px-3 py-2 hover:bg-primary/10 flex items-center justify-between gap-2 transition-colors"
+                  @mousedown.prevent="selectRoleVocabHit(hit, 'multi')"
+                >
+                  <div class="min-w-0">
+                    <div class="font-semibold text-xs text-base-content truncate">{{ hit.label }}</div>
+                    <div v-if="hit.uri" class="text-[10px] font-mono text-base-content/55 truncate">{{ hit.uri }}</div>
+                  </div>
+                  <span class="badge badge-xs badge-outline badge-info font-mono shrink-0">{{ hit.scheme }}</span>
+                </button>
+              </div>
+            </div>
             <button
               type="button"
               class="btn btn-sm btn-outline"
@@ -399,8 +515,15 @@
               v-for="(r, rIdx) in draft.rolesList"
               :key="r + rIdx"
               class="badge badge-primary gap-1 py-2.5 text-xs font-medium"
+              :title="parseRoleDisplay(r).uri || r"
             >
-              {{ r }}
+              <span>{{ parseRoleDisplay(r).label }}</span>
+              <span
+                v-if="parseRoleDisplay(r).scheme"
+                class="opacity-75 text-[9px] font-mono border border-primary-content/30 rounded px-1"
+              >
+                {{ parseRoleDisplay(r).scheme }}
+              </span>
               <button
                 type="button"
                 class="hover:text-error font-bold ml-0.5"
@@ -494,9 +617,16 @@
                 <span
                   v-for="(role, rIdx) in extractRoles(item)"
                   :key="rIdx"
-                  class="badge badge-xs badge-outline badge-primary font-medium whitespace-nowrap h-5 px-2"
+                  class="badge badge-xs badge-outline badge-primary font-medium whitespace-nowrap h-5 px-2 gap-1"
+                  :title="parseRoleDisplay(role).uri || role"
                 >
-                  {{ role }}
+                  <span>{{ parseRoleDisplay(role).label }}</span>
+                  <span
+                    v-if="parseRoleDisplay(role).scheme"
+                    class="opacity-65 text-[9px] font-mono"
+                  >
+                    {{ parseRoleDisplay(role).scheme }}
+                  </span>
                 </span>
                 <span
                   v-if="extractRoles(item).length === 0"
@@ -606,6 +736,17 @@ import { computed, reactive, ref } from "vue";
 import PersonPickerModal from "./PersonPickerModal.vue";
 import OrganizationPickerModal from "./OrganizationPickerModal.vue";
 import { addOrUpdatePerson } from "../utils/sharedState.js";
+import {
+  searchOrcidPersons,
+  fetchOrcidPersonDetails,
+} from "../utils/orcidSearch.js";
+import {
+  getRolesForMode,
+  formatRoleEntry,
+  resolveRoleToVocabulary,
+  parseRoleDisplay,
+  searchRoleVocabularyLocal,
+} from "../utils/roleVocabulary.js";
 
 const props = defineProps({
   modelValue: {
@@ -661,71 +802,13 @@ const resolvedTitle = computed(() => {
 
 const datalistId = `person-roles-${Math.random().toString(36).slice(2, 9)}`;
 
-const suggestedRoles = computed(() => {
-  if (props.mode === "historical") {
-    return props.currentLocale === "de"
-      ? [
-          "Bildhauer",
-          "Architekt",
-          "Maler",
-          "Töpfer",
-          "Münzmeister",
-          "Goldschmied",
-          "Werkstatt",
-          "Stifter",
-          "Auftraggeber",
-        ]
-      : [
-          "Sculptor",
-          "Architect",
-          "Painter",
-          "Potter",
-          "Mintmaster",
-          "Goldsmith",
-          "Workshop",
-          "Donor",
-          "Patron",
-        ];
-  }
-  if (props.mode === "contact") {
-    return props.currentLocale === "de"
-      ? [
-          "Datenlieferant",
-          "Katalogisierer",
-          "Digitalisierungsbeauftragter",
-          "Kurator",
-          "Ansprechpartner",
-          "Rechteinhaber",
-        ]
-      : [
-          "Data Provider",
-          "Cataloguer",
-          "Digitisation Officer",
-          "Curator",
-          "Contact Person",
-          "Rights Holder",
-        ];
-  }
-  return props.currentLocale === "de"
-    ? [
-        "Scan-Operator",
-        "3D-Modelleur",
-        "Postprocessing",
-        "Kurator",
-        "Fotograf",
-        "Qualitätssicherung",
-        "Projektleitung",
-      ]
-    : [
-        "Scan Operator",
-        "3D Modeller",
-        "Postprocessing",
-        "Curator",
-        "Photographer",
-        "Quality Assurance",
-        "Project Lead",
-      ];
-});
+const suggestedRoleEntries = computed(() =>
+  getRolesForMode(props.mode === "historical" ? "historical" : props.mode === "contact" ? "contact" : "activity"),
+);
+
+const suggestedRoles = computed(() =>
+  suggestedRoleEntries.value.map((r) => formatRoleEntry(r, props.currentLocale)),
+);
 
 const showForm = ref(false);
 const editingIndex = ref(null);
@@ -733,6 +816,139 @@ const customRoleInput = ref("");
 const selectedSingleRoleOption = ref("");
 const showPersonPicker = ref(false);
 const showOrgPicker = ref(false);
+
+const roleVocabResults = ref([]);
+const roleVocabLoading = ref(false);
+const roleVocabOpen = ref(false);
+const roleVocabTarget = ref("multi");
+let roleVocabTimer = null;
+
+const onRoleVocabSearch = (rawQuery, target = "multi") => {
+  roleVocabTarget.value = target;
+  const q = String(rawQuery || "").trim();
+  const localHits = searchRoleVocabularyLocal(
+    q,
+    props.mode === "historical" ? "historical" : props.mode === "contact" ? "contact" : "all",
+  ).map((r) => ({
+    label: props.currentLocale === "en" ? r.labelEn : r.labelDe,
+    uri: r.uri,
+    scheme: r.scheme,
+    formatted: formatRoleEntry(r, props.currentLocale),
+  }));
+
+  roleVocabResults.value = localHits.slice(0, 12);
+  roleVocabOpen.value = roleVocabResults.value.length > 0;
+
+  if (roleVocabTimer) clearTimeout(roleVocabTimer);
+  if (q.length < 2) return;
+
+  roleVocabTimer = setTimeout(async () => {
+    roleVocabLoading.value = true;
+    const lang = props.currentLocale === "de" ? "de" : "en";
+    const remoteHits = [];
+    const seen = new Set(localHits.map((h) => h.uri || h.label.toLowerCase()));
+    const pushHit = (label, uri, scheme) => {
+      if (!label) return;
+      if (uri && /hector\.bcdh\.uni-bonn\.de/i.test(uri)) return;
+      const key = uri || label.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      remoteHits.push({
+        label,
+        uri: uri || "",
+        scheme,
+        formatted: uri ? `${label} (${uri})` : label,
+      });
+    };
+
+    try {
+      const [h3dRes, hhaRes, gndRes] = await Promise.allSettled([
+        fetch(
+          `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_3d_documentation/search?query=${encodeURIComponent(q)}*&lang=${lang}&maxhits=5`,
+        ).then((r) => (r.ok ? r.json() : null)),
+        fetch(
+          `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_heritage_assets/search?query=${encodeURIComponent(q)}*&lang=${lang}&maxhits=5`,
+        ).then((r) => (r.ok ? r.json() : null)),
+        fetch(
+          `https://lobid.org/gnd/search?q=${encodeURIComponent(q)}&filter=type:ProfessionOrOccupation&format=json&size=6`,
+        ).then((r) => (r.ok ? r.json() : null)),
+      ]);
+
+      if (h3dRes.status === "fulfilled" && h3dRes.value?.results) {
+        for (const r of h3dRes.value.results) {
+          pushHit(r.prefLabel || r.altLabel, r.uri, "HECTOR");
+        }
+      }
+      if (hhaRes.status === "fulfilled" && hhaRes.value?.results) {
+        for (const r of hhaRes.value.results) {
+          pushHit(r.prefLabel || r.altLabel, r.uri, "HECTOR");
+        }
+      }
+      if (gndRes.status === "fulfilled" && Array.isArray(gndRes.value?.member)) {
+        for (const m of gndRes.value.member) {
+          pushHit(m.preferredName, m.id, "GND");
+        }
+      }
+    } catch {
+      // keep local controlled vocabulary hits
+    } finally {
+      roleVocabResults.value = [...localHits, ...remoteHits].slice(0, 14);
+      roleVocabOpen.value = roleVocabResults.value.length > 0;
+      roleVocabLoading.value = false;
+    }
+  }, 220);
+};
+
+const selectRoleVocabHit = (hit, target = "multi") => {
+  if (!hit) return;
+  const formatted = hit.formatted || (hit.uri ? `${hit.label} (${hit.uri})` : hit.label);
+  if (target === "single") {
+    draft.singleRole = formatted;
+  } else {
+    if (!draft.rolesList.includes(formatted)) {
+      draft.rolesList.push(formatted);
+    }
+    customRoleInput.value = "";
+  }
+  roleVocabOpen.value = false;
+};
+
+const hideRoleVocabDelayed = () => {
+  setTimeout(() => {
+    roleVocabOpen.value = false;
+  }, 160);
+};
+
+const isDraftRoleActive = (roleEntry) => {
+  const formatted = formatRoleEntry(roleEntry, props.currentLocale);
+  return draft.rolesList.some((r) => {
+    const parsed = parseRoleDisplay(r);
+    return (
+      r === formatted ||
+      (parsed.uri && parsed.uri === roleEntry.uri) ||
+      parsed.label.toLowerCase() === roleEntry.labelDe.toLowerCase() ||
+      parsed.label.toLowerCase() === roleEntry.labelEn.toLowerCase()
+    );
+  });
+};
+
+const toggleDraftRoleEntry = (roleEntry) => {
+  const formatted = formatRoleEntry(roleEntry, props.currentLocale);
+  const idx = draft.rolesList.findIndex((r) => {
+    const parsed = parseRoleDisplay(r);
+    return (
+      r === formatted ||
+      (parsed.uri && parsed.uri === roleEntry.uri) ||
+      parsed.label.toLowerCase() === roleEntry.labelDe.toLowerCase() ||
+      parsed.label.toLowerCase() === roleEntry.labelEn.toLowerCase()
+    );
+  });
+  if (idx >= 0) {
+    draft.rolesList.splice(idx, 1);
+  } else {
+    draft.rolesList.push(formatted);
+  }
+};
 
 const onSingleRoleSelectChange = () => {
   if (selectedSingleRoleOption.value === "__custom__") {
@@ -788,6 +1004,70 @@ const resetDraft = () => {
   draft.rolesList = [];
   customRoleInput.value = "";
   selectedSingleRoleOption.value = "";
+  inlineOrcidQuery.value = "";
+  inlineOrcidResults.value = [];
+  inlineOrcidOpen.value = false;
+};
+
+const inlineOrcidQuery = ref("");
+const inlineOrcidResults = ref([]);
+const inlineOrcidLoading = ref(false);
+const inlineOrcidOpen = ref(false);
+let inlineOrcidTimer = null;
+
+const runInlineOrcidSearch = async () => {
+  const q = inlineOrcidQuery.value.trim();
+  if (q.length < 2) {
+    inlineOrcidResults.value = [];
+    inlineOrcidOpen.value = false;
+    return;
+  }
+  inlineOrcidLoading.value = true;
+  try {
+    const hits = await searchOrcidPersons(q, { rows: 6 });
+    inlineOrcidResults.value = hits;
+    inlineOrcidOpen.value = hits.length > 0;
+  } catch {
+    inlineOrcidResults.value = [];
+    inlineOrcidOpen.value = false;
+  } finally {
+    inlineOrcidLoading.value = false;
+  }
+};
+
+const onInlineOrcidInput = () => {
+  clearTimeout(inlineOrcidTimer);
+  if (inlineOrcidQuery.value.trim().length < 2) {
+    inlineOrcidResults.value = [];
+    inlineOrcidOpen.value = false;
+    return;
+  }
+  inlineOrcidTimer = setTimeout(runInlineOrcidSearch, 300);
+};
+
+const selectInlineOrcid = async (hit) => {
+  if (!hit) return;
+  draft.name = hit.name || draft.name;
+  draft.id = hit.id || draft.id;
+  if (hit.organization) draft.organization = hit.organization;
+  if (hit.email) draft.email = hit.email;
+  draft.type = "person";
+  inlineOrcidOpen.value = false;
+  inlineOrcidQuery.value = hit.name || hit.orcid;
+
+  if (!draft.email || !draft.organization) {
+    try {
+      const details = await fetchOrcidPersonDetails(hit.orcid);
+      if (details) {
+        if (!draft.email && details.email) draft.email = details.email;
+        if (!draft.organization && details.organization) {
+          draft.organization = details.organization;
+        }
+      }
+    } catch {
+      // keep expanded-search fields
+    }
+  }
 };
 
 const openAddForm = () => {
@@ -806,13 +1086,14 @@ const openEditForm = (idx) => {
   draft.organization = item.organization || "";
   draft.email = item.email || "";
   const roles = extractRoles(item);
-  draft.singleRole = roles[0] || "";
+  const resolvedFirst = resolveRoleToVocabulary(roles[0] || "", props.currentLocale);
+  draft.singleRole = resolvedFirst;
   selectedSingleRoleOption.value = !draft.singleRole
     ? ""
     : suggestedRoles.value.includes(draft.singleRole)
       ? draft.singleRole
       : "__custom__";
-  draft.rolesList = [...roles];
+  draft.rolesList = roles.map((r) => resolveRoleToVocabulary(r, props.currentLocale));
   customRoleInput.value = "";
   showForm.value = true;
 };
@@ -824,21 +1105,24 @@ const closeForm = () => {
 };
 
 const toggleDraftRole = (role) => {
-  const idx = draft.rolesList.indexOf(role);
+  const resolved = resolveRoleToVocabulary(role, props.currentLocale);
+  const idx = draft.rolesList.indexOf(resolved);
   if (idx >= 0) {
     draft.rolesList.splice(idx, 1);
   } else {
-    draft.rolesList.push(role);
+    draft.rolesList.push(resolved);
   }
 };
 
 const addCustomRole = () => {
   const val = customRoleInput.value.trim();
   if (!val) return;
-  if (!draft.rolesList.includes(val)) {
-    draft.rolesList.push(val);
+  const resolved = resolveRoleToVocabulary(val, props.currentLocale);
+  if (!draft.rolesList.includes(resolved)) {
+    draft.rolesList.push(resolved);
   }
   customRoleInput.value = "";
+  roleVocabOpen.value = false;
 };
 
 const removeDraftRole = (idx) => {
@@ -993,21 +1277,22 @@ const runHistSearch = async () => {
     const lang = props.currentLocale === "de" ? "de" : "en";
     tasks.push(
       fetch(
-        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector/search?query=${encodeURIComponent(q)}*&lang=${lang}`,
+        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_heritage_assets/search?query=${encodeURIComponent(q)}*&lang=${lang}`,
       )
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {
           const list = Array.isArray(data?.results) ? data.results : [];
           for (const item of list.slice(0, 8)) {
             const name = item.prefLabel || "";
-            if (!name) continue;
+            const uri = String(item.uri || "");
+            if (!name || /hector\.bcdh\.uni-bonn\.de/i.test(uri)) continue;
             results.push({
               name,
-              id: item.uri || "",
+              id: uri,
               type: /werkstatt|workshop|atelier/i.test(name)
                 ? "workshop"
                 : "person",
-              subtitle: item.uri || "HECTOR",
+              subtitle: uri || "HECTOR",
               source: "HECTOR",
             });
           }

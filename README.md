@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v0.1.36-b84a27?style=flat-square" alt="Version v0.1.36" />
+  <img src="https://img.shields.io/badge/version-v1.38.0-b84a27?style=flat-square" alt="Version v1.38.0" />
   <img src="https://img.shields.io/badge/standard-CARARE%202.0.6-1d4e89?style=flat-square" alt="CARARE 2.0.6" />
   <img src="https://img.shields.io/badge/stack-Tauri%202%20%C2%B7%20Vue%203%20%C2%B7%20Rust-16795f?style=flat-square" alt="Tauri 2 · Vue 3 · Rust" />
   <img src="https://img.shields.io/badge/languages-DE%20%7C%20EN-5b47a8?style=flat-square" alt="Bilingual DE / EN" />
@@ -40,7 +40,7 @@
 | **3D Acquisition & DAP** | Specialized metadata for **Photogrammetry (SfM)**, **Structured Light (SLS)**, and **Terrestrial Laser Scanning (TLS)**, drag-and-drop 3D file inspection, **IPTC AI transparency**, EPSG georeferencing, and the **5-dimension Digital Authenticity Profile (DAP)**. |
 | **Central Relations & Hierarchy (Step 5)** | Structured Two-List assignment view for object hierarchies (`hasPart`/`isPartOf`), `isRepresentationOf`, `isDerivativeOf`, per-model Activity links (`hasCreated`), and 1-click **Auto-Match**. |
 | **Authority Files & Reusable Pools** | Live lookups for **HECTOR SKOSMOS**, **GND (lobid)**, **ORCID**, **PeriodO**, **Pleiades**, **GeoNames**, **Leaflet**, and **EPSG (`spatialreference.org`)**, plus local Persons/Organizations/Software/Equipment pools with JSON backup & restore. |
-| **Archival Exports & Reports** | Resizable **Live XML Split-Screen**, combined & split **CARARE 2.0.6 XML**, **BagIt (RFC 8493)** ZIP with native Rust SHA-256 streaming, scholarly **PDF / Markdown reports**, and **BonnData / Dataverse** API publishing. |
+| **Archival Exports & Repository Plugins** | Resizable **Live XML Split-Screen**, combined & split **CARARE 2.0.6 XML**, **RFC 8493 Multi-Package BagIt (`.tar.gz`)** with Rust streaming SHA-256/SHA-512/MD5, non-destructive OBJ/PLY/GLB provenance pointers, automatic `≤ 18 GB` chunk splitting & standalone offline archives, scholarly **PDF / Markdown reports**, and **optional toggleable Repository Plugins** for **Dataverse** (*BonnData, HeiDATA, DaRUS, GRO.data, Custom URL*) and **Zenodo** (*Production & Sandbox, up to 50 GB Bucket streaming*) plus institutional `hermes.config.json` drop-in configuration. |
 | **Zero-Install Portable Desktop App** | Single standalone 64-bit Windows executable in [`HERMES_Windows_Release_Package/`](HERMES_Windows_Release_Package/) with the interactive bilingual manual embedded inside. |
 
 ---
@@ -60,7 +60,7 @@ Full user and developer documentation lives in the **[HERMES Wiki](https://githu
 | **[Exports & BonnData](https://github.com/mlangsqrldev/HERMES/wiki/Exports-and-BonnData)** | Live XML, combined/split CARARE XML, BagIt RFC 8493, PDF reports, and BonnData API |
 | **[Building from Source (Linux / macOS / Windows)](https://github.com/mlangsqrldev/HERMES/wiki/Building-from-Source)** | Native desktop builds (`.deb`/`.rpm`/`.AppImage`, `.app`/`.dmg`, `.exe`/`.msi`) & Rust-free browser mode |
 | **[Architecture & Developer Guide](https://github.com/mlangsqrldev/HERMES/wiki/Architecture-and-Developer-Guide)** | Tech stack, repository layout, Vitest suites, XSD validation, and release checklist |
-| **[Changelog](https://github.com/mlangsqrldev/HERMES/wiki/Changelog)** | Consolidated release history (`v0.1.5` → `v0.1.36`) |
+| **[Changelog](https://github.com/mlangsqrldev/HERMES/wiki/Changelog)** | Consolidated release history (`v0.1.5` → `v1.38.0`) |
 
 - **Interactive User Manual (DE / EN):** [`public/manual.html`](public/manual.html) (also standalone at [`HERMES_Windows_Release_Package/HERMES_Manual.html`](HERMES_Windows_Release_Package/HERMES_Manual.html))
 - **Sample CARARE 2.0.6 Dataset:** [`samples/giza_pyramid_carare_2.0.6.xml`](samples/giza_pyramid_carare_2.0.6.xml)
@@ -70,7 +70,7 @@ Full user and developer documentation lives in the **[HERMES Wiki](https://githu
 ## Quick Start
 
 ### End Users (Windows 10 / 11)
-Download and double-click [`HERMES_Windows_Release_Package/HERMES_v0.1.36_2026-11-26.exe`](HERMES_Windows_Release_Package/HERMES_v0.1.36_2026-11-26.exe) — no installation required.
+Download and double-click [`HERMES_Windows_Release_Package/HERMES_v1.38.0.exe`](HERMES_Windows_Release_Package/HERMES_v1.38.0.exe) — no installation required. Optional institutional repository plugins (Dataverse/BonnData, Zenodo) can be toggled inside *Settings → APIs & Plugins* or pre-configured via `hermes.config.json` (see [`hermes.config.example.json`](HERMES_Windows_Release_Package/hermes.config.example.json)).
 
 ### Building on Linux, macOS & Windows
 

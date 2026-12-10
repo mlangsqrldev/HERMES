@@ -6,130 +6,125 @@
 
 // Core HECTOR & Authority Vocabularies Index
 export const HECTOR_VOCABULARY_INDEX = {
-  // 1. Materials (HECTOR / BCDH)
+  // 1. Materials (canonical vocabs.bcdh.uni-bonn.de/hector_heritage_assets/)
   marmor: {
-    uri: "https://hector.bcdh.uni-bonn.de/marble",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_8c577840",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Marmor",
   },
   marble: {
-    uri: "https://hector.bcdh.uni-bonn.de/marble",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_8c577840",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Marble",
   },
   bronze: {
-    uri: "https://hector.bcdh.uni-bonn.de/bronze",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_ed90a8b2",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Bronze",
   },
   kalkstein: {
-    uri: "https://hector.bcdh.uni-bonn.de/limestone",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_7372d7af",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Kalkstein",
   },
   limestone: {
-    uri: "https://hector.bcdh.uni-bonn.de/limestone",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_7372d7af",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Limestone",
   },
   ton: {
-    uri: "https://hector.bcdh.uni-bonn.de/clay",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_f578fdcc",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Ton",
   },
   clay: {
-    uri: "https://hector.bcdh.uni-bonn.de/clay",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_f578fdcc",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Clay",
   },
-  terrakotta: {
-    uri: "https://hector.bcdh.uni-bonn.de/terracotta",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
-    label: "Terrakotta",
-  },
-  terracotta: {
-    uri: "https://hector.bcdh.uni-bonn.de/terracotta",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
-    label: "Terracotta",
-  },
   gold: {
-    uri: "https://hector.bcdh.uni-bonn.de/gold",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_34a5ac42",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Gold",
   },
   silber: {
-    uri: "https://hector.bcdh.uni-bonn.de/silver",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_57b4fb04",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Silber",
   },
   silver: {
-    uri: "https://hector.bcdh.uni-bonn.de/silver",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_57b4fb04",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Silver",
   },
   holz: {
-    uri: "https://hector.bcdh.uni-bonn.de/wood",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_734554e4",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Holz",
   },
   wood: {
-    uri: "https://hector.bcdh.uni-bonn.de/wood",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_734554e4",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Wood",
   },
   elfenbein: {
-    uri: "https://hector.bcdh.uni-bonn.de/ivory",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_70672a05",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Elfenbein",
   },
   alabaster: {
-    uri: "https://hector.bcdh.uni-bonn.de/alabaster",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_7edf4b2d",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Alabaster",
   },
   granit: {
-    uri: "https://hector.bcdh.uni-bonn.de/granite",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_da2041c4",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Granit",
   },
   glas: {
-    uri: "https://hector.bcdh.uni-bonn.de/glass",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_55f972de",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Glas",
   },
+  eisen: {
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_0c2e2cf7",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
+    label: "Eisen",
+  },
   sandstein: {
-    uri: "https://hector.bcdh.uni-bonn.de/sandstone",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_98fef4ec",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Sandstein",
   },
   kupfer: {
-    uri: "https://hector.bcdh.uni-bonn.de/copper",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_d9bafa92",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Kupfer",
   },
   porphyr: {
-    uri: "https://hector.bcdh.uni-bonn.de/porphyry",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_d6c1c4c2",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Porphyr",
   },
   basalt: {
-    uri: "https://hector.bcdh.uni-bonn.de/basalt",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_1801518d",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Basalt",
   },
   blei: {
-    uri: "https://hector.bcdh.uni-bonn.de/lead",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_6900286a",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Blei",
   },
-  stuck: {
-    uri: "https://hector.bcdh.uni-bonn.de/stucco",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
-    label: "Stuck",
+  bein: {
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_de03068e",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
+    label: "Bein",
   },
   knochen: {
-    uri: "https://hector.bcdh.uni-bonn.de/bone",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_de03068e",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
     label: "Knochen",
   },
 
@@ -230,19 +225,19 @@ export const HECTOR_VOCABULARY_INDEX = {
     label: "Vessel",
   },
   stele: {
-    uri: "https://hector.bcdh.uni-bonn.de/steleon",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
-    label: "Stele",
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_8f9c358b",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
+    label: "Steleon",
   },
-  büste: {
-    uri: "https://hector.bcdh.uni-bonn.de/bust",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
-    label: "Büste",
+  synagoge: {
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_afff848b",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
+    label: "Synagoge",
   },
-  bust: {
-    uri: "https://hector.bcdh.uni-bonn.de/bust",
-    namespace: "https://hector.bcdh.uni-bonn.de/",
-    label: "Bust",
+  heiligtum: {
+    uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_ede4a1b9",
+    namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
+    label: "Heiligtum",
   },
   kandelaber: {
     uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_0014d071",
@@ -628,6 +623,7 @@ function getLocalStorageVocabMap() {
                 .trim();
               if (l && (item.uri || item.termUID) && !map.has(l)) {
                 const uri = item.uri || item.termUID;
+                if (/hector\.bcdh\.uni-bonn\.de/i.test(uri)) continue;
                 const nsMatch = uri.match(/^(https?:\/\/[^\/]+\/[^\/]+\/)/);
                 map.set(l, {
                   uri,

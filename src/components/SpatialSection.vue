@@ -51,6 +51,39 @@
       </button>
     </div>
 
+    <!-- Last 3 Used Locations Quick-Add Bar -->
+    <div
+      v-if="
+        recentSpatialLocations.length > 0 &&
+        (!maxItems || items.length < maxItems)
+      "
+      class="mb-3 flex items-center gap-1.5 flex-wrap bg-base-200/40 border border-base-200 rounded-lg px-2.5 py-1.5"
+    >
+      <span class="text-[11px] font-bold text-base-content/60 mr-0.5">
+        ⏱
+        {{
+          currentLocale === "de"
+            ? "Zuletzt genutzte Orte:"
+            : "Recently used locations:"
+        }}
+      </span>
+      <button
+        v-for="(loc, rIdx) in recentSpatialLocations.slice(0, 3)"
+        :key="loc.label || rIdx"
+        type="button"
+        class="btn btn-xs btn-ghost border border-base-300 bg-base-100 hover:btn-primary gap-1 font-medium text-[11px]"
+        :title="
+          currentLocale === 'de'
+            ? 'Mit einem Klick übernehmen'
+            : 'Click to add directly'
+        "
+        @click="applyRecentSpatial(loc)"
+      >
+        <span>📍</span>
+        <span class="truncate max-w-[200px]">{{ loc.label }}</span>
+      </button>
+    </div>
+
     <!-- Entries Table -->
     <div v-if="items.length > 0" class="overflow-x-auto rounded-xl border border-base-200">
       <table class="table table-zebra table-sm w-full">
@@ -211,6 +244,31 @@
 
         <!-- Modal Body (all fields on one unified page, no tabs) -->
         <div class="p-5 overflow-y-auto space-y-4 flex-1">
+          <!-- Last 3 Used Locations Quick-Fill inside Modal -->
+          <div
+            v-if="recentSpatialLocations.length > 0"
+            class="flex items-center gap-1.5 flex-wrap bg-base-200/45 border border-base-200 rounded-xl px-3 py-2"
+          >
+            <span class="text-[11px] font-bold text-base-content/65 mr-1">
+              ⏱
+              {{
+                currentLocale === "de"
+                  ? "Zuletzt genutzt (1-Klick ausfüllen):"
+                  : "Recently used (1-click fill):"
+              }}
+            </span>
+            <button
+              v-for="(loc, rIdx) in recentSpatialLocations.slice(0, 3)"
+              :key="loc.label || rIdx"
+              type="button"
+              class="btn btn-xs btn-ghost border border-base-300 bg-base-100 hover:btn-primary gap-1 font-medium text-[11px]"
+              @click="fillDraftFromRecentSpatial(loc)"
+            >
+              <span>📍</span>
+              <span class="truncate max-w-[200px]">{{ loc.label }}</span>
+            </button>
+          </div>
+
           <!-- Ancient (Pleiades) & Modern (Geonames) side by side -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="form-control w-full">
@@ -292,7 +350,9 @@
               </label>
               <input
                 type="text"
-                v-model="draft['geometry.quickpoint.y']"
+                inputmode="decimal"
+                :value="draft['geometry.quickpoint.y']"
+                @input="onCoordInput('geometry.quickpoint.y', $event)"
                 class="input input-sm input-bordered w-full font-mono text-xs"
                 placeholder="50.7374"
               />
@@ -305,7 +365,9 @@
               </label>
               <input
                 type="text"
-                v-model="draft['geometry.quickpoint.x']"
+                inputmode="decimal"
+                :value="draft['geometry.quickpoint.x']"
+                @input="onCoordInput('geometry.quickpoint.x', $event)"
                 class="input input-sm input-bordered w-full font-mono text-xs"
                 placeholder="7.0982"
               />
@@ -425,6 +487,7 @@ import {
   recentSpatialLocations,
   recordRecentSpatialLocation,
 } from "../utils/sharedState.js";
+import { normalizeDecimalInput } from "../utils/numberUtils.js";
 
 const props = defineProps({
   modelValue: {
@@ -596,6 +659,16 @@ const handlePlaceSelect = (place) => {
   }
 };
 
+const onCoordInput = (field, event) => {
+  const normalized = normalizeDecimalInput(event.target.value, {
+    allowNegative: true,
+  });
+  draft[field] = normalized;
+  if (event.target.value !== normalized) {
+    event.target.value = normalized;
+  }
+};
+
 const handleMapPlaceSelect = (place) => {
   if (!place) return;
   if (place.city || place.name) {
@@ -653,9 +726,19 @@ const saveEntry = () => {
 };
 
 const applyRecentSpatial = (locChip) => {
+  if (props.maxItems && items.value.length >= props.maxItems) return;
   const clone = { ...locChip };
   delete clone.label;
   emit("update:modelValue", [...items.value, clone]);
+};
+
+const fillDraftFromRecentSpatial = (locChip) => {
+  if (!locChip) return;
+  Object.keys(draft).forEach((k) => {
+    if (locChip[k] !== undefined) {
+      draft[k] = String(locChip[k] || "");
+    }
+  });
 };
 
 const removeItem = (idx) => {

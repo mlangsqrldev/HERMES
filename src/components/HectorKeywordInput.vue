@@ -251,11 +251,17 @@ const addKeyword = (term, uri = "") => {
   if (isAlreadySelected(val)) return;
 
   const isHector = Boolean(uri && uri.trim());
+  const cleanUri = isHector ? uri.trim() : "";
+  const nsMatch = cleanUri.match(/^(https?:\/\/[^/]+\/[^/]+\/)/);
   const obj = {
     _value: val,
     "#term": isHector ? val : "",
-    "#namespace": isHector ? "http://vocabs.bcdh.uni-bonn.de/hector/" : "",
-    "#termUID": isHector ? uri.trim() : "",
+    "#namespace": isHector
+      ? nsMatch
+        ? nsMatch[1]
+        : "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/"
+      : "",
+    "#termUID": cleanUri,
     "#lang": defaultMetadataLanguage.value || "de",
   };
   const current = [...normalizedKeywords.value, obj];
@@ -347,12 +353,12 @@ const onSearchInput = () => {
       isSearching.value = true;
       const lang = props.currentLocale === "de" ? "de" : "en";
 
-      const [resAssets, resHector, resEpochs] = await Promise.allSettled([
+      const [resAssets, res3d, resEpochs] = await Promise.allSettled([
         fetch(
           `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_heritage_assets/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
         ),
         fetch(
-          `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
+          `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_3d_documentation/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
         ),
         fetch(
           `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_epochs/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
@@ -372,11 +378,17 @@ const onSearchInput = () => {
               if (data && Array.isArray(data.results)) {
                 data.results.forEach((r) => {
                   const pLabel = r.prefLabel || r.altLabel || "";
-                  if (pLabel && !seen.has(pLabel.toLowerCase())) {
+                  const uri = String(r.uri || "");
+                  if (
+                    pLabel &&
+                    uri &&
+                    !/hector\.bcdh\.uni-bonn\.de/i.test(uri) &&
+                    !seen.has(pLabel.toLowerCase())
+                  ) {
                     seen.add(pLabel.toLowerCase());
                     found.push({
                       prefLabel: pLabel,
-                      uri: r.uri,
+                      uri,
                       vocabLabel: label,
                     });
                   }
@@ -389,7 +401,7 @@ const onSearchInput = () => {
 
       await Promise.all([
         processResults(resAssets, "HECTOR Kulturgut"),
-        processResults(resHector, "HECTOR"),
+        processResults(res3d, "HECTOR 3D"),
         processResults(resEpochs, "HECTOR Epochen"),
       ]);
 

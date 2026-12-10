@@ -159,15 +159,42 @@ const compound = (typeName, items) => ({
   value: items,
 });
 
-const extractLocalizedText = (val) => {
+const getLangCodeOfItem = (obj) => {
+  if (!obj || typeof obj !== "object") return "";
+  if (obj.lang) return String(obj.lang).trim().toLowerCase().slice(0, 2);
+  for (const k of Object.keys(obj)) {
+    if (k.endsWith("#lang") && obj[k]) {
+      return String(obj[k]).trim().toLowerCase().slice(0, 2);
+    }
+  }
+  return "";
+};
+
+const isPreferredItem = (v) =>
+  Boolean(
+    v &&
+      typeof v === "object" &&
+      (v["appellation.name#preferred"] ||
+        v["title#preferred"] ||
+        v["statement#preferred"] ||
+        v.preferred),
+  );
+
+const extractLocalizedText = (val, targetLang = "") => {
   if (!val) return "";
   if (typeof val === "string") return val.trim();
   if (Array.isArray(val)) {
-    const preferred = val.find(
-      (v) => v && (v["appellation.name#preferred"] || v.preferred),
-    );
+    const lang = String(targetLang || "").trim().toLowerCase().slice(0, 2);
+    if (lang) {
+      const langMatches = val.filter((v) => getLangCodeOfItem(v) === lang);
+      if (langMatches.length > 0) {
+        const prefLang = langMatches.find(isPreferredItem);
+        return extractLocalizedText(prefLang || langMatches[0], lang);
+      }
+    }
+    const preferred = val.find(isPreferredItem);
     const first = preferred || val[0];
-    return extractLocalizedText(first);
+    return extractLocalizedText(first, lang);
   }
   if (typeof val === "object") {
     return String(val._value || val.name || val.label || val.value || "").trim();
@@ -175,13 +202,20 @@ const extractLocalizedText = (val) => {
   return "";
 };
 
-const extractAllTexts = (val) => {
+const extractAllTexts = (val, targetLang = "") => {
   if (!val) return [];
   if (typeof val === "string") return val.trim() ? [val.trim()] : [];
   if (Array.isArray(val)) {
-    return val.map(extractLocalizedText).filter(Boolean);
+    const lang = String(targetLang || "").trim().toLowerCase().slice(0, 2);
+    if (lang) {
+      const langMatches = val.filter((v) => getLangCodeOfItem(v) === lang);
+      if (langMatches.length > 0) {
+        return langMatches.map((v) => extractLocalizedText(v, lang)).filter(Boolean);
+      }
+    }
+    return val.map((v) => extractLocalizedText(v, lang)).filter(Boolean);
   }
-  const single = extractLocalizedText(val);
+  const single = extractLocalizedText(val, targetLang);
   return single ? [single] : [];
 };
 
@@ -220,6 +254,69 @@ export const BONNDATA_LICENSES = [
   { name: "CC0 1.0", uri: "http://creativecommons.org/publicdomain/zero/1.0", restrictiveness: 0 },
 ];
 
+export const DFG_SUBJECT_REFINEMENTS = [
+  {
+    code: "111-04",
+    value: "Classical, Roman, Christian and Islamic Archaeology [111-04]",
+    vocabulary: "dfgfo2024",
+    uri: "https://w3id.org/dfgfo/2024/111-04",
+  },
+  {
+    code: "111-01",
+    value: "Prehistory [111-01]",
+    vocabulary: "dfgfo2024",
+    uri: "https://w3id.org/dfgfo/2024/111-01",
+  },
+  {
+    code: "111-03",
+    value: "Ancient History [111-03]",
+    vocabulary: "dfgfo2024",
+    uri: "https://w3id.org/dfgfo/2024/111-03",
+  },
+  {
+    code: "111-05",
+    value: "Egyptology and Ancient Near Eastern Studies [111-05]",
+    vocabulary: "dfgfo2024",
+    uri: "https://w3id.org/dfgfo/2024/111-05",
+  },
+  {
+    code: "103-01",
+    value: "Art History [103-01]",
+    vocabulary: "dfgfo2024",
+    uri: "https://w3id.org/dfgfo/2024/103-01",
+  },
+  {
+    code: "102-01",
+    value: "Medieval History [102-01]",
+    vocabulary: "dfgfo2024",
+    uri: "https://w3id.org/dfgfo/2024/102-01",
+  },
+  {
+    code: "102-02",
+    value: "Early Modern History [102-02]",
+    vocabulary: "dfgfo2024",
+    uri: "https://w3id.org/dfgfo/2024/102-02",
+  },
+  {
+    code: "107-01",
+    value: "Protestant Theology [107-01]",
+    vocabulary: "dfgfo2024",
+    uri: "https://w3id.org/dfgfo/2024/107-01",
+  },
+  {
+    code: "107-02",
+    value: "Catholic Theology [107-02]",
+    vocabulary: "dfgfo2024",
+    uri: "https://w3id.org/dfgfo/2024/107-02",
+  },
+  {
+    code: "315-02",
+    value: "Geodesy, Photogrammetry, Remote Sensing, Geoinformatics, Cartography [315-02]",
+    vocabulary: "dfgfo2024",
+    uri: "https://w3id.org/dfgfo/2024/315-02",
+  },
+];
+
 export const mapLicence = (licenceStr, { strict = false } = {}) => {
   const s = String(licenceStr || "").trim();
   if (!s) {
@@ -250,6 +347,135 @@ export const isLicenceDowngrade = (selectedLicenseName, resourceLicenseNames = [
   });
 };
 
+const normalizePersonKey = (rawName) =>
+  String(rawName || "")
+    .replace(/\b(prof\.?|dr\.?|m\.?\s*eng\.?|m\.?\s*a\.?|b\.?\s*a\.?|dipl\.?[-\s]*ing\.?|mag\.?)\b/gi, "")
+    .replace(/[,.;]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+
+const isInstitutionalActor = (a, name, scheme = "", { isContact = false } = {}) => {
+  if (!isContact && scheme === "ROR") return false;
+  const t = String(a?.actorType || a?.type || "").toLowerCase();
+  if (t === "organization" || t === "organisation" || t === "workshop") return true;
+  return /museum|universit|institut|sammlung|center|zentrum|stiftung|bcdh|parco|archeologic|studierend|gruppe|group|faculty|fakultät|department|abteilung/i.test(
+    String(name || ""),
+  );
+};
+
+const NON_AUTHOR_ROLE_RE =
+  /\b(ansprechpartner|contact|projektleitung|project\s*leader|project\s*manager|sponsor|förderer|kooperation|cooperation|beratung|advisor|supervision|betreuung|rights\s*holder|rechteinhaber|owner|eigentümer)\b/i;
+
+const AUTHOR_ROLE_RE =
+  /\b(autor|author|creator|urheber|vermessung|survey|scan|photogrammetr|3d|modell|datenverarbeitung|data\s*process|data\s*curat|qualitätssicherung|quality|recording|aufnahme|editor|herausgeber|researcher|wissenschaftl)\b/i;
+
+const extractRolesList = (actorObj) => {
+  if (!actorObj || typeof actorObj !== "object") return [];
+  const raw = [];
+  if (Array.isArray(actorObj.roles)) raw.push(...actorObj.roles);
+  else if (typeof actorObj.roles === "string") raw.push(actorObj.roles);
+  if (Array.isArray(actorObj.role)) raw.push(...actorObj.role);
+  else if (typeof actorObj.role === "string") raw.push(actorObj.role);
+  return raw
+    .map((r) => (typeof r === "string" ? r.trim() : extractLocalizedText(r)))
+    .filter(Boolean);
+};
+
+const inferDataverseContributorType = (roles = [], fallback = "Project Member") => {
+  const joined = roles.join(" | ").toLowerCase();
+  if (/projektleitung|project\s*leader/.test(joined)) return "Project Leader";
+  if (/project\s*manager|projektmanagement/.test(joined)) return "Project Manager";
+  if (/sponsor|förder/.test(joined)) return "Sponsor";
+  if (/supervis|betreuung/.test(joined)) return "Supervisor";
+  if (/data\s*curat|kurat/.test(joined)) return "Data Curator";
+  if (/data\s*collect|vermessung|aufnahme|erfassung/.test(joined)) return "Data Collector";
+  if (/researcher|wissenschaft/.test(joined)) return "Researcher";
+  return fallback;
+};
+
+/**
+ * Extracts deduplicated person/ROR-author candidates across Collection Contacts,
+ * Activities, and Digital Resources so the user can explicitly confirm who should
+ * appear as a BonnData Dataset Author vs. Contributor before draft creation.
+ */
+export function extractBonnDataAuthorCandidates({
+  collectionForm = {},
+  digitalItems = [],
+  activityItems = [],
+} = {}) {
+  const candidates = [];
+  const idxByKey = new Map();
+
+  const collectionContacts = [
+    ...(Array.isArray(collectionForm.contacts) ? collectionForm.contacts : []),
+    ...(Array.isArray(collectionForm["recordInformation.creation.contacts"])
+      ? collectionForm["recordInformation.creation.contacts"]
+      : []),
+  ];
+
+  const absorb = (list, { isContact = false } = {}) => {
+    if (!Array.isArray(list)) return;
+    for (const a of list) {
+      const rawName = typeof a === "string" ? a.trim() : String(a?.name || "").trim();
+      const idVal = String(a?.id || a?.uri || a?.orcid || a?.gnd || "").trim();
+      const scheme = inferIdScheme(idVal);
+      if (!rawName || isInstitutionalActor(a, rawName, scheme, { isContact })) continue;
+      const key = normalizePersonKey(rawName);
+      if (!key) continue;
+
+      const aff = String(a?.organization || a?.affiliation || "").trim();
+      const cleanId = idVal
+        .replace(/^https?:\/\/d-nb\.info\/gnd\//i, "")
+        .replace(/^https?:\/\/orcid\.org\//i, "")
+        .replace(/^https?:\/\/ror\.org\//i, "");
+      const roles = extractRolesList(a);
+
+      if (idxByKey.has(key)) {
+        const existing = candidates[idxByKey.get(key)];
+        if (!existing.affiliation && aff) existing.affiliation = aff;
+        if (!existing.identifier && cleanId && scheme) {
+          existing.identifier = cleanId;
+          existing.identifierScheme = scheme;
+        }
+        for (const r of roles) {
+          if (!existing.roles.some((x) => x.toLowerCase() === r.toLowerCase())) {
+            existing.roles.push(r);
+          }
+        }
+        if (!isContact) existing.fromActivityOrDigital = true;
+      } else {
+        idxByKey.set(key, candidates.length);
+        candidates.push({
+          key,
+          name: rawName,
+          affiliation: aff,
+          identifier: cleanId && scheme ? cleanId : "",
+          identifierScheme: cleanId && scheme ? scheme : "",
+          roles: [...roles],
+          fromActivityOrDigital: !isContact,
+        });
+      }
+    }
+  };
+
+  absorb(collectionContacts, { isContact: true });
+  for (const a of activityItems) absorb(a?.actors);
+  for (const d of digitalItems) absorb(d?.actors);
+
+  return candidates.map((c) => {
+    const hasAuthorRole = c.roles.some((r) => AUTHOR_ROLE_RE.test(r));
+    const allRolesNonAuthor =
+      c.roles.length > 0 && c.roles.every((r) => NON_AUTHOR_ROLE_RE.test(r));
+    const recommendedAsAuthor = hasAuthorRole || !allRolesNonAuthor;
+    return {
+      ...c,
+      recommendedAsAuthor,
+      suggestedContributorType: inferDataverseContributorType(c.roles, "Project Member"),
+    };
+  });
+}
+
 export function buildBonnDataJson({
   collectionForm = {},
   heritageItems = [],
@@ -259,8 +485,19 @@ export function buildBonnDataJson({
   defaultMetadataLanguage = "de",
   metadataLanguage = "",
   licenseOverride = "",
+  selectedAuthorKeys = null,
+  subjectRefinements = [],
+  bagPackages = [],
+  hermesVersion = "",
+  fallbackMeta = {},
 }) {
   const citationFields = [];
+  const licenseObj = mapLicence(
+    licenseOverride || collectionForm?.["rights.licence"] || globalRights?.licence,
+  );
+  // Explicit metadata language (e.g. "en" or "de-DE") drives strict localized selection across all fields
+  const preferredLang = String(metadataLanguage || "").trim().toLowerCase().slice(0, 2);
+  const isGermanExport = preferredLang === "de";
 
   const collectionSource = String(
     collectionForm["recordInformation.source"] || collectionForm.source || "",
@@ -278,25 +515,28 @@ export function buildBonnDataJson({
       : []),
   ];
 
-  // 1. Title & Alternative Titles
-  const collectionTitle = extractLocalizedText(collectionForm.title);
+  // 1. Title & Alternative Titles (strictly respect chosen metadataLanguage)
+  const collectionTitle = extractLocalizedText(collectionForm.title, preferredLang);
   const firstDigitalTitle = extractLocalizedText(
     digitalItems[0]?.["appellation.name"],
+    preferredLang,
   );
   const firstHeritageTitle = extractLocalizedText(
     heritageItems[0]?.["appellation.name"],
+    preferredLang,
   );
   const mainTitle =
     collectionTitle ||
     firstDigitalTitle ||
     firstHeritageTitle ||
+    String(fallbackMeta?.title || "").trim() ||
     "HERMES 3D Cultural Heritage Dataset";
 
   citationFields.push(primitive("title", mainTitle));
 
   const altTitles = new Set([
-    ...extractAllTexts(collectionForm.title),
-    ...heritageItems.flatMap((h) => extractAllTexts(h["appellation.name"])),
+    ...extractAllTexts(collectionForm.title, preferredLang),
+    ...heritageItems.flatMap((h) => extractAllTexts(h["appellation.name"], preferredLang)),
   ]);
   altTitles.delete(mainTitle);
   const subtitleText = String(collectionForm.subtitle || "").trim();
@@ -362,65 +602,70 @@ export function buildBonnDataJson({
     citationFields.push(compound("otherId", otherIds));
   }
 
-  // 3. Authors (Actors from Collection, Heritage Assets, Digital Resources, Activities)
+  // 3. Authors (Persons from Collection, Activities, Digital Resources — merged by normalized name, respecting explicit user author selection & non-author roles)
   const authors = [];
   const seenAuthors = new Set();
-  const collectActors = (list) => {
-    if (!Array.isArray(list)) return;
-    for (const a of list) {
-      const name = typeof a === "string" ? a.trim() : String(a?.name || "").trim();
-      if (!name || seenAuthors.has(name.toLowerCase())) continue;
-      seenAuthors.add(name.toLowerCase());
-      const entry = {
-        authorName: primitive("authorName", name),
-      };
-      const aff = String(a?.organization || a?.affiliation || "").trim();
-      if (aff) {
-        entry.authorAffiliation = primitive("authorAffiliation", aff);
-      }
-      const idVal = String(a?.id || a?.uri || a?.orcid || a?.gnd || "").trim();
-      const scheme = inferIdScheme(idVal);
-      if (idVal && scheme) {
-        entry.authorIdentifierScheme = {
-          typeName: "authorIdentifierScheme",
-          typeClass: "controlledVocabulary",
-          multiple: false,
-          value: scheme,
-        };
-        const cleanId = idVal
-          .replace(/^https?:\/\/d-nb\.info\/gnd\//i, "")
-          .replace(/^https?:\/\/orcid\.org\//i, "")
-          .replace(/^https?:\/\/ror\.org\//i, "");
-        entry.authorIdentifier = primitive("authorIdentifier", cleanId);
-      }
-      authors.push(entry);
-    }
-  };
+  const excludedPersonContributors = [];
+  const authorCandidates = extractBonnDataAuthorCandidates({
+    collectionForm,
+    digitalItems,
+    activityItems,
+  });
+  const allowedKeySet = Array.isArray(selectedAuthorKeys)
+    ? new Set(selectedAuthorKeys.map((k) => normalizePersonKey(k)))
+    : null;
 
-  // Only treat individual persons (or untyped contacts without organization role) as Authors;
-  // institutional contacts are mapped to Contributors below so they are not duplicated.
-  const personContacts = collectionContacts.filter(
-    (c) =>
-      c &&
-      typeof c === "object" &&
-      String(c.actorType || "").toLowerCase() !== "organization" &&
-      !/museum|universit|institut|sammlung|center|zentrum|stiftung|bcdh/i.test(
-        String(c.name || ""),
-      ),
-  );
-  collectActors(personContacts);
-  for (const a of activityItems) collectActors(a.actors);
-  for (const d of digitalItems) collectActors(d.actors);
+  for (const cand of authorCandidates) {
+    const includeAsAuthor = allowedKeySet
+      ? allowedKeySet.has(cand.key)
+      : cand.recommendedAsAuthor;
+
+    if (!includeAsAuthor) {
+      excludedPersonContributors.push({
+        name: cand.affiliation ? `${cand.name} (${cand.affiliation})` : cand.name,
+        rawName: cand.name,
+        key: cand.key,
+        type: cand.suggestedContributorType || "Project Member",
+      });
+      continue;
+    }
+
+    seenAuthors.add(cand.name.toLowerCase());
+    seenAuthors.add(cand.key);
+    const entry = {
+      authorName: primitive("authorName", cand.name),
+    };
+    if (cand.affiliation) {
+      entry.authorAffiliation = primitive("authorAffiliation", cand.affiliation);
+    }
+    if (cand.identifier && cand.identifierScheme) {
+      entry.authorIdentifierScheme = {
+        typeName: "authorIdentifierScheme",
+        typeClass: "controlledVocabulary",
+        multiple: false,
+        value: cand.identifierScheme,
+      };
+      entry.authorIdentifier = primitive("authorIdentifier", cand.identifier);
+    }
+    authors.push(entry);
+  }
   // Note: Do NOT include heritageItems[].actors (historical ancient creators/workshops) as modern dataset authors!
 
-  if (authors.length === 0 && collectionSource) {
-    authors.push({
-      authorName: primitive("authorName", collectionSource),
-    });
+  if (authors.length === 0) {
+    const fbAuthor =
+      collectionSource ||
+      String(fallbackMeta?.authorName || "").trim() ||
+      "HERMES Data Provider";
+    const entry = {
+      authorName: primitive("authorName", fbAuthor),
+    };
+    const fbAff = String(fallbackMeta?.authorAffiliation || "").trim();
+    if (fbAff && fbAff.toLowerCase() !== fbAuthor.toLowerCase()) {
+      entry.authorAffiliation = primitive("authorAffiliation", fbAff);
+    }
+    authors.push(entry);
   }
-  if (authors.length > 0) {
-    citationFields.push(compound("author", authors));
-  }
+  citationFields.push(compound("author", authors));
 
   // 4. Dataset Contact (Dataverse requires at least one contact; email is required on bonndata)
   const contacts = [];
@@ -454,38 +699,87 @@ export function buildBonnDataJson({
   for (const d of digitalItems) collectContacts(d["recordInformation.creation.contacts"]);
   for (const h of heritageItems) collectContacts(h["recordInformation.creation.contacts"]);
   if (contacts.length === 0) {
-    contacts.push({
-      datasetContactName: primitive(
-        "datasetContactName",
-        collectionSource || "HERMES Data Provider",
-      ),
-    });
+    const fbName =
+      String(fallbackMeta?.contactName || "").trim() ||
+      collectionSource ||
+      "HERMES Data Provider";
+    const fbEmail = String(fallbackMeta?.contactEmail || "").trim();
+    const entry = {
+      datasetContactName: primitive("datasetContactName", fbName),
+    };
+    if (fbEmail) {
+      entry.datasetContactEmail = primitive("datasetContactEmail", fbEmail);
+    }
+    contacts.push(entry);
+  } else if (
+    !contacts.some((c) => c.datasetContactEmail?.value) &&
+    String(fallbackMeta?.contactEmail || "").trim()
+  ) {
+    contacts[0].datasetContactEmail = primitive(
+      "datasetContactEmail",
+      String(fallbackMeta.contactEmail).trim(),
+    );
   }
   citationFields.push(compound("datasetContact", contacts));
 
-  // 5. Descriptions (Concise Heritage Asset / Collection overview + clean DAP reference)
-  const descriptions = [];
+  // 5. Descriptions (Collection statement + Heritage Asset overview + DAP & Copyright attribution)
+  // 5. Descriptions — single cleanly formatted HTML block (Dataverse Jsoup Safelist.basic(): <p>, <br>, <b>, <i>, <ul>, <li>, <code>)
+  const escapeHtml = (s) =>
+    String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const descHtmlBlocks = [];
   const seenDescs = new Set();
-  const addDesc = (text) => {
-    const clean = String(text || "").trim();
+  const pushDescSection = (heading, bodyText, { italicBody = false } = {}) => {
+    const clean = String(bodyText || "").trim();
     if (!clean || seenDescs.has(clean.toLowerCase())) return;
     seenDescs.add(clean.toLowerCase());
-    const entry = {
-      dsDescriptionValue: primitive("dsDescriptionValue", clean),
-    };
-    if (collectionCreationDate) {
-      entry.dsDescriptionDate = primitive("dsDescriptionDate", collectionCreationDate);
+    const escapedBody = escapeHtml(clean);
+    const formattedBody = italicBody ? `<i>${escapedBody}</i>` : escapedBody;
+    if (heading) {
+      descHtmlBlocks.push(`<p><b>${escapeHtml(heading)}</b><br>${formattedBody}</p>`);
+    } else {
+      descHtmlBlocks.push(`<p>${formattedBody}</p>`);
     }
-    descriptions.push(entry);
   };
 
-  for (const h of heritageItems) {
-    const hName = extractLocalizedText(h["appellation.name"]);
-    const hDesc = extractLocalizedText(h["characters.description"] || h.description);
-    if (hDesc) addDesc(hName ? `${hName}: ${hDesc}` : hDesc);
+  const copyrightCreditLine = String(
+    collectionForm["rights.copyrightCreditLine"] ||
+      digitalItems.map((d) => d?.["rights.copyrightCreditLine"]).find(Boolean) ||
+      heritageItems.map((h) => h?.["rights.copyrightCreditLine"]).find(Boolean) ||
+      globalRights?.copyrightCreditLine ||
+      "",
+  ).trim();
+
+  // Include Collection statement strictly in chosen metadataLanguage (when explicitly set)
+  if (preferredLang) {
+    pushDescSection(
+      isGermanExport ? "Überblick" : "Overview",
+      extractLocalizedText(collectionForm.statement, preferredLang),
+    );
+  } else {
+    const colStatements = Array.isArray(collectionForm.statement)
+      ? collectionForm.statement
+      : collectionForm.statement
+        ? [collectionForm.statement]
+        : [];
+    const colStmtEn = colStatements.find(
+      (s) => String(s?.["statement#lang"] || s?.lang || "").toLowerCase() === "en",
+    );
+    if (colStmtEn) pushDescSection("Overview", extractLocalizedText(colStmtEn));
+    pushDescSection(
+      colStmtEn ? "" : "Overview",
+      extractLocalizedText(collectionForm.statement),
+    );
   }
-  if (descriptions.length === 0) {
-    addDesc(extractLocalizedText(collectionForm.statement));
+
+  for (const h of heritageItems) {
+    const hName = extractLocalizedText(h["appellation.name"], preferredLang);
+    const hDesc = extractLocalizedText(h["characters.description"] || h.description, preferredLang);
+    if (hDesc) pushDescSection(hName || (isGermanExport ? "Objektbeschreibung" : "Object Description"), hDesc);
   }
   // Aggregate documented Digital Authenticity Profile (DAP-1..5) dimensions across ALL activities
   const dapFound = new Set();
@@ -512,17 +806,99 @@ export function buildBonnDataJson({
   }
   const dapCount = dapFound.size;
   if (dapCount > 0) {
-    addDesc(
-      `Complete paradata and the ${dapCount}-dimension Digital Authenticity Profile (DAP) are provided in the accompanying CARARE 2.0.6 XML / RFC 8493 BagIt documentation package.`,
+    pushDescSection(
+      isGermanExport ? "Dokumentation & Paradaten" : "Documentation & Paradata",
+      isGermanExport
+        ? `Vollständige Paradaten und das ${dapCount}-dimensionale Digital Authenticity Profile (DAP) befinden sich im zugehörigen CARARE-2.0.6-XML- / RFC-8493-BagIt-Dokumentationspaket.`
+        : `Complete paradata and the ${dapCount}-dimension Digital Authenticity Profile (DAP) are provided in the accompanying CARARE 2.0.6 XML / RFC 8493 BagIt documentation package.`,
     );
   }
-  if (descriptions.length === 0) {
-    addDesc("3D cultural heritage metadata exported from HERMES (CARARE 2.0.6).");
+  // Optional RFC 8493 BagIt folder structure list (when exported from BagIt Publishing Cockpit)
+  if (Array.isArray(bagPackages) && bagPackages.length > 0) {
+    const byFolder = new Map();
+    for (const pkg of bagPackages) {
+      const folder = String(pkg?.folder || pkg?.repoFolder || "").trim() || "(root)";
+      const label = String(pkg?.role || pkg?.packageRole || pkg?.filename || pkg?.packageName || "").trim();
+      if (!byFolder.has(folder)) byFolder.set(folder, []);
+      if (label && !byFolder.get(folder).includes(label)) {
+        byFolder.get(folder).push(label);
+      }
+    }
+    const listItems = [];
+    for (const [folder, roles] of byFolder.entries()) {
+      const folderCode = folder === "(root)" ? "README.txt" : `${folder.replace(/\/+$/, "")}/`;
+      listItems.push(`<li><code>${escapeHtml(folderCode)}</code> — ${escapeHtml(roles.join(", "))}</li>`);
+    }
+    if (listItems.length > 0) {
+      const heading = isGermanExport
+        ? `Datensatz-Struktur (RFC 8493 Multi-Paket BagIt, ${bagPackages.length} Pakete + README.txt)`
+        : `Dataset Structure (RFC 8493 Multi-Package BagIt, ${bagPackages.length} packages + root README.txt)`;
+      descHtmlBlocks.push(`<p><b>${escapeHtml(heading)}</b></p><ul>${listItems.join("")}</ul>`);
+    }
   }
-  citationFields.push(compound("dsDescription", descriptions));
+  if (copyrightCreditLine) {
+    pushDescSection(
+      isGermanExport
+        ? `Namensnennung & Copyright-Hinweis (${licenseObj.name})`
+        : `Mandatory Attribution & Copyright Notice (${licenseObj.name})`,
+      copyrightCreditLine,
+      { italicBody: true },
+    );
+  }
+  if (descHtmlBlocks.length === 0) {
+    pushDescSection(
+      "",
+      isGermanExport
+        ? "3D-Kulturerbe-Metadaten exportiert aus HERMES (CARARE 2.0.6)."
+        : "3D cultural heritage metadata exported from HERMES (CARARE 2.0.6).",
+    );
+  }
+  const singleDescEntry = {
+    dsDescriptionValue: primitive("dsDescriptionValue", descHtmlBlocks.join("\n")),
+  };
+  if (collectionCreationDate) {
+    singleDescEntry.dsDescriptionDate = primitive("dsDescriptionDate", collectionCreationDate);
+  }
+  citationFields.push(compound("dsDescription", [singleDescEntry]));
 
-  // 6. Subject (Dataverse controlled vocabulary)
+  // 6. Subject (Dataverse controlled vocabulary) + Optional Subject Refinement (dfgfo2024)
   citationFields.push(vocab("subject", ["Arts and Humanities"]));
+  const resolvedRefinements = [];
+  const seenRefinements = new Set();
+  const rawRefinements = Array.isArray(subjectRefinements)
+    ? subjectRefinements
+    : subjectRefinements
+      ? [subjectRefinements]
+      : [];
+  for (const sr of rawRefinements) {
+    if (!sr) continue;
+    let entry = null;
+    if (typeof sr === "string") {
+      const found = DFG_SUBJECT_REFINEMENTS.find(
+        (d) => d.code === sr || d.value === sr || d.uri === sr,
+      );
+      if (found) entry = found;
+    } else if (typeof sr === "object" && sr.value) {
+      entry = sr;
+    }
+    if (!entry?.value) continue;
+    const key = String(entry.uri || entry.value).toLowerCase();
+    if (seenRefinements.has(key)) continue;
+    seenRefinements.add(key);
+    const obj = {
+      subjectRefinementValue: primitive("subjectRefinementValue", entry.value),
+    };
+    if (entry.vocabulary) {
+      obj.subjectRefinementVocabulary = primitive("subjectRefinementVocabulary", entry.vocabulary);
+    }
+    if (entry.uri && /^https?:\/\//i.test(entry.uri)) {
+      obj.subjectRefinementVocabularyURI = primitive("subjectRefinementVocabularyURI", entry.uri);
+    }
+    resolvedRefinements.push(obj);
+  }
+  if (resolvedRefinements.length > 0) {
+    citationFields.push(compound("subjectRefinement", resolvedRefinements));
+  }
 
   // 7. FreeKeywords (REQUIRED on bonndata.uni-bonn.de) + Controlled Keywords + Topic Classification
   const freeKeywords = [];
@@ -599,13 +975,25 @@ export function buildBonnDataJson({
     }
   };
 
+  const filterLangTaggedList = (arr) => {
+    if (!Array.isArray(arr)) return [];
+    if (!preferredLang) return arr;
+    const tagged = arr.filter((item) => getLangCodeOfItem(item) !== "");
+    if (tagged.length === 0) return arr;
+    const matching = arr.filter((item) => {
+      const lc = getLangCodeOfItem(item);
+      return lc === "" || lc === preferredLang;
+    });
+    return matching.some((item) => getLangCodeOfItem(item) === preferredLang) ? matching : arr;
+  };
+
   const kwSources = [
-    ...(Array.isArray(collectionForm.keywords) ? collectionForm.keywords : []),
+    ...filterLangTaggedList(collectionForm.keywords),
     ...heritageItems.flatMap((h) => [
-      ...(Array.isArray(h.keywords) ? h.keywords : []),
-      ...(Array.isArray(h["characters.materials"]) ? h["characters.materials"] : []),
-      ...(Array.isArray(h["characters.heritageAssetType"]) ? h["characters.heritageAssetType"] : []),
-      ...(Array.isArray(h["characters.monumentType"]) ? h["characters.monumentType"] : []),
+      ...filterLangTaggedList(h.keywords),
+      ...filterLangTaggedList(h["characters.materials"]),
+      ...filterLangTaggedList(h["characters.heritageAssetType"]),
+      ...filterLangTaggedList(h["characters.monumentType"]),
     ]),
   ];
   for (const k of kwSources) pushKeyword(k);
@@ -627,9 +1015,7 @@ export function buildBonnDataJson({
 
   // Populate Topic Classification from controlled HeritageAsset types, Activity methods, and Temporal qualifiers
   for (const h of heritageItems) {
-    for (const ht of Array.isArray(h["characters.heritageAssetType"])
-      ? h["characters.heritageAssetType"]
-      : []) {
+    for (const ht of filterLangTaggedList(h["characters.heritageAssetType"])) {
       const rawLabel =
         typeof ht === "string"
           ? ht
@@ -643,7 +1029,7 @@ export function buildBonnDataJson({
       ? h["characters.temporal"]
       : []) {
       const qUri = extractLocalizedText(t?.dateRangeQualifier || t?.["timeSpan.dateRangeQualifier"] || "");
-      const periodName = extractLocalizedText(t?.periodName || t?.displayDate || "");
+      const periodName = extractLocalizedText(t?.periodName || t?.displayDate || "", preferredLang);
       if (/^https?:\/\//i.test(qUri)) {
         const voc = inferVocabName(qUri);
         pushTopic(periodName || extractUriKey(qUri), voc, qUri, extractUriKey(qUri));
@@ -651,7 +1037,7 @@ export function buildBonnDataJson({
     }
   }
   for (const act of activityItems) {
-    const mRaw = extractLocalizedText(act.methods || act.eventType);
+    const mRaw = extractLocalizedText(act.methods || act.eventType, preferredLang);
     const { label, embeddedUri } = parseTermAndUri(mRaw);
     const mUri = String(act["methods#termUID"] || act["eventType#termUID"] || embeddedUri || "").trim();
     if (label && /^https?:\/\//i.test(mUri)) {
@@ -672,13 +1058,28 @@ export function buildBonnDataJson({
     citationFields.push(compound("topicClassification", topicClassifications));
   }
 
-  // 7b. Data Type (kindOfData) & Software (from Activity consistsOf)
+  // 7b. Data Type (kindOfData) & Software (from Activity consistsOf & DigitalResource softwareList)
   if (digitalItems.length > 0) {
+    const kindSet = new Set();
+    for (const d of digitalItems) {
+      const t = String(d?.type || "").toLowerCase();
+      const fmt = (Array.isArray(d?.format) ? d.format.join(" ") : String(d?.format || "")).toLowerCase();
+      if (fmt.includes("e57") || fmt.includes("las") || fmt.includes("pts")) {
+        kindSet.add("3D point cloud");
+      } else if (t === "3d" || fmt.includes("obj") || fmt.includes("glb") || fmt.includes("ply")) {
+        kindSet.add("3D surface model");
+      } else if (t === "image" || fmt.includes("image/")) {
+        kindSet.add("Photogrammetric imagery");
+      } else if (t === "text" || fmt.includes("csv")) {
+        kindSet.add("Geodetic / Survey data");
+      }
+    }
+    if (kindSet.size === 0) kindSet.add("3d-model");
     citationFields.push({
       typeName: "kindOfData",
       typeClass: "primitive",
       multiple: true,
-      value: ["3d-model"],
+      value: Array.from(kindSet),
     });
   }
 
@@ -713,6 +1114,14 @@ export function buildBonnDataJson({
     softwareList.push(entry);
   };
 
+  const KNOWN_SOFTWARE_RE =
+    /\b(FARO\s+Scene|Agisoft\s+Metashape|RealityCapture|Adobe\s+(?:Photoshop\s+)?Lightroom|Blender|CloudCompare|MeshLab|Artec\s+Studio|Unreal\s+Engine|Substance\s+Designer|QGIS)\b/i;
+
+  for (const d of digitalItems) {
+    if (Array.isArray(d?.softwareList)) {
+      d.softwareList.forEach(pushSoftwareEntry);
+    }
+  }
   for (const act of activityItems) {
     if (act.software) {
       const topSw = Array.isArray(act.software) ? act.software : [act.software];
@@ -727,29 +1136,59 @@ export function buildBonnDataJson({
       } else if (st?.softwareName) {
         pushSoftwareEntry({ name: st.softwareName, version: st.softwareVersion });
       }
+      // Also detect known software listed inside <equipment>
+      const eqArr = Array.isArray(st?.equipment)
+        ? st.equipment
+        : typeof st?.equipment === "string"
+          ? st.equipment.split(/[;,]/)
+          : [];
+      for (const eqItem of eqArr) {
+        const s = String(eqItem || "").trim();
+        if (KNOWN_SOFTWARE_RE.test(s)) pushSoftwareEntry(s);
+      }
     }
+  }
+  if (hermesVersion) {
+    pushSoftwareEntry({
+      name: "HERMES (Heritage Metadata Entry System)",
+      version: String(hermesVersion).replace(/^v/i, ""),
+    });
   }
   if (softwareList.length > 0) {
     citationFields.push(compound("software", softwareList));
   }
 
-  // 8. Language (supports both array ["de"] and string "de")
-  const rawLangField = collectionForm["recordInformation.language"];
-  const rawLangCode = Array.isArray(rawLangField)
-    ? rawLangField[0]
-    : typeof rawLangField === "string"
-      ? rawLangField
-      : "";
-  const langCode = String(rawLangCode || defaultMetadataLanguage || "de")
-    .trim()
-    .toLowerCase()
-    .slice(0, 2);
-  const mappedLang = LANG_MAP[langCode];
-  if (mappedLang) {
-    citationFields.push(vocab("language", [mappedLang]));
+  // 8. Language (harvest all languages present in metadata/descriptions, deduplicated)
+  const detectedLangs = new Set();
+  const registerLangCode = (raw) => {
+    const code = String(raw || "").trim().toLowerCase().slice(0, 2);
+    if (code && LANG_MAP[code]) detectedLangs.add(LANG_MAP[code]);
+  };
+  const rawLangField = collectionForm["recordInformation.language"] || collectionForm.language;
+  if (Array.isArray(rawLangField)) {
+    rawLangField.forEach(registerLangCode);
+  } else if (typeof rawLangField === "string") {
+    registerLangCode(rawLangField);
+  }
+  const collectMultilangCodes = (arr, key) => {
+    if (!Array.isArray(arr)) return;
+    for (const el of arr) {
+      if (el && typeof el === "object") {
+        registerLangCode(el[`${key}#lang`] || el.lang);
+      }
+    }
+  };
+  collectMultilangCodes(collectionForm.title, "title");
+  collectMultilangCodes(collectionForm.statement, "statement");
+  for (const h of heritageItems) collectMultilangCodes(h.description, "description");
+  if (detectedLangs.size === 0) {
+    registerLangCode(defaultMetadataLanguage || "de");
+  }
+  if (detectedLangs.size > 0) {
+    citationFields.push(vocab("language", Array.from(detectedLangs)));
   }
 
-  // 9. Time Period Covered (from Temporal entries; deduplicated; BCE dates skipped by normalizeDate)
+  // 9. Time Period Covered (only valid non-BCE temporal spans; do NOT mix modern Activity capture dates here — those go to dateOfCollection!)
   const temporals = [
     ...(Array.isArray(collectionForm["coverage.temporal"])
       ? collectionForm["coverage.temporal"]
@@ -757,13 +1196,16 @@ export function buildBonnDataJson({
     ...heritageItems.flatMap((h) =>
       Array.isArray(h["characters.temporal"]) ? h["characters.temporal"] : [],
     ),
-    ...activityItems.flatMap((a) => (Array.isArray(a.temporal) ? a.temporal : [])),
   ];
   const timePeriods = [];
   const seenTimePeriods = new Set();
   for (const t of temporals) {
-    const start = normalizeDate(t?.startDate || t?.["timeSpan.startDate"]);
-    const end = normalizeDate(t?.endDate || t?.["timeSpan.endDate"]);
+    const rawStart = String(t?.startDate || t?.["timeSpan.startDate"] || "").trim();
+    const rawEnd = String(t?.endDate || t?.["timeSpan.endDate"] || "").trim();
+    // Skip partial BCE spans (Dataverse rejects negative BCE years, so emitting only endDate would distort the range!)
+    if (rawStart.startsWith("-") || rawEnd.startsWith("-")) continue;
+    const start = normalizeDate(rawStart);
+    const end = normalizeDate(rawEnd);
     if (start || end) {
       const tpKey = `${start}|${end}`;
       if (seenTimePeriods.has(tpKey)) continue;
@@ -778,24 +1220,37 @@ export function buildBonnDataJson({
     citationFields.push(compound("timePeriodCovered", timePeriods));
   }
 
-  // 10. Producer, Distributor, Funding, Contributors, Depositor, Date of Collection & Data Source fields
+  // 10. Producer (prefer 3D digitization source from DigitalResource/Activity over HeritageAsset owner), Distributor, Funding, Contributors, Depositor, Date of Collection & Data Source fields
   const producers = [];
   const seenProducers = new Set();
-  const pushProducer = ({ name, affiliation = "", abbreviation = "", url = "" }) => {
+  const pushProducer = ({ name, affiliation = "", abbreviation = "", url = "", logoUrl = "" }) => {
     const n = String(name || "").trim();
     if (!n || seenProducers.has(n.toLowerCase())) return;
     seenProducers.add(n.toLowerCase());
+    const isBcdh = /bonn center for digital humanities|\bbcdh\b/i.test(n);
+    const resolvedAff = affiliation || (isBcdh ? "University of Bonn" : "");
+    const resolvedAbbr = abbreviation || (isBcdh ? "BCDH" : "");
+    const resolvedUrl = url || (isBcdh ? "https://www.bcdh.uni-bonn.de/" : "");
+    const resolvedLogo =
+      logoUrl || (isBcdh ? "https://www.bcdh.uni-bonn.de/de/@@logo?logo_type=logo_desktop" : "");
     const entry = { producerName: primitive("producerName", n) };
-    if (affiliation) entry.producerAffiliation = primitive("producerAffiliation", affiliation);
-    if (abbreviation) entry.producerAbbreviation = primitive("producerAbbreviation", abbreviation);
-    if (/^https?:\/\//i.test(url)) entry.producerURL = primitive("producerURL", url);
+    if (resolvedAff) entry.producerAffiliation = primitive("producerAffiliation", resolvedAff);
+    if (resolvedAbbr) entry.producerAbbreviation = primitive("producerAbbreviation", resolvedAbbr);
+    if (/^https?:\/\//i.test(resolvedUrl)) entry.producerURL = primitive("producerURL", resolvedUrl);
+    if (/^https?:\/\//i.test(resolvedLogo)) {
+      entry.producerLogoURL = primitive("producerLogoURL", resolvedLogo);
+    }
     producers.push(entry);
   };
-  if (collectionSource) {
+  const digitisationProducer =
+    digitalItems.map((d) => extractLocalizedText(d?.["recordInformation.source"])).find(Boolean) ||
+    activityItems.map((a) => extractLocalizedText(a?.["recordInformation.source"])).find(Boolean) ||
+    collectionSource;
+  if (digitisationProducer) {
     const colUrl = (Array.isArray(collectionForm.dcRelation) ? collectionForm.dcRelation : [])
       .map(extractLocalizedText)
       .find((u) => /^https?:\/\//i.test(u)) || "";
-    pushProducer({ name: collectionSource, url: colUrl });
+    pushProducer({ name: digitisationProducer, url: colUrl });
   }
   if (producers.length > 0) {
     citationFields.push(compound("producer", producers));
@@ -852,21 +1307,65 @@ export function buildBonnDataJson({
     typeof item === "string"
       ? item.trim()
       : String(item?.name || item?.organization || "").trim();
-  const pushContrib = (item, type = "Project Member") => {
+  const HOSTING_INST_RE =
+    /\b(parco|museum|sammlung|stiftung|soprintendenza|denkmal|archeologic|archaeological\s+park|antikensammlung)\b/i;
+
+  const pushContrib = (item, type = "Project Member", { allowAuthorDualRole = false } = {}) => {
     const n = extractActorName(item);
-    // Skip empty values and persons already listed as Authors
-    if (!n || seenAuthors.has(n.toLowerCase()) || seenContrib.has(n.toLowerCase())) return;
+    const norm = normalizePersonKey(n);
+    const resolvedType = HOSTING_INST_RE.test(n) ? "Hosting Institution" : type;
+    const dedupKey = `${norm || n.toLowerCase()}|${resolvedType.toLowerCase()}`;
+    // Skip empty values and persons already listed as Authors (unless explicit dual-role like Project Leader)
+    if (
+      !n ||
+      (!allowAuthorDualRole && (seenAuthors.has(n.toLowerCase()) || (norm && seenAuthors.has(norm)))) ||
+      seenContrib.has(dedupKey) ||
+      (!allowAuthorDualRole && (seenContrib.has(n.toLowerCase()) || (norm && seenContrib.has(norm))))
+    ) {
+      return;
+    }
+    seenContrib.add(dedupKey);
     seenContrib.add(n.toLowerCase());
+    if (norm) seenContrib.add(norm);
     contributors.push({
       contributorType: {
         typeName: "contributorType",
         typeClass: "controlledVocabulary",
         multiple: false,
-        value: type,
+        value: resolvedType,
       },
       contributorName: primitive("contributorName", n),
     });
   };
+  // First add non-author / unchecked persons with their proper mapped contributorType (e.g. Project Leader)
+  for (const ep of excludedPersonContributors) {
+    const epKey = `${ep.key}|${ep.type.toLowerCase()}`;
+    if (!seenContrib.has(epKey)) {
+      seenContrib.add(epKey);
+      seenContrib.add(ep.key);
+      seenContrib.add(ep.rawName.toLowerCase());
+      seenContrib.add(ep.name.toLowerCase());
+      contributors.push({
+        contributorType: {
+          typeName: "contributorType",
+          typeClass: "controlledVocabulary",
+          multiple: false,
+          value: ep.type,
+        },
+        contributorName: primitive("contributorName", ep.name),
+      });
+    }
+  }
+  // Dual-role: if an Author also holds an explicit Project Leader role, list them as Project Leader Contributor too
+  for (const cand of authorCandidates) {
+    if (
+      seenAuthors.has(cand.key) &&
+      cand.roles.some((r) => /projektleitung|project\s*leader/i.test(r))
+    ) {
+      const label = cand.affiliation ? `${cand.name} (${cand.affiliation})` : cand.name;
+      pushContrib(label, "Project Leader", { allowAuthorDualRole: true });
+    }
+  }
   for (const c of collectionContacts) pushContrib(c, "Data Curator");
   for (const a of activityItems) {
     for (const actActor of a.actors || []) {
@@ -919,8 +1418,8 @@ export function buildBonnDataJson({
       const mats = Array.isArray(h["characters.materials"])
         ? [
             ...new Set(
-              h["characters.materials"]
-                .map((m) => parseTermAndUri(extractLocalizedText(m)).label)
+              filterLangTaggedList(h["characters.materials"])
+                .map((m) => parseTermAndUri(extractLocalizedText(m, preferredLang)).label)
                 .filter(Boolean),
             ),
           ].join(", ")
@@ -928,8 +1427,8 @@ export function buildBonnDataJson({
       const types = Array.isArray(h["characters.heritageAssetType"])
         ? [
             ...new Set(
-              h["characters.heritageAssetType"]
-                .map((t) => parseTermAndUri(extractLocalizedText(t)).label)
+              filterLangTaggedList(h["characters.heritageAssetType"])
+                .map((t) => parseTermAndUri(extractLocalizedText(t, preferredLang)).label)
                 .filter(Boolean),
             ),
           ].join(", ")
@@ -958,6 +1457,8 @@ export function buildBonnDataJson({
   }
 
   const publications = [];
+  const otherReferences = [];
+  const seenOtherRefs = new Set();
   for (const h of heritageItems) {
     for (const refItem of Array.isArray(h.references) ? h.references : []) {
       const cit =
@@ -970,20 +1471,17 @@ export function buildBonnDataJson({
                 refItem?.name,
             );
       if (!cit) continue;
-      const relType =
-        refItem?.relationType === "IsReferencedBy" ||
-        refItem?.publicationRelationType === "IsReferencedBy"
-          ? "IsReferencedBy"
-          : "References";
-      const pub = {
-        publicationRelationType: {
-          typeName: "publicationRelationType",
-          typeClass: "controlledVocabulary",
-          multiple: false,
-          value: relType,
-        },
-        publicationCitation: primitive("publicationCitation", cit),
-      };
+      const rawRel = String(
+        refItem?.relationType || refItem?.publicationRelationType || "",
+      ).trim();
+      const hasExplicitDatasetRelation = [
+        "IsSupplementTo",
+        "IsSupplementedBy",
+        "IsReferencedBy",
+        "IsCitedBy",
+        "Cites",
+      ].includes(rawRel);
+      const relType = hasExplicitDatasetRelation ? rawRel : "References";
       const rawRefId = String(refItem?.["appellation.id"] || "").trim();
       const rawRefUrl = String(refItem?.link || refItem?.uri || "").trim();
       const doiMatch =
@@ -993,6 +1491,26 @@ export function buildBonnDataJson({
       const isbnMatch =
         rawRefId.match(/ISBN[\s:-]*([0-9X-]{10,17})/i) ||
         cit.match(/ISBN[\s:-]*([0-9X-]{10,17})/i);
+      const hasDirectUrl = /^https?:\/\//i.test(rawRefUrl || rawRefId);
+
+      // Plain background bibliography without DOI/ISBN/URL or explicit dataset relation goes into compact Other Reference
+      if (!doiMatch && !isbnMatch && !hasDirectUrl && !hasExplicitDatasetRelation) {
+        if (!seenOtherRefs.has(cit.toLowerCase())) {
+          seenOtherRefs.add(cit.toLowerCase());
+          otherReferences.push(cit);
+        }
+        continue;
+      }
+
+      const pub = {
+        publicationRelationType: {
+          typeName: "publicationRelationType",
+          typeClass: "controlledVocabulary",
+          multiple: false,
+          value: relType,
+        },
+        publicationCitation: primitive("publicationCitation", cit),
+      };
       if (doiMatch) {
         const doi = doiMatch[1].replace(/[.,;)]+$/, "");
         pub.publicationIDType = {
@@ -1014,7 +1532,7 @@ export function buildBonnDataJson({
           value: "isbn",
         };
         pub.publicationIDNumber = primitive("publicationIDNumber", isbnMatch[1].trim());
-      } else if (/^https?:\/\//i.test(rawRefUrl || rawRefId)) {
+      } else if (hasDirectUrl) {
         pub.publicationURL = primitive("publicationURL", rawRefUrl || rawRefId);
       }
       publications.push(pub);
@@ -1023,15 +1541,30 @@ export function buildBonnDataJson({
   if (publications.length > 0) {
     citationFields.push(compound("publication", publications));
   }
+  if (otherReferences.length > 0) {
+    citationFields.push({
+      typeName: "otherReferences",
+      typeClass: "primitive",
+      multiple: true,
+      value: otherReferences,
+    });
+  }
 
-  // 10b. Notes (Technical 3D summary)
-  const noteParts = [
-    `Exported from HERMES (CARARE 2.0.6)`,
-    `Heritage Assets: ${heritageItems.length}`,
-    `Digital Resources / 3D Models: ${digitalItems.length}`,
-    `Activities: ${activityItems.length}`,
-  ];
-  citationFields.push(primitive("notesText", noteParts.join(" | ")));
+  // 10b. Notes (Scholarly Attribution / Copyright Notice & CARARE/DAP summary — no debug counters)
+  const noteSentences = [];
+  if (copyrightCreditLine) {
+    noteSentences.push(
+      isGermanExport
+        ? `Namensnennung / Copyright (${licenseObj.name}): ${copyrightCreditLine}.`
+        : `Attribution / Copyright (${licenseObj.name}): ${copyrightCreditLine}.`,
+    );
+  }
+  noteSentences.push(
+    isGermanExport
+      ? `Vollständige CARARE-2.0.6-Metadaten${dapCount > 0 ? `, das ${dapCount}-dimensionale Digital Authenticity Profile (DAP)` : ""}, RFC-8493-BagIt-Manifeste (SHA-256/SHA-512) und fetch.txt befinden sich im zugehörigen Dokumentationspaket.`
+      : `Complete CARARE 2.0.6 metadata${dapCount > 0 ? `, ${dapCount}-dimension Digital Authenticity Profile (DAP)` : ""}, RFC 8493 BagIt manifests (SHA-256/SHA-512), and fetch.txt are provided in the accompanying documentation package.`,
+  );
+  citationFields.push(primitive("notesText", noteSentences.join(" ")));
 
   // 11. Geospatial Metadata Block (prefer non-empty object-level HeritageAsset spatial over broad Collection spatial)
   const isNonEmptySpatial = (sp) =>
@@ -1139,7 +1672,29 @@ export function buildBonnDataJson({
     },
   };
 
-  if (geoCoverages.length > 0 || geoBoxes.length > 0) {
+  // Detect CoordinateReferenceSystem (e.g. EPSG:32633) from DigitalResource extent/formatDetails/georeferencing or Spatial
+  const crsCandidates = [
+    ...digitalItems.flatMap((d) => [
+      ...(Array.isArray(d?.extent) ? d.extent : d?.extent ? [d.extent] : []),
+      ...(Array.isArray(d?.formatDetails) ? d.formatDetails : d?.formatDetails ? [d.formatDetails] : []),
+      d?.georeferencing,
+      d?.crs,
+      d?.epsg,
+    ]),
+    ...spatialEntries.map((sp) => sp?.["geometry.crs"] || sp?.crs || sp?.epsg),
+  ]
+    .map((v) => extractLocalizedText(v))
+    .filter(Boolean);
+  let detectedEpsgCode = "";
+  for (const txt of crsCandidates) {
+    const m = txt.match(/\bEPSG\s*[:\s]\s*(\d{4,6})\b/i);
+    if (m) {
+      detectedEpsgCode = m[1];
+      break;
+    }
+  }
+
+  if (geoCoverages.length > 0 || geoBoxes.length > 0 || detectedEpsgCode) {
     const geoFields = [];
     if (geoCoverages.length > 0) geoFields.push(compound("geographicCoverage", geoCoverages));
     // Only emit geographicBoundingBox if unambiguous (single coverage or real multi-point box),
@@ -1152,6 +1707,23 @@ export function buildBonnDataJson({
     });
     if (unambiguousBoxes.length > 0) {
       geoFields.push(compound("geographicBoundingBox", unambiguousBoxes));
+    }
+    if (detectedEpsgCode) {
+      geoFields.push({
+        typeName: "CoordinateReferenceSystem",
+        typeClass: "compound",
+        multiple: false,
+        value: {
+          "CoordinateReferenceSystem.codeSpace": primitive(
+            "CoordinateReferenceSystem.codeSpace",
+            "EPSG",
+          ),
+          "CoordinateReferenceSystem.code": primitive(
+            "CoordinateReferenceSystem.code",
+            detectedEpsgCode,
+          ),
+        },
+      });
     }
     metadataBlocks.geospatial = {
       displayName: "Geospatial Metadata",
@@ -1170,9 +1742,7 @@ export function buildBonnDataJson({
   return {
     metadataLanguage: resolvedMetadataLanguage,
     datasetVersion: {
-      license: mapLicence(
-        licenseOverride || collectionForm?.["rights.licence"] || globalRights?.licence,
-      ),
+      license: licenseObj,
       metadataBlocks,
     },
   };

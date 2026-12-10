@@ -4,26 +4,24 @@ const MAX_RECENT_TERMS = 20;
 
 const defaultSeeds = {
   materials: [
-    { label: "Marmor", uri: "https://hector.bcdh.uni-bonn.de/marble" },
-    { label: "Bronze", uri: "https://hector.bcdh.uni-bonn.de/bronze" },
-    { label: "Kalkstein", uri: "https://hector.bcdh.uni-bonn.de/limestone" },
-    { label: "Ton", uri: "https://hector.bcdh.uni-bonn.de/clay" },
-    { label: "Terrakotta", uri: "https://hector.bcdh.uni-bonn.de/terracotta" },
-    { label: "Gold", uri: "https://hector.bcdh.uni-bonn.de/gold" },
-    { label: "Silber", uri: "https://hector.bcdh.uni-bonn.de/silver" },
-    { label: "Holz", uri: "https://hector.bcdh.uni-bonn.de/wood" },
-    { label: "Elfenbein", uri: "https://hector.bcdh.uni-bonn.de/ivory" },
-    { label: "Alabaster", uri: "https://hector.bcdh.uni-bonn.de/alabaster" },
-    { label: "Granit", uri: "https://hector.bcdh.uni-bonn.de/granite" },
-    { label: "Glas", uri: "https://hector.bcdh.uni-bonn.de/glass" },
-    { label: "Eisen", uri: "https://hector.bcdh.uni-bonn.de/iron" },
-    { label: "Sandstein", uri: "https://hector.bcdh.uni-bonn.de/sandstone" },
-    { label: "Kupfer", uri: "https://hector.bcdh.uni-bonn.de/copper" },
-    { label: "Porphyr", uri: "https://hector.bcdh.uni-bonn.de/porphyry" },
-    { label: "Basalt", uri: "https://hector.bcdh.uni-bonn.de/basalt" },
-    { label: "Blei", uri: "https://hector.bcdh.uni-bonn.de/lead" },
-    { label: "Stuck", uri: "https://hector.bcdh.uni-bonn.de/stucco" },
-    { label: "Knochen", uri: "https://hector.bcdh.uni-bonn.de/bone" },
+    { label: "Marmor", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_8c577840" },
+    { label: "Bronze", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_ed90a8b2" },
+    { label: "Kalkstein", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_7372d7af" },
+    { label: "Ton", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_f578fdcc" },
+    { label: "Gold", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_34a5ac42" },
+    { label: "Silber", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_57b4fb04" },
+    { label: "Holz", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_734554e4" },
+    { label: "Elfenbein", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_70672a05" },
+    { label: "Alabaster", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_7edf4b2d" },
+    { label: "Granit", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_da2041c4" },
+    { label: "Glas", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_55f972de" },
+    { label: "Eisen", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_0c2e2cf7" },
+    { label: "Sandstein", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_98fef4ec" },
+    { label: "Kupfer", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_d9bafa92" },
+    { label: "Porphyr", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_d6c1c4c2" },
+    { label: "Basalt", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_1801518d" },
+    { label: "Blei", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_6900286a" },
+    { label: "Bein", uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_de03068e" },
   ],
   monument_type: [
     {
@@ -102,23 +100,18 @@ const defaultSeeds = {
       facet: "Behälter",
     },
     {
-      label: "Stele",
-      uri: "https://hector.bcdh.uni-bonn.de/steleon",
+      label: "Steleon",
+      uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_8f9c358b",
       facet: "Architekturtyp",
     },
     {
-      label: "Büste",
-      uri: "https://hector.bcdh.uni-bonn.de/bust",
-      facet: "Plastik",
-    },
-    {
-      label: "Wohnhaus",
-      uri: "https://hector.bcdh.uni-bonn.de/dwelling",
+      label: "Synagoge",
+      uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_afff848b",
       facet: "Architekturtyp",
     },
     {
       label: "Heiligtum",
-      uri: "https://hector.bcdh.uni-bonn.de/sanctuary",
+      uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_ede4a1b9",
       facet: "Architekturtyp",
     },
     {
@@ -201,13 +194,13 @@ const defaultSeeds = {
       source: "HECTOR",
     },
     {
-      label: "Stele",
-      uri: "https://hector.bcdh.uni-bonn.de/steleon",
+      label: "Steleon",
+      uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_8f9c358b",
       source: "HECTOR",
     },
     {
-      label: "Büste",
-      uri: "https://hector.bcdh.uni-bonn.de/bust",
+      label: "Heiligtum",
+      uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_ede4a1b9",
       source: "HECTOR",
     },
     {
@@ -222,17 +215,17 @@ const defaultSeeds = {
     },
     {
       label: "Marmor",
-      uri: "https://hector.bcdh.uni-bonn.de/marble",
+      uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_8c577840",
       source: "HECTOR",
     },
     {
       label: "Bronze",
-      uri: "https://hector.bcdh.uni-bonn.de/bronze",
+      uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_ed90a8b2",
       source: "HECTOR",
     },
     {
       label: "Kalkstein",
-      uri: "https://hector.bcdh.uni-bonn.de/limestone",
+      uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_7372d7af",
       source: "HECTOR",
     },
     {
@@ -439,9 +432,31 @@ export function getRecentVocabList(vocabKey) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length > 0) {
           const filtered = parsed.filter(
-            (item) => item && item.source !== "Getty AAT",
+            (item) =>
+              item &&
+              item.source !== "Getty AAT" &&
+              !/hector\.bcdh\.uni-bonn\.de/i.test(item.uri || ""),
           );
           if (filtered.length > 0) {
+            if (filtered.length !== parsed.length) {
+              // Auto-migrate stale localStorage caches that contained dead hector.bcdh.uni-bonn.de URIs
+              const seedFallback = defaultSeeds[key] ? [...defaultSeeds[key]] : [];
+              const merged = [...filtered];
+              const seen = new Set(merged.map((m) => (m.label || "").toLowerCase()));
+              for (const s of seedFallback) {
+                if (!seen.has((s.label || "").toLowerCase())) {
+                  seen.add((s.label || "").toLowerCase());
+                  merged.push(s);
+                }
+              }
+              vocabRefs[key] = ref(merged.slice(0, MAX_RECENT_TERMS));
+              try {
+                localStorage.setItem(storageKey, JSON.stringify(vocabRefs[key].value));
+              } catch {
+                // ignore
+              }
+              return vocabRefs[key];
+            }
             vocabRefs[key] = ref(filtered.slice(0, MAX_RECENT_TERMS));
             return vocabRefs[key];
           }
@@ -496,6 +511,9 @@ export function recordRecentVocabTerm(vocabKey, termItem) {
 
   label = String(label).trim();
   if (!label) return;
+  if (/hector\.bcdh\.uni-bonn\.de/i.test(uri)) {
+    uri = "";
+  }
 
   const current = listRef.value || [];
   const lowerLabel = label.toLowerCase();

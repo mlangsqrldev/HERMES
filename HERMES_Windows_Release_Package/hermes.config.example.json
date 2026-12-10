@@ -1,0 +1,8 @@
+{
+  "_comment": "Optional institutional drop-in config. Rename to 'hermes.config.json' next to HERMES.exe to pre-enable Repository Plugins (e.g. BonnData, HeiDATA, DaRUS, GRO.data, or Zenodo) without rebuilding HERMES.",
+  "enabledPlugins": ["dataverse", "zenodo"],
+  "dataversePreset": "bonndata",
+  "dataverseCustomUrl": "",
+  "zenodoEnvironment": "zenodo",
+  "force": false
+}

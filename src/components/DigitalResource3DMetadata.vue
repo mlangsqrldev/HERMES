@@ -1112,17 +1112,43 @@
           }}
         </span>
 
-        <!-- Custom Add Input -->
-        <div class="ml-auto flex items-center gap-1">
-          <input
-            type="text"
-            v-model="customFormatInput"
-            @keydown.enter.prevent="addCustomFormat"
-            class="input input-xs input-bordered w-36 font-mono text-xs"
-            :placeholder="
-              currentLocale === 'de' ? 'Anderes Format...' : 'Other format...'
-            "
-          />
+        <!-- Custom Add Input + HECTOR 3D Format Live Search -->
+        <div class="ml-auto relative flex items-center gap-1">
+          <div class="relative">
+            <input
+              type="text"
+              v-model="customFormatInput"
+              @input="onFormatSearchInput"
+              @focus="showFormatDropdown = formatSuggestions.length > 0"
+              @blur="hideFormatDropdownDelayed"
+              @keydown.enter.prevent="addCustomFormat"
+              class="input input-xs input-bordered w-48 sm:w-56 font-mono text-xs"
+              :placeholder="
+                currentLocale === 'de'
+                  ? 'HECTOR Format suchen / eingeben...'
+                  : 'Search HECTOR format / custom...'
+              "
+            />
+            <span
+              v-if="isSearchingFormat"
+              class="loading loading-spinner loading-xs absolute right-2 top-1/2 -translate-y-1/2 text-primary"
+            ></span>
+            <div
+              v-if="showFormatDropdown && formatSuggestions.length > 0"
+              class="absolute right-0 mt-1 w-72 max-h-52 overflow-y-auto bg-base-100 border border-base-300 rounded-xl shadow-xl z-50 divide-y divide-base-200"
+            >
+              <button
+                v-for="sug in formatSuggestions"
+                :key="sug.uri"
+                type="button"
+                class="w-full text-left px-3 py-2 hover:bg-primary/10 transition-colors flex flex-col gap-0.5"
+                @mousedown.prevent="selectFormatSuggestion(sug)"
+              >
+                <span class="font-semibold text-xs text-base-content">{{ sug.prefLabel }}</span>
+                <span class="text-[10px] font-mono text-base-content/55 truncate">{{ sug.uri }}</span>
+              </button>
+            </div>
+          </div>
           <button
             type="button"
             class="btn btn-xs btn-primary btn-square"
@@ -1457,7 +1483,7 @@
             </div>
           </div>
 
-          <!-- Scaling (HECTOR) -->
+          <!-- Scaling (Multi-Select, non-HECTOR) -->
           <div
             class="bg-base-100 p-4 rounded-xl border border-base-300 shadow-2xs flex flex-col justify-between"
             data-xml-tag="scalingMethod"
@@ -1465,53 +1491,68 @@
             <div>
               <div class="flex items-start justify-between gap-2 mb-1">
                 <span class="text-xs font-bold text-base-content leading-snug">
-                  {{ currentLocale === "de" ? "Skalierung (HECTOR)" : "Scaling (HECTOR)" }}
+                  {{ currentLocale === "de" ? "Skalierung (Mehrfachauswahl)" : "Scaling (Multi-Select)" }}
                 </span>
               </div>
               <p class="text-[11px] text-base-content/60 mb-2.5 leading-relaxed">
                 {{
                   currentLocale === "de"
-                    ? "Verfahren bzw. Hilfsmittel zur maßstäblichen Skalierung des 3D-Modells."
-                    : "Method or reference used for metric scaling of the 3D model."
+                    ? "Verfahren bzw. Hilfsmittel zur maßstäblichen Skalierung (mehrere gleichzeitig wählbar)."
+                    : "Methods or references used for metric scaling (multiple selectable)."
                 }}
               </p>
             </div>
             <div class="space-y-2">
               <div class="flex flex-wrap gap-1.5">
                 <button
-                  v-for="sc in [
-                    { de: 'Maßstab', en: 'Scale bar' },
-                    { de: 'Tachymeter', en: 'Total station' },
-                    { de: 'GNSS', en: 'GNSS' },
-                    { de: 'Targets', en: 'Targets' },
-                  ]"
+                  v-for="sc in SCALING_PRESETS"
                   :key="sc.de"
                   type="button"
-                  class="btn btn-xs"
+                  class="btn btn-xs gap-1"
                   :class="
-                    scalingMethod === sc.de || scalingMethod === sc.en
-                      ? 'btn-primary'
+                    isScalingPresetActive(sc)
+                      ? 'btn-primary font-bold'
                       : 'btn-outline border-base-300'
                   "
-                  @click="
-                    const val = currentLocale === 'de' ? sc.de : sc.en;
-                    scalingMethod =
-                      scalingMethod === sc.de || scalingMethod === sc.en
-                        ? ''
-                        : val;
-                    onFieldChanged();
-                  "
+                  @click="toggleScalingPreset(sc)"
                 >
-                  {{ currentLocale === "de" ? sc.de : sc.en }}
+                  <span>{{ isScalingPresetActive(sc) ? "✓" : "+" }}</span>
+                  <span>{{ currentLocale === "de" ? sc.de : sc.en }}</span>
                 </button>
               </div>
-              <input
-                type="text"
-                v-model="scalingMethod"
-                @input="onFieldChanged"
-                class="input input-sm input-bordered w-full text-xs"
-                :placeholder="currentLocale === 'de' ? 'Maßstab, Tachymeter, GNSS, Targets...' : 'Scale bar, Total station, GNSS, Targets...'"
-              />
+              <div class="join w-full">
+                <input
+                  type="text"
+                  v-model="customScalingInput"
+                  @keydown.enter.prevent="addCustomScaling"
+                  class="input input-sm input-bordered join-item w-full text-xs"
+                  :placeholder="currentLocale === 'de' ? 'Weitere Skalierung hinzufügen (z. B. Invar-Maßstab 1 m)...' : 'Add custom scaling reference (e.g. Invar scale bar 1 m)...'"
+                />
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline join-item text-xs"
+                  :disabled="!customScalingInput.trim()"
+                  @click="addCustomScaling"
+                >
+                  +
+                </button>
+              </div>
+              <div v-if="scalingSelections.length > 0" class="flex flex-wrap gap-1 pt-0.5">
+                <span
+                  v-for="(item, sIdx) in scalingSelections"
+                  :key="item + sIdx"
+                  class="badge badge-primary badge-sm gap-1 text-[11px] font-medium"
+                >
+                  {{ item }}
+                  <button
+                    type="button"
+                    class="hover:text-error font-bold ml-0.5"
+                    @click="removeScalingSelection(sIdx)"
+                  >
+                    ✕
+                  </button>
+                </span>
+              </div>
             </div>
           </div>
 
@@ -1738,12 +1779,12 @@
         </label>
         <div class="join w-full">
           <input
-            type="number"
-            step="any"
-            v-model="fileSizeValue"
-            @input="updateExtent"
+            type="text"
+            inputmode="decimal"
+            :value="fileSizeValue"
+            @input="onFileSizeInput"
             class="input input-sm input-bordered join-item w-full font-mono text-xs"
-            placeholder="e.g. 450"
+            placeholder="z.B. 46.2"
           />
           <select
             v-model="fileSizeUnit"
@@ -1763,7 +1804,7 @@
     <!-- SECTION 6: CARARE <formatDetails> OUTPUT & SYNCHRONISATION    -->
     <!-- ============================================================ -->
     <div data-xml-tag="formatDetails">
-      <div class="flex items-center justify-between mb-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
         <label
           class="label-text font-bold text-xs uppercase tracking-wider text-base-content/70 flex items-center gap-1.5"
         >
@@ -1775,21 +1816,59 @@
           }}</span>
           <span class="text-accent font-black">*</span>
           <span
+            v-if="isFormatDetailsManual && formatDetails"
+            class="badge badge-xs badge-info badge-outline font-normal normal-case"
+            :title="
+              currentLocale === 'de'
+                ? 'Eigener / importierter Text wird beim Ändern obiger Parameter nicht überschrieben.'
+                : 'Manual / imported text will not be overwritten when editing parameters above.'
+            "
+          >
+            🔒 {{ currentLocale === "de" ? "Manuell geschützt" : "Protected" }}
+          </span>
+          <span
             class="tooltip tooltip-accent tooltip-right cursor-help font-normal normal-case"
             :data-tip="
               currentLocale === 'de'
-                ? 'Dieses Feld wird automatisch aus den obigen Parametern für den CARARE XML Export generiert und kann bei Bedarf manuell angepasst werden.'
-                : 'This field is automatically generated from the parameters above for CARARE XML export and can be adjusted manually if needed.'
+                ? 'Jede Digitale Ressource speichert ihre eigenen Formatdetails. Manuelle oder importierte Texte werden nicht automatisch überschrieben; über die Buttons rechts lassen sich Parameter gezielt übernehmen oder anhängen.'
+                : 'Each Digital Resource keeps its own Format Details. Manual or imported text is never silently overwritten; use the buttons to generate or append parameters.'
             "
           >
             ℹ️
           </span>
         </label>
+        <div class="flex items-center gap-1.5">
+          <button
+            v-if="formatDetails && formatDetails.trim()"
+            type="button"
+            class="btn btn-xs btn-ghost border border-base-300 text-[11px]"
+            @click="generateSummaries({ append: true })"
+            :title="
+              currentLocale === 'de'
+                ? 'Obige Parameter an den bestehenden Text anhängen ohne ihn zu löschen'
+                : 'Append parameters above to existing text without overwriting'
+            "
+          >
+            + {{ currentLocale === "de" ? "Parameter anhängen" : "Append params" }}
+          </button>
+          <button
+            type="button"
+            class="btn btn-xs btn-outline btn-accent text-[11px]"
+            @click="generateSummaries({ force: true })"
+            :title="
+              currentLocale === 'de'
+                ? 'Formatdetails aus den aktuell ausgefüllten Parametern dieser Digitalen Ressource erzeugen'
+                : 'Generate Format Details from the parameters entered for this Digital Resource'
+            "
+          >
+            ↺ {{ currentLocale === "de" ? "Aus Parametern füllen" : "Fill from params" }}
+          </button>
+        </div>
       </div>
 
       <textarea
         :value="formatDetails"
-        @input="$emit('update:formatDetails', $event.target.value)"
+        @input="onManualFormatDetailsInput"
         class="textarea textarea-bordered w-full h-24 font-mono text-xs leading-relaxed"
         :placeholder="
           currentLocale === 'de'
@@ -1828,6 +1907,7 @@ import {
 } from "../utils/sharedState.js";
 import SoftwarePickerModal from "./SoftwarePickerModal.vue";
 import EquipmentPickerModal from "./EquipmentPickerModal.vue";
+import { normalizeDecimalInput } from "../utils/numberUtils.js";
 
 const props = defineProps({
   form: {
@@ -1887,24 +1967,73 @@ const handleSelectSoftware = (sw) => {
   onFieldChanged();
 };
 
-const handleSelectEquipment = (eq) => {
-  if (!eq) return;
+const appendEquipmentName = (refField, name) => {
+  const clean = String(name || "").trim();
+  if (!clean) return;
+  const parts = String(refField.value || "")
+    .split(",")
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (!parts.some((p) => p.toLowerCase() === clean.toLowerCase())) {
+    parts.push(clean);
+  }
+  refField.value = parts.join(", ");
+};
+
+const handleSelectEquipment = (selection) => {
+  const items = Array.isArray(selection)
+    ? selection
+    : selection
+      ? [selection]
+      : [];
+  if (items.length === 0) return;
+
   const target = equipmentPickerTarget.value;
-  if (target === "sls") {
-    slsScanner.value = eq.name;
-  } else if (target === "tls") {
-    tlsScanner.value = eq.name;
-  } else if (target === "lens") {
-    photoLens.value = eq.name;
-  } else if (target === "target") {
-    photoColorTarget.value = eq.name;
-  } else {
-    // Default camera
-    photoCamera.value = eq.name;
-    if (eq.specs && eq.specs.includes("MP")) {
-      const match = eq.specs.match(/(\d+(?:\.\d+)?\s*MP)/i);
-      if (match) photoSensor.value = match[1];
+  if (items.length === 1) {
+    const eq = items[0];
+    if (target === "sls") {
+      slsScanner.value = eq.name;
+    } else if (target === "tls") {
+      tlsScanner.value = eq.name;
+    } else if (target === "lens") {
+      photoLens.value = eq.name;
+    } else if (target === "target") {
+      photoColorTarget.value = eq.name;
+    } else {
+      photoCamera.value = eq.name;
+      if (eq.specs && eq.specs.includes("MP")) {
+        const match = eq.specs.match(/(\d+(?:\.\d+)?\s*MP)/i);
+        if (match) photoSensor.value = match[1];
+      }
     }
+  } else {
+    items.forEach((eq) => {
+      if (!eq || !eq.name) return;
+      const t = `${eq.type || ""} ${eq.name || ""}`.toLowerCase();
+      if (t.includes("objektiv") || t.includes("optik") || t.includes("lens") || t.includes("nikkor")) {
+        appendEquipmentName(photoLens, eq.name);
+      } else if (t.includes("target") || t.includes("colorchecker") || t.includes("kalibrier")) {
+        appendEquipmentName(photoColorTarget, eq.name);
+      } else if (t.includes("tls") || t.includes("laser")) {
+        appendEquipmentName(tlsScanner, eq.name);
+      } else if (t.includes("sls") || t.includes("scanner")) {
+        appendEquipmentName(slsScanner, eq.name);
+      } else if (target === "sls") {
+        appendEquipmentName(slsScanner, eq.name);
+      } else if (target === "tls") {
+        appendEquipmentName(tlsScanner, eq.name);
+      } else if (target === "lens") {
+        appendEquipmentName(photoLens, eq.name);
+      } else if (target === "target") {
+        appendEquipmentName(photoColorTarget, eq.name);
+      } else {
+        appendEquipmentName(photoCamera, eq.name);
+        if (!photoSensor.value && eq.specs && eq.specs.includes("MP")) {
+          const match = eq.specs.match(/(\d+(?:\.\d+)?\s*MP)/i);
+          if (match) photoSensor.value = match[1];
+        }
+      }
+    });
   }
   onFieldChanged();
 };
@@ -2119,13 +2248,13 @@ const HECTOR_SLS_SCANNERS = [
 // ----------------------------------------------------
 // 3. TLS (Terrestrial Laser Scanning) Data
 // ----------------------------------------------------
-const tlsScanner = ref("Faro Focus S350");
-const tlsPositions = ref("14 Stationen");
-const tlsAccuracy = ref("1.0 mm @ 10m");
-const tlsHasRawImages = ref(true);
-const tlsCameraSystem = ref("Integrierte HDR-Panoramakamera (36 MP)");
-const tlsRawCount = ref("14 Panoramen à 5 Belichtungen (70 HDR-Rohbilder)");
-const tlsColorMode = ref("Fotorealistische RGB-Punktwolke (True Color)");
+const tlsScanner = ref("");
+const tlsPositions = ref("");
+const tlsAccuracy = ref("");
+const tlsHasRawImages = ref(false);
+const tlsCameraSystem = ref("");
+const tlsRawCount = ref("");
+const tlsColorMode = ref("");
 
 const isSearchingTls = ref(false);
 const showTlsDropdown = ref(false);
@@ -2360,6 +2489,74 @@ const addCustomFormat = () => {
     emit("update:formats", current);
   }
   customFormatInput.value = "";
+  formatSuggestions.value = [];
+  showFormatDropdown.value = false;
+};
+
+const isSearchingFormat = ref(false);
+const showFormatDropdown = ref(false);
+const formatSuggestions = ref([]);
+let formatDebounce = null;
+
+const onFormatSearchInput = () => {
+  const q = customFormatInput.value.trim();
+  if (q.length < 2) {
+    formatSuggestions.value = [];
+    showFormatDropdown.value = false;
+    return;
+  }
+  if (formatDebounce) clearTimeout(formatDebounce);
+  formatDebounce = setTimeout(async () => {
+    isSearchingFormat.value = true;
+    try {
+      const lang = props.currentLocale === "de" ? "de" : "en";
+      const res = await fetch(
+        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_3d_documentation/search?query=${encodeURIComponent(q)}*&lang=${lang}`,
+      );
+      if (res.ok) {
+        const data = await res.json();
+        const seen = new Set();
+        formatSuggestions.value = (data.results || [])
+          .filter((r) => {
+            const uri = String(r.uri || "");
+            if (!uri || /hector\.bcdh\.uni-bonn\.de/i.test(uri) || seen.has(uri)) {
+              return false;
+            }
+            seen.add(uri);
+            return true;
+          })
+          .slice(0, 10)
+          .map((r) => ({
+            uri: r.uri,
+            prefLabel: r.prefLabel || r.altLabel || q,
+          }));
+        showFormatDropdown.value = formatSuggestions.value.length > 0;
+      }
+    } catch (e) {
+      console.warn("HECTOR format search error:", e);
+    } finally {
+      isSearchingFormat.value = false;
+    }
+  }, 220);
+};
+
+const selectFormatSuggestion = (sug) => {
+  if (!sug) return;
+  const formatted = sug.uri ? `${sug.prefLabel} (${sug.uri})` : sug.prefLabel;
+  const current = [...normalizedFormats.value];
+  if (!current.includes(formatted)) {
+    current.push(formatted);
+    emit("update:formats", current);
+  }
+  customFormatInput.value = "";
+  formatSuggestions.value = [];
+  showFormatDropdown.value = false;
+};
+
+const hideFormatDropdownDelayed = () => {
+  setTimeout(() => {
+    showFormatDropdown.value = false;
+  }, 160);
 };
 
 // ----------------------------------------------------
@@ -2491,6 +2688,80 @@ const textureCount = ref("");
 const vertexCount = ref("");
 const meshCategory = ref("");
 const scalingMethod = ref("");
+
+const SCALING_PRESETS = [
+  { de: "Maßstab", en: "Scale bar" },
+  { de: "Tachymeter", en: "Total station" },
+  { de: "GNSS", en: "GNSS" },
+  { de: "Targets", en: "Targets" },
+  { de: "Passpunkte (GCP)", en: "Ground Control Points (GCP)" },
+  { de: "TLS-Punktwolke", en: "TLS Point Cloud" },
+];
+
+const scalingSelections = ref([]);
+const customScalingInput = ref("");
+
+const syncScalingMethodFromSelections = () => {
+  scalingMethod.value = scalingSelections.value.join(", ");
+};
+
+const hydrateScalingSelectionsFromString = (rawStr) => {
+  const parts = String(rawStr || "")
+    .split(/[,;]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  scalingSelections.value = Array.from(new Set(parts));
+  syncScalingMethodFromSelections();
+};
+
+const isScalingPresetActive = (sc) => {
+  return scalingSelections.value.some((item) => {
+    const cur = item.toLowerCase();
+    return (
+      cur === sc.de.toLowerCase() ||
+      cur === sc.en.toLowerCase() ||
+      cur.startsWith(`${sc.de.toLowerCase()} (`) ||
+      cur.startsWith(`${sc.en.toLowerCase()} (`)
+    );
+  });
+};
+
+const toggleScalingPreset = (sc) => {
+  const val = props.currentLocale === "de" ? sc.de : sc.en;
+  const idx = scalingSelections.value.findIndex((item) => {
+    const cur = item.toLowerCase();
+    return (
+      cur === sc.de.toLowerCase() ||
+      cur === sc.en.toLowerCase() ||
+      cur.startsWith(`${sc.de.toLowerCase()} (`) ||
+      cur.startsWith(`${sc.en.toLowerCase()} (`)
+    );
+  });
+  if (idx >= 0) {
+    scalingSelections.value.splice(idx, 1);
+  } else {
+    scalingSelections.value.push(val);
+  }
+  syncScalingMethodFromSelections();
+  onFieldChanged();
+};
+
+const addCustomScaling = () => {
+  const val = customScalingInput.value.trim();
+  if (!val) return;
+  if (!scalingSelections.value.some((x) => x.toLowerCase() === val.toLowerCase())) {
+    scalingSelections.value.push(val);
+    syncScalingMethodFromSelections();
+    onFieldChanged();
+  }
+  customScalingInput.value = "";
+};
+
+const removeScalingSelection = (idx) => {
+  scalingSelections.value.splice(idx, 1);
+  syncScalingMethodFromSelections();
+  onFieldChanged();
+};
 const geoEpsg = ref("");
 const geoEpsgName = ref("");
 const geoAccuracy = ref("");
@@ -2634,9 +2905,7 @@ const STRUCTURED_SOFTWARE_PRESETS = [
   },
 ];
 
-const processingSoftware = ref(
-  "Artec Studio 19, Blender 4.2, Substance Designer 14, Adobe Photoshop Lightroom 14.1",
-);
+const processingSoftware = ref("");
 
 const addStructuredSoftware = () => {
   softwareList.value.push({ name: "", version: "", role: "" });
@@ -2751,6 +3020,18 @@ const addSoftwarePreset = (sw) => {
 const fileSizeValue = ref("");
 const fileSizeUnit = ref("MB");
 
+const onFileSizeInput = (event) => {
+  const normalized = normalizeDecimalInput(event.target.value, {
+    allowNegative: false,
+  });
+  fileSizeValue.value = normalized;
+  if (event.target.value !== normalized) {
+    event.target.value = normalized;
+  }
+  updateExtent();
+  onFieldChanged();
+};
+
 const computedRepeatedExtents = computed(() => {
   const list = [];
   if (fileSizeValue.value) {
@@ -2793,7 +3074,14 @@ const computedRepeatedExtents = computed(() => {
 });
 
 const updateExtent = () => {
-  if (!fileSizeValue.value) return;
+  const cleanSize = normalizeDecimalInput(fileSizeValue.value, {
+    allowNegative: false,
+  });
+  fileSizeValue.value = cleanSize;
+  if (!cleanSize) {
+    syncStructuredFormFields();
+    return;
+  }
   let extra = "";
   if (assetType.value === "mesh" && polygonCount.value) {
     extra = ` (${polygonCount.value})`;
@@ -2807,7 +3095,7 @@ const updateExtent = () => {
   } else if (acquisitionMethod.value === "tls" && tlsPositions.value) {
     extra = ` (${tlsPositions.value})`;
   }
-  const fullExtent = `${fileSizeValue.value} ${fileSizeUnit.value}${extra}`;
+  const fullExtent = `${cleanSize} ${fileSizeUnit.value}${extra}`;
   emit("update:extent", fullExtent);
   syncStructuredFormFields();
 };
@@ -2840,6 +3128,15 @@ const syncStructuredFormFields = () => {
   props.form["extentList"] = [...computedRepeatedExtents.value];
 };
 
+const isFormatDetailsManual = ref(false);
+const lastGeneratedFormatDetails = ref("");
+
+const onManualFormatDetailsInput = (event) => {
+  const val = event.target.value;
+  isFormatDetailsManual.value = Boolean(val.trim());
+  emit("update:formatDetails", val);
+};
+
 const resetLocal3dFields = () => {
   polygonCount.value = "";
   textureCount.value = "";
@@ -2852,17 +3149,52 @@ const resetLocal3dFields = () => {
   accuracyVolumetric.value = "";
   accuracyCalibration.value = "";
   scalingMethod.value = "";
+  scalingSelections.value = [];
+  customScalingInput.value = "";
   geoEpsg.value = "";
   geoEpsgName.value = "";
   geoAccuracy.value = "";
   resolutionSpatial.value = "";
   softwareList.value = [];
+  processingSoftware.value = "";
   fileSizeValue.value = "";
+  fileSizeUnit.value = "MB";
+  photoCamera.value = "";
+  photoLens.value = "";
+  photoRawFormat.value = "";
+  photoColorTarget.value = "";
   photoImageCount.value = "";
   photoGsd.value = "";
   photoSensor.value = "";
+  slsScanner.value = "";
+  slsFov.value = "";
   slsAccuracy.value = "";
+  slsHasRawImages.value = false;
+  slsCameraSystem.value = "";
+  slsRawCount.value = "";
+  slsRawFormat.value = "";
+  tlsScanner.value = "";
   tlsPositions.value = "";
+  tlsAccuracy.value = "";
+  tlsHasRawImages.value = false;
+  tlsCameraSystem.value = "";
+  tlsRawCount.value = "";
+  tlsColorMode.value = "";
+};
+
+const hydrateFileSizeFromExtent = () => {
+  const candidates = [
+    props.extent,
+    ...(Array.isArray(props.form?.extentList) ? props.form.extentList : []),
+  ].filter(Boolean);
+  for (const str of candidates) {
+    const match = String(str).match(/([\d.,]+)\s*(TB|GB|MB|KB)/i);
+    if (match) {
+      fileSizeValue.value = normalizeDecimalInput(match[1], { allowNegative: false });
+      fileSizeUnit.value = match[2].toUpperCase();
+      return;
+    }
+  }
 };
 
 const loadFromForm = () => {
@@ -2874,7 +3206,7 @@ const loadFromForm = () => {
     if (props.form["accuracy"].registrationRmse)
       accuracyRmse.value = props.form["accuracy"].registrationRmse;
     if (props.form["accuracy"].scalingMethod)
-      scalingMethod.value = props.form["accuracy"].scalingMethod;
+      hydrateScalingSelectionsFromString(props.form["accuracy"].scalingMethod);
     if (props.form["accuracy"].geoEpsg)
       geoEpsg.value = props.form["accuracy"].geoEpsg;
     if (props.form["accuracy"].geoEpsgName)
@@ -2882,7 +3214,7 @@ const loadFromForm = () => {
     if (props.form["accuracy"].geoAccuracy)
       geoAccuracy.value = props.form["accuracy"].geoAccuracy;
     if (!scalingMethod.value && props.form["accuracy"].calibrationMethod)
-      scalingMethod.value = props.form["accuracy"].calibrationMethod;
+      hydrateScalingSelectionsFromString(props.form["accuracy"].calibrationMethod);
   }
   if (
     props.form["resolution"] &&
@@ -2907,6 +3239,12 @@ const loadFromForm = () => {
       role: s.role || "",
     }));
   }
+  hydrateFileSizeFromExtent();
+
+  // Protect existing / imported formatDetails for THIS digital resource from auto-overwrite
+  const existingFd = String(props.formatDetails || "").trim();
+  isFormatDetailsManual.value = Boolean(existingFd);
+  lastGeneratedFormatDetails.value = "";
 };
 
 watch(
@@ -2926,13 +3264,13 @@ watch(
 // ----------------------------------------------------
 const onFieldChanged = () => {
   syncStructuredFormFields();
-  generateSummaries();
+  generateSummaries({ force: false, append: false });
 };
 
 // ----------------------------------------------------
 // CARARE <formatDetails> Generator
 // ----------------------------------------------------
-const generateSummaries = () => {
+const buildGeneratedFormatDetails = () => {
   const isDe = props.currentLocale === "de";
   const parts = [];
 
@@ -2950,7 +3288,7 @@ const generateSummaries = () => {
       photoBits.push(`${isDe ? "Objektiv" : "Lens"}: ${photoLens.value}`);
     if (photoImageCount.value)
       photoBits.push(
-        `${isDe ? "Rohbilder" : "RAW Shots"}: ${photoImageCount.value} (${photoRawFormat.value || "RAW"})`,
+        `${isDe ? "Rohbilder" : "RAW Shots"}: ${photoImageCount.value}${photoRawFormat.value ? ` (${photoRawFormat.value})` : ""}`,
       );
     if (photoColorTarget.value)
       photoBits.push(`Kalibrierung: ${photoColorTarget.value}`);
@@ -2972,7 +3310,7 @@ const generateSummaries = () => {
         `${isDe ? "Genauigkeit" : "Accuracy"}: ${slsAccuracy.value}`,
       );
     if (slsFov.value) slsBits.push(`Messfeld (FOV): ${slsFov.value}`);
-    if (slsHasRawImages.value) {
+    if (slsHasRawImages.value && (slsRawCount.value || slsRawFormat.value || slsCameraSystem.value)) {
       const rawText = `${slsRawCount.value || "Rohbilder"} (${slsRawFormat.value || "TIFF/RAW"}, ${slsCameraSystem.value || "Farbkamera"})`;
       slsBits.push(`${isDe ? "Textur-Rohbilder" : "Texture RAW"}: ${rawText}`);
     }
@@ -2996,7 +3334,7 @@ const generateSummaries = () => {
       tlsBits.push(
         `${isDe ? "Genauigkeit" : "Accuracy"}: ${tlsAccuracy.value}`,
       );
-    if (tlsHasRawImages.value) {
+    if (tlsHasRawImages.value && (tlsRawCount.value || tlsCameraSystem.value || tlsColorMode.value)) {
       const rawText = `${tlsRawCount.value || "HDR-Panoramen"} (${tlsCameraSystem.value || "HDR-Kamera"}, ${tlsColorMode.value || "RGB"})`;
       tlsBits.push(
         `${isDe ? "Kolorierungs-Rohbilder" : "Color RAW"}: ${rawText}`,
@@ -3022,26 +3360,36 @@ const generateSummaries = () => {
       const found = PBR_MAPS.find((x) => x.code === m);
       return found ? found.label : m;
     });
-    if (textureResolution.value || mapLabels.length > 0) {
+    if (textureResolution.value || textureCount.value || mapLabels.length > 0) {
       const texStr = isDe ? "Texturen" : "Textures";
-      const resStr = textureResolution.value
-        ? `${textureResolution.value}`
-        : "";
+      const resStr = textureResolution.value ? `${textureResolution.value}` : "";
+      const cntStr = textureCount.value ? `${textureCount.value}×` : "";
       const mapsStr =
         mapLabels.length > 0 ? `PBR: ${mapLabels.join(", ")}` : "";
-      parts.push(`${texStr}: ${[resStr, mapsStr].filter(Boolean).join(" | ")}`);
+      parts.push(`${texStr}: ${[cntStr, resStr, mapsStr].filter(Boolean).join(" | ")}`);
     }
   } else if (assetType.value === "pointcloud") {
     if (vertexCount.value) {
-      parts.push(`Punktwolke: ${vertexCount.value}`);
+      parts.push(
+        `${isDe ? "Punktwolke_Anzahl" : "Point_Cloud_Count"}: ${vertexCount.value}`,
+      );
     }
   }
 
-  // D2. Accuracy & Resolution Summary
+  // D2. Accuracy, Scaling, Georeferencing & Resolution Summary
   const metBits = [];
   if (accuracyPoint.value)
-    metBits.push(`Point Accuracy: ${accuracyPoint.value}`);
+    metBits.push(`${isDe ? "Punktgenauigkeit" : "Point Accuracy"}: ${accuracyPoint.value}`);
   if (accuracyRmse.value) metBits.push(`RMSE: ${accuracyRmse.value}`);
+  if (scalingMethod.value)
+    metBits.push(`${isDe ? "Skalierung" : "Scaling"}: ${scalingMethod.value}`);
+  if (geoEpsg.value || geoAccuracy.value) {
+    const geoParts = [
+      geoEpsg.value ? `${geoEpsg.value}${geoEpsgName.value ? ` (${geoEpsgName.value})` : ""}` : "",
+      geoAccuracy.value ? `${isDe ? "Genauigkeit" : "Accuracy"}: ${geoAccuracy.value}` : "",
+    ].filter(Boolean);
+    metBits.push(`${isDe ? "Georeferenzierung" : "Georeferencing"}: ${geoParts.join(", ")}`);
+  }
   if (resolutionSpatial.value)
     metBits.push(`Spatial Res.: ${resolutionSpatial.value}`);
   if (
@@ -3053,16 +3401,56 @@ const generateSummaries = () => {
       `${isDe ? "Sensorauflösung" : "Sensor Res."}: ${photoSensor.value}`,
     );
   }
-  if (photoGsd.value) metBits.push(`GSD: ${photoGsd.value}`);
+  if (photoGsd.value && acquisitionMethod.value !== "photogrammetry" && acquisitionMethod.value !== "hybrid") {
+    metBits.push(`GSD: ${photoGsd.value}`);
+  }
   if (metBits.length > 0) {
     parts.push(`${isDe ? "Metrologie" : "Metrology"}: ${metBits.join(" | ")}`);
   }
 
-  const generated = parts.length > 0 ? parts.join(". ") + "." : "";
-  emit("update:formatDetails", generated);
-
+  // E. Software & File Size
+  if (processingSoftware.value && processingSoftware.value.trim()) {
+    parts.push(`Software: ${processingSoftware.value.trim()}`);
+  }
   if (fileSizeValue.value) {
-    updateExtent();
+    parts.push(`${isDe ? "Dateigröße" : "File Size"}: ${fileSizeValue.value} ${fileSizeUnit.value}`);
+  }
+
+  return parts.length > 0 ? parts.join(". ") + "." : "";
+};
+
+const generateSummaries = ({ force = false, append = false } = {}) => {
+  const generated = buildGeneratedFormatDetails();
+
+  if (append) {
+    if (!generated) return;
+    const current = String(props.formatDetails || "").trim();
+    const next = current
+      ? current.includes(generated)
+        ? current
+        : `${current.replace(/[.\s]+$/, "")}. ${generated}`
+      : generated;
+    isFormatDetailsManual.value = true;
+    emit("update:formatDetails", next);
+    return;
+  }
+
+  if (force) {
+    isFormatDetailsManual.value = false;
+    lastGeneratedFormatDetails.value = generated;
+    emit("update:formatDetails", generated);
+    return;
+  }
+
+  // Automatic mode: NEVER overwrite existing manual/imported formatDetails!
+  const current = String(props.formatDetails || "").trim();
+  const canAutoUpdate =
+    !isFormatDetailsManual.value &&
+    (!current || current === lastGeneratedFormatDetails.value);
+
+  if (canAutoUpdate && generated) {
+    lastGeneratedFormatDetails.value = generated;
+    emit("update:formatDetails", generated);
   }
 };
 
@@ -3078,16 +3466,9 @@ const handleClickOutside = (e) => {
 onMounted(() => {
   document.addEventListener("click", handleClickOutside);
   loadFromForm();
-  if (props.extent) {
-    const match = props.extent.match(/([\d.,]+)\s*(MB|GB|KB|TB|Bytes)/i);
-    if (match) {
-      fileSizeValue.value = parseFloat(match[1]);
-      fileSizeUnit.value = match[2].toUpperCase();
-    }
-  }
   syncStructuredFormFields();
-  if (!props.formatDetails) {
-    generateSummaries();
+  if (!String(props.formatDetails || "").trim()) {
+    generateSummaries({ force: false });
   }
 });
 

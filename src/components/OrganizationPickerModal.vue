@@ -77,8 +77,8 @@
             v-model="searchQuery"
             :placeholder="
               locale === 'de'
-                ? 'Nach Name, GND, Stadt oder Rolle suchen...'
-                : 'Search by name, GND, city or role...'
+                ? 'Nach Name, GND oder Stadt suchen...'
+                : 'Search by name, GND or city...'
             "
             class="input input-sm input-bordered w-full pl-9 focus:border-primary text-xs"
           />
@@ -388,26 +388,6 @@
                 placeholder="DE, GB, FR, GR..."
               />
             </div>
-
-            <div class="md:col-span-2">
-              <label class="label py-1"
-                ><span class="label-text font-bold">{{
-                  locale === "de"
-                    ? "Typische Rolle / Funktion"
-                    : "Role / Function"
-                }}</span></label
-              >
-              <input
-                type="text"
-                v-model="formData.role"
-                class="input input-sm input-bordered w-full text-xs"
-                :placeholder="
-                  locale === 'de'
-                    ? 'z. B. Verwahrende Institution, 3D-Digitalisierung, Rechteinhaber'
-                    : 'e.g. Custodian, Digitisation Specialist'
-                "
-              />
-            </div>
           </div>
 
           <!-- Duplicate Warning Banner -->
@@ -563,12 +543,6 @@
                   class="badge badge-xs badge-primary font-mono gap-1 text-[10px]"
                 >
                   🏛️ GND: {{ org.gnd }}
-                </span>
-                <span
-                  v-if="org.role"
-                  class="text-xs text-base-content/60 italic"
-                >
-                  {{ org.role }}
                 </span>
                 <span
                   v-if="
@@ -792,7 +766,6 @@ const formData = reactive({
   roadName: "",
   numberInRoad: "",
   postcodeOrZipcode: "",
-  role: "",
   type: "museum",
   organization: "",
 });
@@ -809,7 +782,6 @@ const resetFormData = () => {
   formData.roadName = "";
   formData.numberInRoad = "";
   formData.postcodeOrZipcode = "";
-  formData.role = "";
   formData.type = "museum";
   formData.organization = "";
   editingIndex.value = null;
@@ -868,9 +840,6 @@ const filteredOrganizations = computed(() => {
             .toLowerCase()
             .includes(q) ||
           String(o.city || "")
-            .toLowerCase()
-            .includes(q) ||
-          String(o.role || "")
             .toLowerCase()
             .includes(q)),
     );

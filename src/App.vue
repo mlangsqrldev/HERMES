@@ -99,7 +99,7 @@
             </h1>
             <span
               class="badge badge-xs badge-outline border-base-300 text-base-content/65 font-mono font-semibold"
-              >v0.1.37 · 2026-11-27</span
+              >v1.38.0 · 2026-12-09</span
             >
           </div>
           <p class="text-[11px] text-base-content/70 font-medium truncate">
@@ -623,8 +623,13 @@
 
           <button
             class="btn btn-sm btn-outline gap-2 justify-start font-medium hover:border-primary hover:text-primary transition-all"
-            @click="exportToBagInfoTxt"
+            @click="isBagItMultiModalOpen = true"
             :disabled="currentFile != '' && progress != 100"
+            :title="
+              currentLocale === 'de'
+                ? 'RFC 8493 Multi-Paket BagIt-Export (.tar.gz) mit SHA-256/512, OBJ/PLY/GLB-Verweisen & optionalen Repository-Plugins'
+                : 'RFC 8493 Multi-Package BagIt export (.tar.gz) with SHA-256/512, OBJ/PLY/GLB provenance & optional repository plugins'
+            "
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -1427,7 +1432,35 @@
     :get-xml-string="getCurrentCarareXmlString"
     :get-markdown-report="getCurrentMarkdownReport"
     @close="isBonnDataModalOpen = false"
-    @download-json="(lang, lic) => exportToBonnDataJson(lang, lic)"
+    @download-json="(lang, lic, authors, dfgs) => exportToBonnDataJson(lang, lic, authors, dfgs)"
+    @open-multi-bag="
+      () => {
+        isBonnDataModalOpen = false;
+        isBagItMultiModalOpen = true;
+      }
+    "
+  />
+
+  <BagItMultiPackageModal
+    :is-open="isBagItMultiModalOpen"
+    :current-locale="currentLocale"
+    :default-metadata-language="defaultMetadataLanguage"
+    :export-data="bonnDataExportPayload"
+    :get-xml-string="getCurrentCarareXmlString"
+    @close="isBagItMultiModalOpen = false"
+    @open-settings="
+      () => {
+        isBagItMultiModalOpen = false;
+        openApiSettings();
+      }
+    "
+    @legacy-zip-export="
+      () => {
+        isBagItMultiModalOpen = false;
+        exportToBagInfoTxt();
+      }
+    "
+    @apply-file-dois="applyVerifiedFileDoisToDigitalResources"
   />
 </template>
 
@@ -1463,6 +1496,8 @@ import ApiSettingsModal from "./components/ApiSettingsModal.vue";
 
 import BonnDataExportModal from "./components/BonnDataExportModal.vue";
 
+import BagItMultiPackageModal from "./components/BagItMultiPackageModal.vue";
+
 import LiveXmlPreview from "./components/LiveXmlPreview.vue";
 
 import RelationsGraphEditor from "./components/RelationsGraphEditor.vue";
@@ -1471,11 +1506,13 @@ import {
   analyzeRelationsHealth,
   getRecordId,
 } from "./utils/relationsHelper.js";
+import { buildDigitalResourceDoiPlan } from "./utils/bagitMultiPackage.js";
 
 import defaultTemplates from "./assets/default_templates.json";
 
 import { parseCarareXml } from "./utils/carareXmlParser.js";
 import { buildBonnDataJson } from "./utils/bonndataExporter.js";
+import { parseExternalHermesConfig } from "./utils/repositoryPlugins.js";
 
 import {
   defaultMetadataLanguage,
@@ -1491,6 +1528,7 @@ import {
   normalizeYearDate,
   resolveLicenceUri,
   apiCredentials,
+  saveApiCredentials,
   isApiSettingsOpen,
   openApiSettings,
   closeApiSettings,
@@ -1988,7 +2026,7 @@ const uiTranslations = {
     importError:
       "Failed to parse source file. Ensure it complies with CARARE 2.0.x XML, BagIt ZIP archive standards, or HERMES JSON profiles.",
 
-    exportBagIt: "Archival BagIt Package (.zip)",
+    exportBagIt: "BonnData & BagIt (.tar.gz)",
 
     exportCARAREXML: "CARARE 2.0.6 XML",
 
@@ -2041,7 +2079,7 @@ const uiTranslations = {
     importError:
       "Fehler beim Einlesen der Datei. Bitte stellen Sie sicher, dass es sich um eine valide CARARE 2.0.x XML-Datei, ein BagIt-Archiv (.zip) oder ein HERMES-Metadatenprofil handelt.",
 
-    exportBagIt: "BagIt-Archivpaket (.zip)",
+    exportBagIt: "BonnData & BagIt (.tar.gz)",
 
     exportCARAREXML: "CARARE 2.0.6 XML",
 
@@ -3056,8 +3094,22 @@ const getComponentRef = (groupId) => {
 
 const isAppMounted = ref(false);
 
-onMounted(() => {
+onMounted(async () => {
   isAppMounted.value = true;
+  if (isTauri()) {
+    try {
+      const rawCfg = await invoke("read_portable_config");
+      const parsed = parseExternalHermesConfig(rawCfg);
+      if (parsed && Object.keys(parsed.patch).length > 0) {
+        const hasUserSaved = Boolean(localStorage.getItem("hermes_api_credentials"));
+        if (!hasUserSaved || parsed.force) {
+          saveApiCredentials(parsed.patch);
+        }
+      }
+    } catch {
+      // Optional hermes.config.json not present or unreadable — stay neutral
+    }
+  }
 });
 
 const filledStatus = computed(() => {
@@ -3925,11 +3977,13 @@ const triggerImport = async () => {
 
         filters: [
           {
-            name: "CARARE XML, BagIt ZIP, Templates",
-            extensions: ["xml", "zip", "json"],
+            name: "CARARE XML, BagIt (.tar.gz / .zip), Templates",
+            extensions: ["xml", "gz", "tgz", "zip", "json"],
           },
 
           { name: "CARARE XML (*.xml)", extensions: ["xml"] },
+
+          { name: "BagIt TAR.GZ (*.tar.gz, *.tgz)", extensions: ["gz", "tgz"] },
 
           { name: "BagIt ZIP (*.zip)", extensions: ["zip"] },
 
@@ -3945,6 +3999,22 @@ const triggerImport = async () => {
 
         if (filePath) {
           const fileName = filePath.split(/[/\\]/).pop() || "imported_carare";
+
+          if (
+            fileName.toLowerCase().endsWith(".tar.gz") ||
+            fileName.toLowerCase().endsWith(".tgz")
+          ) {
+            const xmlText = await invoke("read_bagit_targz_xml", {
+              path: filePath,
+            });
+            const xmlFileObj = new File(
+              [xmlText],
+              fileName.replace(/\.(tar\.gz|tgz)$/i, ".xml"),
+              { type: "application/xml" },
+            );
+            await processImportFile(xmlFileObj);
+            return;
+          }
 
           const fileBytes = await readFile(filePath);
 
@@ -3991,6 +4061,56 @@ const removeFileHash = (fileName) => {
   }
 };
 
+const FORM_BOILERPLATE_KEYS = new Set([
+  "_isDraft",
+  "language",
+  "recordInformation.language",
+  "recordInformation.country",
+  "recordInformation.metadataRights",
+  "rights.copyrightCreditLine",
+  "rights.accessRights",
+  "rights.reproductionRights",
+  "rights.licence",
+  "rights.europeanaRights",
+  "generalType",
+  "type",
+  "actorType",
+  "metadataLanguage",
+]);
+
+const hasNonEmptyNestedValue = (val) => {
+  if (val === null || val === undefined || typeof val === "boolean") return false;
+  if (typeof val === "number") return !Number.isNaN(val);
+  if (typeof val === "string") return val.trim().length > 0;
+  if (Array.isArray(val)) return val.some((item) => hasNonEmptyNestedValue(item));
+  if (typeof val === "object") {
+    return Object.entries(val).some(([k, v]) => {
+      if (
+        k.startsWith("_") ||
+        k.includes("#") ||
+        k === "lang" ||
+        k === "preferred" ||
+        k === "authority" ||
+        k === "namespace" ||
+        k === "actorType" ||
+        k === "type"
+      ) {
+        return false;
+      }
+      return hasNonEmptyNestedValue(v);
+    });
+  }
+  return false;
+};
+
+const hasMeaningfulFormInput = (formObj) => {
+  if (!formObj || typeof formObj !== "object") return false;
+  return Object.entries(formObj).some(([key, val]) => {
+    if (key.includes("#") || FORM_BOILERPLATE_KEYS.has(key)) return false;
+    return hasNonEmptyNestedValue(val);
+  });
+};
+
 const saveAllSuccess = ref(false);
 const saveAllSections = () => {
   const comps = [
@@ -3999,22 +4119,29 @@ const saveAllSections = () => {
     getChildComp(digitalRef),
     getChildComp(activityRef),
   ];
+  let savedCount = 0;
   comps.forEach((c) => {
-    if (c && typeof c.save === "function") {
-      try {
-        if (c.form && "_isDraft" in c.form) {
-          delete c.form._isDraft;
-        }
-        c.save();
-      } catch (e) {
-        console.warn("Save All section warning:", e);
+    if (!c || typeof c.save !== "function" || !c.form) return;
+    try {
+      // Never auto-create or pre-populate untouched / empty forms!
+      if (!hasMeaningfulFormInput(c.form)) return;
+      if (typeof c.isFormDirty === "function" && !c.isFormDirty()) return;
+
+      if ("_isDraft" in c.form) {
+        delete c.form._isDraft;
       }
+      c.save();
+      savedCount += 1;
+    } catch (e) {
+      console.warn("Save All section warning:", e);
     }
   });
-  saveAllSuccess.value = true;
-  setTimeout(() => {
-    saveAllSuccess.value = false;
-  }, 2500);
+  saveAllSuccess.value = savedCount > 0;
+  if (savedCount > 0) {
+    setTimeout(() => {
+      saveAllSuccess.value = false;
+    }, 2500);
+  }
 };
 
 const clearAllForms = () => {
@@ -4680,7 +4807,7 @@ const exportToBagInfoTxt = async () => {
 
     bagInfoContent += `Bagging-Date: ${new Date().toISOString().substring(0, 10)}\n`;
 
-    bagInfoContent += `Bag-Software-Agent: HERMES (Heritage Metadata Entry System) v0.1.37\n`;
+    bagInfoContent += `Bag-Software-Agent: HERMES (Heritage Metadata Entry System) v1.38.0\n`;
 
     bagInfoContent += `Metadata-Schemas: CARARE 2.0.6 (metadata/carare-v2.0.6.xml)\n`;
 
@@ -5319,12 +5446,37 @@ const handleFormInteraction = (event, stepId) => {
 
   if (!resolvedTag && !inputEl) return;
 
+  let entityId = "";
+  let entityIndex = null;
+  const activeComp =
+    stepId === "digitalResource"
+      ? getChildComp(digitalRef)
+      : stepId === "heritageAssetIdentification"
+        ? getChildComp(heritageRef)
+        : stepId === "activity"
+          ? getChildComp(activityRef)
+          : null;
+  if (activeComp) {
+    entityId = String(
+      activeComp.form?.["recordInformation.id"] ||
+        activeComp.form?.["appellation.id"] ||
+        "",
+    ).trim();
+    if (typeof activeComp.editIndex === "number" && activeComp.editIndex >= 0) {
+      entityIndex = activeComp.editIndex;
+    }
+  }
+
   highlightedXmlTarget.value = {
     sectionTag: stepId,
 
     tagName: resolvedTag || stepId,
 
     textHint,
+
+    entityId,
+
+    entityIndex,
 
     timestamp: Date.now(),
   };
@@ -8021,6 +8173,93 @@ const exportToCarareXML = async () => {
 };
 
 const isBonnDataModalOpen = ref(false);
+const isBagItMultiModalOpen = ref(false);
+
+const applyVerifiedFileDoisToDigitalResources = (payload) => {
+  const updates = Array.isArray(payload) ? payload : payload?.updates || [];
+  const datasetDoiUrl = Array.isArray(payload) ? "" : payload?.datasetDoiUrl || "";
+  if (!Array.isArray(updates) || updates.length === 0) return;
+
+  const drComp = getChildComp(digitalRef);
+  const items = drComp?.items;
+  if (!Array.isArray(items)) return;
+
+  const plan = buildDigitalResourceDoiPlan(updates, datasetDoiUrl);
+
+  for (const entry of plan) {
+    const targetIdx = items.findIndex((d, idx) => {
+      const recId = String(d?.["recordInformation.id"] || "").trim();
+      const appId = String(d?.["appellation.id"] || "").trim();
+      const rawId = String(d?.id || "").trim();
+      return (
+        entry.digitalResourceId === recId ||
+        entry.digitalResourceId === appId ||
+        entry.digitalResourceId === rawId ||
+        entry.digitalResourceId === `dr-idx-${idx}` ||
+        (recId && entry.digitalResourceId === `${recId}#${idx + 1}`)
+      );
+    });
+    if (targetIdx < 0) continue;
+    const target = items[targetIdx];
+    target.link = entry.link;
+    target.object = entry.object;
+    if (entry.isMultiPart && entry.hasPart.length > 0) {
+      const existingParts = Array.isArray(target.hasPart)
+        ? target.hasPart.map((x) => String(x || "").trim()).filter(Boolean)
+        : target.hasPart
+          ? [String(target.hasPart).trim()]
+          : [];
+      entry.hasPart.forEach((partDoi) => {
+        if (!existingParts.includes(partDoi)) existingParts.push(partDoi);
+      });
+      target.hasPart = existingParts;
+    }
+
+    // Track exact BonnData repository folder path inside CARARE <note>
+    const matchingUpdates = updates.filter(
+      (u) => String(u?.digitalResourceId || "").trim() === entry.digitalResourceId,
+    );
+    const repoFolders = Array.from(
+      new Set(
+        matchingUpdates
+          .map((u) => {
+            const folder = String(u?.repoFolder || "").trim();
+            if (!folder) return "";
+            return matchingUpdates.length > 1
+              ? `${folder}/`
+              : `${folder}/${u.archiveFilename || ""}`.replace(/\/$/, "");
+          })
+          .filter(Boolean),
+      ),
+    );
+    if (repoFolders.length > 0) {
+      const pathNote = `BonnData Repository Path: ${repoFolders.join(", ")}${datasetDoiUrl ? ` (Dataset: ${datasetDoiUrl})` : ""}`;
+      if (Array.isArray(target.note)) {
+        const hasPathNote = target.note.some((n) =>
+          String(n?._value || n || "").includes("BonnData Repository Path:"),
+        );
+        if (!hasPathNote) {
+          target.note.push({ _value: pathNote, "note#lang": "en" });
+        }
+      } else if (typeof target.note === "string") {
+        if (!target.note.includes("BonnData Repository Path:")) {
+          target.note = target.note ? `${target.note}\n${pathNote}` : pathNote;
+        }
+      } else {
+        target.note = [{ _value: pathNote, "note#lang": "en" }];
+      }
+    }
+
+    // Keep the currently open DR form synchronized too
+    if (drComp?.form && drComp.editIndex === targetIdx) {
+      drComp.form.link = target.link;
+      drComp.form.object = target.object;
+      if (entry.isMultiPart && target.hasPart) {
+        drComp.form.hasPart = [...target.hasPart];
+      }
+    }
+  }
+};
 
 const getBonnDataRawSections = () => ({
   Collection: getRecordsFromComponent(collectionRef),
@@ -8047,6 +8286,8 @@ const getCurrentMarkdownReport = () =>
 const exportToBonnDataJson = async (
   metadataLanguageOverride = "",
   licenseOverride = "",
+  selectedAuthorKeysOverride = null,
+  subjectRefinementsOverride = [],
 ) => {
   isExporting.value = true;
   exportStatus.value = null;
@@ -8061,6 +8302,13 @@ const exportToBonnDataJson = async (
           : "",
       licenseOverride:
         typeof licenseOverride === "string" ? licenseOverride : "",
+      selectedAuthorKeys: Array.isArray(selectedAuthorKeysOverride)
+        ? selectedAuthorKeysOverride
+        : null,
+      subjectRefinements: Array.isArray(subjectRefinementsOverride)
+        ? subjectRefinementsOverride
+        : [],
+      hermesVersion: "1.38.0",
     });
 
     const jsonString = JSON.stringify(payload, null, 2);

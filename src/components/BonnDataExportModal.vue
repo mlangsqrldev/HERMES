@@ -54,6 +54,35 @@
 
         <!-- Body -->
         <div class="flex-1 overflow-y-auto p-6 space-y-5">
+          <!-- Shortcut to Multi-GB RFC 8493 BagIt (.tar.gz) Cockpit -->
+          <div class="p-3.5 rounded-xl bg-primary/8 border border-primary/30 flex items-center justify-between gap-3 flex-wrap">
+            <div class="text-xs space-y-0.5 min-w-0">
+              <div class="font-bold text-primary">
+                📦
+                {{
+                  currentLocale === "de"
+                    ? "Große 3D- oder Grabungsdaten (Multi-GB) als RFC-8493 BagIt (.tar.gz) publizieren?"
+                    : "Publishing large multi-GB 3D / excavation datasets as RFC 8493 BagIt (.tar.gz)?"
+                }}
+              </div>
+              <div class="text-base-content/70">
+                {{
+                  currentLocale === "de"
+                    ? "Nutzen Sie das geführte Publikations-Cockpit mit Live-Fortschrittsbalken, MB/s, ETA, MD5-/Datei-DOI-Verifikation & fetch.txt."
+                    : "Use the guided Publishing Cockpit with live progress bars, MB/s, ETA, MD5/File-DOI verification & fetch.txt."
+                }}
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn btn-xs btn-primary shrink-0"
+              :disabled="isUploading"
+              @click="$emit('open-multi-bag')"
+            >
+              🚀 {{ currentLocale === "de" ? "BagIt-Cockpit öffnen" : "Open BagIt Cockpit" }}
+            </button>
+          </div>
+
           <!-- 1. API Key & Target Collection -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
             <div class="form-control space-y-1.5">
@@ -209,39 +238,124 @@
                   "
                 />
               </div>
-              <div class="flex items-center gap-2 pt-0.5">
-                <label for="bonndata-lang-select" class="text-[11px] text-base-content/70 shrink-0">
-                  {{
-                    currentLocale === "de"
-                      ? "Metadatensprache:"
-                      : "Metadata language:"
-                  }}
+              <div class="pt-1 space-y-1">
+                <label for="bonndata-lang-select" class="text-[11px] font-semibold text-base-content/85 flex items-center justify-between gap-1">
+                  <span>
+                    🌐
+                    {{
+                      currentLocale === "de"
+                        ? "Metadatensprache (BonnData) *"
+                        : "Metadata language (BonnData) *"
+                    }}
+                  </span>
+                  <span class="text-[10px] font-normal text-warning">
+                    {{ currentLocale === "de" ? "vor Entwurf wählen!" : "choose before draft!" }}
+                  </span>
                 </label>
-                <select
-                  id="bonndata-lang-select"
-                  v-model="selectedLanguage"
-                  class="select select-bordered select-xs font-mono"
-                >
-                  <option
-                    v-for="lang in allowedLanguages"
-                    :key="lang.locale"
-                    :value="lang.locale"
+                <div class="flex items-center gap-2">
+                  <select
+                    id="bonndata-lang-select"
+                    v-model="selectedLanguage"
+                    class="select select-bordered select-sm font-mono flex-1 text-xs"
                   >
-                    {{ lang.locale }} ({{ lang.title }})
-                  </option>
-                </select>
-                <span
-                  v-if="isCheckingLangs"
-                  class="loading loading-spinner loading-xs text-primary"
-                ></span>
+                    <option
+                      v-for="lang in allowedLanguages"
+                      :key="lang.locale"
+                      :value="lang.locale"
+                    >
+                      {{ lang.locale }} ({{ lang.title }})
+                    </option>
+                  </select>
+                  <span
+                    v-if="isCheckingLangs"
+                    class="loading loading-spinner loading-xs text-primary"
+                  ></span>
+                </div>
               </div>
               <p class="text-[11px] text-base-content/55">
                 {{
                   currentLocale === "de"
-                    ? "Erlaubte Metadatensprachen werden von der gewählten BonnData-Collection vorgegeben."
-                    : "Allowed metadata languages are determined by the selected BonnData collection."
+                    ? "Alle BonnData-Metadaten (Titel, Beschreibung, Schlagwörter) werden in dieser Sprache exportiert. In Dataverse nach Entwurfsanlage nicht mehr änderbar."
+                    : "All BonnData metadata (title, description, keywords) are exported in this language. Fixed by Dataverse once the draft is created."
                 }}
               </p>
+            </div>
+            <!-- DFG Subject Refinement -->
+            <div class="pt-1 space-y-1">
+              <label for="bonndata-dfg-select" class="text-[11px] font-semibold text-base-content/85">
+                📚
+                {{
+                  currentLocale === "de"
+                    ? "Fachsystematik (Subject Refinement · DFG 2024):"
+                    : "Subject Refinement (DFG Classification 2024):"
+                }}
+              </label>
+              <select
+                id="bonndata-dfg-select"
+                v-model="selectedDfgSubject"
+                class="select select-bordered select-sm w-full text-xs"
+              >
+                <option value="">
+                  {{ currentLocale === "de" ? "— Optional (kein DFG-Fachgebiet) —" : "— Optional (no DFG refinement) —" }}
+                </option>
+                <option
+                  v-for="dfg in DFG_SUBJECT_REFINEMENTS"
+                  :key="dfg.code"
+                  :value="dfg.code"
+                >
+                  {{ dfg.value }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 1b. Author vs. Contributor Pre-Selection -->
+          <div
+            v-if="authorCandidates.length > 0"
+            class="p-3.5 rounded-xl bg-base-200/40 border border-base-300 space-y-2"
+          >
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-bold text-base-content/85">
+                👤
+                {{
+                  currentLocale === "de"
+                    ? "Autoren für BonnData-Zitation (abgewählte Personen werden als Contributor geführt):"
+                    : "Authors for BonnData Citation (unchecked persons become Contributors):"
+                }}
+              </span>
+              <span class="text-[11px] font-mono text-base-content/60">
+                {{ selectedAuthorKeys.length }} / {{ authorCandidates.length }}
+              </span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <label
+                v-for="cand in authorCandidates"
+                :key="cand.key"
+                class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs cursor-pointer"
+                :class="
+                  selectedAuthorKeys.includes(cand.key)
+                    ? 'bg-primary/10 border-primary/40 text-base-content'
+                    : 'bg-base-100 border-base-300 text-base-content/60'
+                "
+              >
+                <input
+                  type="checkbox"
+                  class="checkbox checkbox-xs checkbox-primary"
+                  :checked="selectedAuthorKeys.includes(cand.key)"
+                  :disabled="isUploading"
+                  @change="toggleSelectedAuthor(cand.key)"
+                />
+                <span class="font-medium">{{ cand.name }}</span>
+                <span v-if="cand.roles.length > 0" class="text-[10px] opacity-70">
+                  ({{ cand.roles.slice(0, 2).join(", ") }})
+                </span>
+                <span
+                  v-if="!selectedAuthorKeys.includes(cand.key)"
+                  class="badge badge-outline badge-xs text-[10px]"
+                >
+                  → {{ cand.suggestedContributorType }}
+                </span>
+              </label>
             </div>
           </div>
 
@@ -514,7 +628,15 @@
               type="button"
               class="btn btn-sm btn-outline"
               :disabled="isUploading || !selectedLicense"
-              @click="emit('download-json', selectedLanguage, selectedLicense)"
+              @click="
+                emit(
+                  'download-json',
+                  selectedLanguage,
+                  selectedLicense,
+                  authorCandidates.length > 0 ? selectedAuthorKeys : null,
+                  selectedDfgSubject ? [selectedDfgSubject] : [],
+                )
+              "
             >
               💾
               {{
@@ -565,11 +687,16 @@
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
 import {
   buildBonnDataJson,
+  extractBonnDataAuthorCandidates,
   BONNDATA_LICENSES,
+  DFG_SUBJECT_REFINEMENTS,
   BONNDATA_TEMPLATE_CONFIG,
   mapLicence,
   isLicenceDowngrade,
 } from "../utils/bonndataExporter.js";
+import { apiCredentials } from "../utils/sharedState.js";
+import { resolveDataverseConfig } from "../utils/repositoryPlugins.js";
+import { HERMES_VERSION } from "../utils/bagitMultiPackage.js";
 
 const TOKEN_STORAGE_KEY = "hermes_bonndata_api_token";
 const ALIAS_STORAGE_KEY = "hermes_bonndata_last_alias";
@@ -603,10 +730,10 @@ const props = defineProps({
   getMarkdownReport: { type: Function, default: null },
 });
 
-const emit = defineEmits(["close", "download-json"]);
+const emit = defineEmits(["close", "download-json", "open-multi-bag"]);
 
 const initialTokenState = readInitialToken();
-const baseUrl = ref(BONNDATA_TEMPLATE_CONFIG.baseUrl);
+const baseUrl = computed(() => resolveDataverseConfig(apiCredentials).baseUrl);
 const apiToken = ref(initialTokenState.token);
 const rememberTokenLocally = ref(initialTokenState.remembered);
 const showToken = ref(false);
@@ -617,6 +744,23 @@ const allowedLanguages = ref([{ locale: "en", title: "English" }]);
 const selectedLanguage = ref("en");
 const isCheckingLangs = ref(false);
 const selectedLicense = ref("");
+const selectedDfgSubject = ref("111-04");
+const authorCandidates = computed(() =>
+  extractBonnDataAuthorCandidates(props.exportData || {}),
+);
+const selectedAuthorKeys = ref([]);
+const syncAuthorSelectionFromProject = () => {
+  selectedAuthorKeys.value = authorCandidates.value
+    .filter((c) => c.recommendedAsAuthor)
+    .map((c) => c.key);
+};
+const toggleSelectedAuthor = (key) => {
+  if (selectedAuthorKeys.value.includes(key)) {
+    selectedAuthorKeys.value = selectedAuthorKeys.value.filter((k) => k !== key);
+  } else {
+    selectedAuthorKeys.value = [...selectedAuthorKeys.value, key];
+  }
+};
 
 const includeCarareXml = ref(true);
 const includeArchivalReport = ref(true);
@@ -799,10 +943,12 @@ const fetchAllowedLanguages = async () => {
       const json = await res.json();
       if (Array.isArray(json?.data) && json.data.length > 0) {
         allowedLanguages.value = json.data;
-        const preferred =
-          props.defaultMetadataLanguage === "de" ? "de-DE" : "en";
-        const match = json.data.find((l) => l.locale === preferred);
-        selectedLanguage.value = match ? match.locale : json.data[0].locale;
+        // Preserve user's explicit language selection if supported; otherwise default to English ("en")
+        const alreadyValid = json.data.some((l) => l.locale === selectedLanguage.value);
+        if (!alreadyValid) {
+          const enMatch = json.data.find((l) => l.locale === "en");
+          selectedLanguage.value = enMatch ? enMatch.locale : json.data[0].locale;
+        }
       }
     }
   } catch {
@@ -861,6 +1007,7 @@ watch(
       ed.collectionForm?.["rights.licence"] || ed.globalRights?.licence || "";
     const strictInitial = mapLicence(initialRaw, { strict: true });
     selectedLicense.value = strictInitial ? strictInitial.name : "";
+    syncAuthorSelectionFromProject();
 
     await fetchAvailableDataverses();
     if (dataverseAlias.value.trim()) {
@@ -931,6 +1078,9 @@ const uploadToBonnData = async () => {
         ...props.exportData,
         metadataLanguage: selectedLanguage.value,
         licenseOverride: selectedLicense.value,
+        selectedAuthorKeys: authorCandidates.value.length > 0 ? selectedAuthorKeys.value : null,
+        subjectRefinements: selectedDfgSubject.value ? [selectedDfgSubject.value] : [],
+        hermesVersion: HERMES_VERSION,
       });
 
       const createRes = await fetchWithTimeout(

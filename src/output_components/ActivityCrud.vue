@@ -5664,11 +5664,25 @@ const personPickerMode = ref("actors");
 const isEquipmentPickerOpen = ref(false);
 const isSoftwarePickerOpen = ref(false);
 
-const handleEquipmentSelected = (eq) => {
-  if (!eq) return;
-  const label = `${eq.name}${eq.manufacturer ? ` (${eq.manufacturer})` : ""}`;
-  const curr = (drawerForm["equipment"] || "").trim();
-  drawerForm["equipment"] = curr ? `${curr}; ${label}` : label;
+const handleEquipmentSelected = (selection) => {
+  const items = Array.isArray(selection)
+    ? selection
+    : selection
+      ? [selection]
+      : [];
+  if (items.length === 0) return;
+  const existing = String(drawerForm["equipment"] || "")
+    .split(";")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  items.forEach((eq) => {
+    if (!eq || !eq.name) return;
+    const label = `${eq.name}${eq.manufacturer ? ` (${eq.manufacturer})` : ""}`;
+    if (!existing.some((x) => x.toLowerCase() === label.toLowerCase())) {
+      existing.push(label);
+    }
+  });
+  drawerForm["equipment"] = existing.join("; ");
 };
 
 const handleSoftwareSelected = (sw) => {
@@ -5948,7 +5962,7 @@ const setActivityType = (preset) => {
   form["activityType"] = label;
   form["eventType#term"] = label;
   form["eventType#termUID"] = preset.uri;
-  form["eventType#namespace"] = "http://vocabs.bcdh.uni-bonn.de/hector/";
+  form["eventType#namespace"] = "http://vocabs.bcdh.uni-bonn.de/hector_3d_documentation/";
   form["eventType#lang"] = defaultMetadataLanguage.value || "de";
 };
 
@@ -6176,13 +6190,12 @@ const resetForm = (force = false) => {
     }
   });
   form["recordInformation.language"] = [defLang];
-  form["recordInformation.country"] = collectionInstitution?.country || "DE";
-  form["recordInformation.source"] =
-    collectionInstitution?.name || collectionInstitution?.fullLabel || "";
-  form["recordInformation.creation.date"] = new Date()
-    .toISOString()
-    .slice(0, 10);
+  form["recordInformation.country"] = "";
+  form["recordInformation.source"] = "";
+  form["recordInformation.creation.date"] = "";
   form["recordInformation.metadataRights"] = globalRights.metadataRights || "";
+  form["eventType"] = "";
+  form["activityType"] = "";
   form["digitalAuthenticityProfile"] = null;
   form["accuracy"] = null;
   form["resolution"] = null;

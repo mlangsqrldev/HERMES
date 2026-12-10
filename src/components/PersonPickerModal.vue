@@ -145,6 +145,83 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <!-- ORCID Online Lookup / Autocomplete Helper -->
+            <div
+              class="md:col-span-2 p-2.5 bg-primary/5 rounded-xl border border-primary/20 mb-1 space-y-1.5 relative"
+            >
+              <label class="label py-0">
+                <span
+                  class="label-text text-xs font-bold text-primary flex items-center gap-1.5"
+                >
+                  <span>🔍</span>
+                  <span>{{
+                    currentLocale === "de"
+                      ? "ORCID-Online-Suche (Name oder ORCID-ID — übernimmt Name, ORCID, Organisation & E-Mail):"
+                      : "ORCID Online Search (name or ORCID ID — auto-fills name, ORCID, affiliation & email):"
+                  }}</span>
+                </span>
+              </label>
+              <div class="relative flex gap-1.5">
+                <input
+                  type="text"
+                  v-model="orcidQuery"
+                  @input="onOrcidSearchInput"
+                  @keydown.enter.prevent="runOrcidSearch"
+                  class="input input-sm input-bordered w-full bg-base-100 text-xs"
+                  :placeholder="
+                    currentLocale === 'de'
+                      ? 'z. B. Matthias Lang Bonn oder 0000-0003-3047-2722...'
+                      : 'e.g. Jane Doe University of Bonn or 0000-0003-3047-2722...'
+                  "
+                />
+                <button
+                  type="button"
+                  class="btn btn-sm btn-primary shrink-0"
+                  :disabled="orcidLoading || orcidQuery.trim().length < 2"
+                  @click="runOrcidSearch"
+                >
+                  <span v-if="orcidLoading" class="loading loading-spinner loading-xs"></span>
+                  <span v-else>{{ currentLocale === "de" ? "Suchen" : "Search" }}</span>
+                </button>
+              </div>
+              <div v-if="orcidError" class="text-[11px] text-error">
+                ⚠️ {{ orcidError }}
+              </div>
+              <div
+                v-if="orcidDropdownOpen && orcidResults.length > 0"
+                class="mt-1 max-h-56 overflow-y-auto rounded-xl border border-base-300 bg-base-100 shadow-lg divide-y divide-base-200"
+              >
+                <button
+                  v-for="hit in orcidResults"
+                  :key="hit.orcid"
+                  type="button"
+                  class="w-full text-left px-3 py-2 hover:bg-primary/10 transition-colors flex flex-col gap-0.5"
+                  @click="selectOrcidResult(hit)"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-xs text-base-content">{{ hit.name }}</span>
+                    <span class="badge badge-xs badge-success badge-outline font-mono">
+                      {{ hit.orcid }}
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-base-content/65">
+                    <span v-if="hit.organization">🏛️ {{ hit.organization }}</span>
+                    <span v-if="hit.email" class="text-primary font-medium">✉️ {{ hit.email }}</span>
+                  </div>
+                </button>
+              </div>
+              <div
+                v-else-if="orcidSearchedOnce && !orcidLoading && orcidResults.length === 0 && !orcidError"
+                class="text-[11px] text-base-content/60"
+              >
+                {{
+                  currentLocale === "de"
+                    ? "Keine öffentlichen ORCID-Treffer gefunden."
+                    : "No public ORCID matches found."
+                }}
+              </div>
+            </div>
+
             <div>
               <label class="label py-1"
                 ><span class="label-text font-bold">Name *</span></label
@@ -465,6 +542,19 @@
                 : "Adjust search or create a new person above."
             }}
           </p>
+          <button
+            v-if="searchQuery.trim().length >= 2"
+            type="button"
+            class="btn btn-xs btn-primary btn-outline mt-3"
+            @click="openOrcidSearchFromFilter"
+          >
+            🔍
+            {{
+              currentLocale === "de"
+                ? `„${searchQuery.trim()}“ online auf ORCID suchen`
+                : `Search "${searchQuery.trim()}" online on ORCID`
+            }}
+          </button>
         </div>
       </div>
 
@@ -600,6 +690,10 @@ import {
   exportPoolsBackup,
   importPoolsBackup,
 } from "../utils/sharedState.js";
+import {
+  searchOrcidPersons,
+  fetchOrcidPersonDetails,
+} from "../utils/orcidSearch.js";
 
 const props = defineProps({
   isOpen: {
@@ -627,6 +721,86 @@ const selectedIds = reactive(new Set());
 const showAddForm = ref(false);
 const editingIndex = ref(null);
 
+const orcidQuery = ref("");
+const orcidResults = ref([]);
+const orcidLoading = ref(false);
+const orcidDropdownOpen = ref(false);
+const orcidSearchedOnce = ref(false);
+const orcidError = ref("");
+let orcidTimer = null;
+
+const runOrcidSearch = async () => {
+  const q = orcidQuery.value.trim();
+  if (q.length < 2) {
+    orcidResults.value = [];
+    orcidDropdownOpen.value = false;
+    orcidSearchedOnce.value = false;
+    return;
+  }
+  orcidLoading.value = true;
+  orcidError.value = "";
+  orcidSearchedOnce.value = true;
+  try {
+    const hits = await searchOrcidPersons(q, { rows: 8 });
+    orcidResults.value = hits;
+    orcidDropdownOpen.value = hits.length > 0;
+  } catch (err) {
+    orcidError.value =
+      currentLocale.value === "de"
+        ? `ORCID-Abfrage fehlgeschlagen (${err.message || err})`
+        : `ORCID lookup failed (${err.message || err})`;
+    orcidResults.value = [];
+    orcidDropdownOpen.value = false;
+  } finally {
+    orcidLoading.value = false;
+  }
+};
+
+const onOrcidSearchInput = () => {
+  clearTimeout(orcidTimer);
+  orcidError.value = "";
+  if (orcidQuery.value.trim().length < 2) {
+    orcidResults.value = [];
+    orcidDropdownOpen.value = false;
+    orcidSearchedOnce.value = false;
+    return;
+  }
+  orcidTimer = setTimeout(runOrcidSearch, 300);
+};
+
+const selectOrcidResult = async (hit) => {
+  if (!hit) return;
+  formData.name = hit.name || formData.name;
+  formData.id = hit.id || formData.id;
+  if (hit.organization) formData.organization = hit.organization;
+  if (hit.email) formData.email = hit.email;
+  formData.type = "person";
+  orcidDropdownOpen.value = false;
+  orcidQuery.value = hit.name || hit.orcid;
+
+  // Enrich email & employment affiliation from full public ORCID record if missing
+  if (!formData.email || !formData.organization) {
+    try {
+      const details = await fetchOrcidPersonDetails(hit.orcid);
+      if (details) {
+        if (!formData.email && details.email) formData.email = details.email;
+        if (!formData.organization && details.organization) {
+          formData.organization = details.organization;
+        }
+        if (!formData.name && details.name) formData.name = details.name;
+      }
+    } catch {
+      // keep expanded-search fields
+    }
+  }
+};
+
+const openOrcidSearchFromFilter = () => {
+  showAddForm.value = true;
+  orcidQuery.value = searchQuery.value.trim();
+  runOrcidSearch();
+};
+
 const formData = reactive({
   name: "",
   id: "",
@@ -643,6 +817,11 @@ const resetFormData = () => {
   formData.type = "person";
   showAddForm.value = false;
   editingIndex.value = null;
+  orcidQuery.value = "";
+  orcidResults.value = [];
+  orcidDropdownOpen.value = false;
+  orcidSearchedOnce.value = false;
+  orcidError.value = "";
 };
 
 const cancelEditForm = () => {

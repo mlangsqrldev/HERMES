@@ -1,6 +1,8 @@
 // Prevents additional console window on Windows in release, DO NOT REMOVE!!
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod bagit;
+
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
@@ -111,6 +113,22 @@ async fn hash_file_with_progress(window: &Window, path: &str) -> Result<String, 
 }
 
 #[tauri::command]
+async fn read_portable_config() -> Result<Option<String>, String> {
+    let exe_dir = std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(|d| d.to_path_buf()));
+    if let Some(dir) = exe_dir {
+        let cfg_path = dir.join("hermes.config.json");
+        if cfg_path.is_file() {
+            let content = std::fs::read_to_string(&cfg_path)
+                .map_err(|e| format!("Failed to read hermes.config.json: {}", e))?;
+            return Ok(Some(content));
+        }
+    }
+    Ok(None)
+}
+
+#[tauri::command]
 async fn open_manual_window(app: tauri::AppHandle) -> Result<(), String> {
     use tauri::Manager;
     if let Some(window) = app.get_webview_window("manual") {
@@ -159,7 +177,20 @@ fn main() {
         .plugin(tauri_plugin_store::Builder::new().build())
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![generate_bag_hashes, open_manual_window])
+        .invoke_handler(tauri::generate_handler![
+            generate_bag_hashes,
+            open_manual_window,
+            read_portable_config,
+            bagit::build_data_bag_targz,
+            bagit::build_central_bag_targz,
+            bagit::upload_file_to_bonndata_stream,
+            bagit::upload_text_file_to_bonndata,
+            bagit::upload_file_to_zenodo_stream,
+            bagit::upload_text_file_to_zenodo,
+            bagit::plan_source_split_chunks,
+            bagit::inspect_existing_bag_targz,
+            bagit::read_bagit_targz_xml
+        ])
         .run(tauri::generate_context!());
 
     if let Err(e) = result {

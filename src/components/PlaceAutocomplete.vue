@@ -138,6 +138,32 @@
       </span>
     </div>
 
+    <!-- Recently used places (last 3) -->
+    <div
+      v-if="recentPlacesForCurrentMode.length > 0"
+      class="mt-1.5 flex items-center gap-1 flex-wrap"
+    >
+      <span class="text-[10px] font-semibold uppercase tracking-wide text-base-content/50 mr-0.5">
+        ⏱ {{ currentLocale === "de" ? "Zuletzt:" : "Recent:" }}
+      </span>
+      <button
+        v-for="rp in recentPlacesForCurrentMode"
+        :key="rp.id || rp.uri || rp.name"
+        type="button"
+        class="btn btn-xs h-5 min-h-0 px-2 font-normal text-[11px] gap-1"
+        :class="
+          chosenItem && (chosenItem.uri === rp.uri || chosenItem.name === rp.name)
+            ? 'btn-info'
+            : 'btn-ghost border border-base-300 bg-base-100 hover:border-info'
+        "
+        :title="[rp.name, rp.country, rp.uri].filter(Boolean).join(' · ')"
+        @click="select(rp)"
+      >
+        <span>{{ rp.mode === "ancient" ? "🏛️" : "🌍" }}</span>
+        <span class="truncate max-w-[140px]">{{ rp.name }}</span>
+      </button>
+    </div>
+
     <!-- Chosen badge -->
     <div v-if="chosenItem" class="mt-1.5 flex items-center gap-1.5 flex-wrap">
       <div
@@ -250,7 +276,12 @@
 
 <script setup>
 import { ref, computed, watch, inject, onBeforeUnmount } from "vue";
-import { apiCredentials, openApiSettings } from "../utils/sharedState.js";
+import {
+  apiCredentials,
+  openApiSettings,
+  recentPlaces,
+  recordRecentPlace,
+} from "../utils/sharedState.js";
 
 const props = defineProps({
   modelValue: { type: String, default: "" },
@@ -553,10 +584,17 @@ const searchGeoNames = async () => {
   }
 };
 
+const recentPlacesForCurrentMode = computed(() =>
+  (recentPlaces.value || [])
+    .filter((p) => p && p.mode === mode.value)
+    .slice(0, 3),
+);
+
 const select = (item) => {
   chosenItem.value = item;
   query.value = item.name;
   open.value = false;
+  recordRecentPlace(item, mode.value);
   emit("update:modelValue", item.name || item.uri);
   emit("select", item);
 };

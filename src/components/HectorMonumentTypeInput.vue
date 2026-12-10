@@ -30,7 +30,7 @@
           }}
         </span>
         <a
-          href="https://vocabs.bcdh.uni-bonn.de/hector/de/page/heritage_asset"
+          href="https://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/de/"
           target="_blank"
           rel="noopener"
           class="text-xs link link-hover text-primary flex items-center gap-1 opacity-80 hover:opacity-100"
@@ -313,9 +313,14 @@ const onSearchInput = () => {
     return;
   }
 
-  // 1. Instant local filter from recent terms
+  // 1. Instant local filter from recent terms (strictly vocabs.bcdh.uni-bonn.de)
   const localMatches = (recentTerms.value || [])
-    .filter((c) => (c.label || "").toLowerCase().includes(query.toLowerCase()))
+    .filter(
+      (c) =>
+        c &&
+        !/hector\.bcdh\.uni-bonn\.de/i.test(c.uri || "") &&
+        (c.label || "").toLowerCase().includes(query.toLowerCase()),
+    )
     .map((c) => ({
       prefLabel: c.label,
       uri: c.uri,
@@ -325,7 +330,7 @@ const onSearchInput = () => {
   suggestions.value = localMatches;
   showDropdown.value = true;
 
-  // 2. Search both hector_heritage_assets and hector Skosmos API
+  // 2. Search canonical vocabs.bcdh.uni-bonn.de/hector_heritage_assets Skosmos API only
   if (searchTimer) clearTimeout(searchTimer);
   searchTimer = setTimeout(async () => {
     if (query.length < 2) return;
@@ -333,48 +338,37 @@ const onSearchInput = () => {
       isSearching.value = true;
       const lang = props.currentLocale === "de" ? "de" : "en";
 
-      const [resAssets, resHector] = await Promise.allSettled([
-        fetch(
-          `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_heritage_assets/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
-        ),
-        fetch(
-          `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
-        ),
-      ]);
+      const resAssets = await fetch(
+        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_heritage_assets/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
+      );
 
       const found = [];
-      const seen = new Set(localMatches.map((m) => m.uri));
+      const seenUris = new Set(localMatches.map((m) => m.uri));
+      const seenLabels = new Set(
+        localMatches.map((m) => (m.prefLabel || "").toLowerCase()),
+      );
 
-      if (resAssets.status === "fulfilled" && resAssets.value.ok) {
-        const data = await resAssets.value.json();
+      if (resAssets.ok) {
+        const data = await resAssets.json();
         if (data.results && Array.isArray(data.results)) {
           data.results.forEach((r) => {
-            const uri = r.uri;
-            if (!seen.has(uri)) {
-              seen.add(uri);
-              found.push({
-                prefLabel: r.prefLabel || r.altLabel || query,
-                uri: uri,
-                facet: determineFacet(r.prefLabel || ""),
-              });
+            const uri = String(r.uri || "");
+            const pLabel = r.prefLabel || r.altLabel || query;
+            if (
+              !uri ||
+              /hector\.bcdh\.uni-bonn\.de/i.test(uri) ||
+              seenUris.has(uri) ||
+              seenLabels.has(pLabel.toLowerCase())
+            ) {
+              return;
             }
-          });
-        }
-      }
-
-      if (resHector.status === "fulfilled" && resHector.value.ok) {
-        const data = await resHector.value.json();
-        if (data.results && Array.isArray(data.results)) {
-          data.results.forEach((r) => {
-            const uri = r.uri;
-            if (!seen.has(uri)) {
-              seen.add(uri);
-              found.push({
-                prefLabel: r.prefLabel || r.altLabel || query,
-                uri: uri,
-                facet: determineFacet(r.prefLabel || ""),
-              });
-            }
+            seenUris.add(uri);
+            seenLabels.add(pLabel.toLowerCase());
+            found.push({
+              prefLabel: pLabel,
+              uri,
+              facet: determineFacet(pLabel),
+            });
           });
         }
       }

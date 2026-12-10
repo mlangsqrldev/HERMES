@@ -246,57 +246,174 @@
           </div>
         </div>
 
-        <!-- Optional Institutional Integrations: BonnData / Dataverse Export -->
-        <div class="border border-base-300 bg-base-200/30 rounded-xl p-4">
-          <label
-            for="api-bonndata-toggle"
-            class="flex items-center justify-between gap-3 cursor-pointer"
-          >
-            <div class="flex items-start gap-2.5">
-              <span class="text-xl mt-0.5">🏛️</span>
-              <div>
-                <div class="flex items-center gap-2">
-                  <h4 class="font-bold text-sm">BonnData / Dataverse Export</h4>
-                  <span
-                    class="badge badge-xs font-semibold"
-                    :class="
-                      form.bonnDataExportEnabled
-                        ? 'badge-primary'
-                        : 'badge-ghost'
-                    "
-                  >
+        <!-- Optional Repository Plugins (Dataverse/BonnData & Zenodo) -->
+        <div class="border border-base-300 bg-base-200/30 rounded-xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-base-content/75">
+              🔌
+              {{
+                currentLocale === "de"
+                  ? "Repository-Plugins (optional · Standard: Aus)"
+                  : "Repository Plugins (optional · Default: Off)"
+              }}
+            </div>
+            <span class="text-[10px] text-base-content/55 font-mono">
+              hermes.config.json
+            </span>
+          </div>
+
+          <p class="text-[11px] text-base-content/65 leading-relaxed">
+            {{
+              currentLocale === "de"
+                ? "Ohne aktiviertes Plugin arbeitet HERMES vollständig repositoriumsunabhängig (CARARE 2.0.6 + lokales RFC-8493-BagIt-Archiv). Aktivieren Sie hier nur die Repositorien, die Ihre Institution nutzt."
+                : "With no plugin enabled, HERMES stays 100% repository-agnostic (CARARE 2.0.6 + local RFC 8493 Standalone BagIt archives). Enable only the repositories your institution uses."
+            }}
+          </p>
+
+          <!-- Plugin 1: Dataverse / BonnData -->
+          <div class="rounded-lg border border-base-300 bg-base-100/80 p-3 space-y-2.5">
+            <label
+              for="api-bonndata-toggle"
+              class="flex items-center justify-between gap-3 cursor-pointer"
+            >
+              <div class="flex items-start gap-2.5">
+                <span class="text-xl mt-0.5">🏛️</span>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="font-bold text-sm">Dataverse / BonnData Plugin</h4>
+                    <span
+                      class="badge badge-xs font-semibold"
+                      :class="form.bonnDataExportEnabled ? 'badge-primary' : 'badge-ghost'"
+                    >
+                      {{
+                        form.bonnDataExportEnabled
+                          ? currentLocale === "de" ? "Aktiv" : "Active"
+                          : currentLocale === "de" ? "Aus" : "Off"
+                      }}
+                    </span>
+                  </div>
+                  <p class="text-xs text-base-content/65 mt-0.5 leading-relaxed">
                     {{
-                      form.bonnDataExportEnabled
-                        ? currentLocale === "de"
-                          ? "Aktiv"
-                          : "Active"
-                        : currentLocale === "de"
-                          ? "Aus"
-                          : "Off"
+                      currentLocale === "de"
+                        ? "Direkt-Upload, Multi-Paket BagIt (.tar.gz), Datei-DOIs & fetch.txt für BonnData (Uni Bonn) oder andere Dataverse-Instanzen (HeiDATA, DaRUS, GRO.data, Custom)."
+                        : "Direct upload, multi-package BagIt (.tar.gz), File DOIs & fetch.txt for BonnData (University of Bonn) or other Dataverse instances (HeiDATA, DaRUS, GRO.data, Custom)."
                     }}
-                  </span>
+                  </p>
                 </div>
-                <p class="text-xs text-base-content/65 mt-0.5 leading-relaxed">
-                  {{
-                    currentLocale === "de"
-                      ? "Optionaler Direkt-Upload & JSON-Export für bonndata.uni-bonn.de (Universität Bonn / BCDH). Standardmäßig deaktiviert, damit externe Nutzende eine aufgeräumte Exportleiste sehen."
-                      : "Optional direct upload & JSON export for bonndata.uni-bonn.de (University of Bonn / BCDH). Disabled by default to keep the export panel clean for external users."
-                  }}
-                </p>
+              </div>
+              <input
+                id="api-bonndata-toggle"
+                type="checkbox"
+                v-model="form.bonnDataExportEnabled"
+                :aria-label="
+                  currentLocale === 'de'
+                    ? 'Dataverse / BonnData Plugin aktivieren'
+                    : 'Enable Dataverse / BonnData Plugin'
+                "
+                class="toggle toggle-primary toggle-sm shrink-0"
+              />
+            </label>
+
+            <div
+              v-if="form.bonnDataExportEnabled"
+              class="pt-2 border-t border-base-200 grid grid-cols-1 sm:grid-cols-2 gap-2"
+            >
+              <div class="form-control space-y-1">
+                <label class="text-[11px] font-semibold text-base-content/75">
+                  {{ currentLocale === "de" ? "Dataverse-Instanz:" : "Dataverse Instance:" }}
+                </label>
+                <select
+                  v-model="form.dataversePreset"
+                  class="select select-bordered select-xs w-full"
+                >
+                  <option
+                    v-for="preset in DATAVERSE_PRESETS"
+                    :key="preset.id"
+                    :value="preset.id"
+                  >
+                    {{ preset.name }}
+                  </option>
+                </select>
+              </div>
+              <div v-if="form.dataversePreset === 'custom'" class="form-control space-y-1">
+                <label class="text-[11px] font-semibold text-base-content/75">
+                  {{ currentLocale === "de" ? "Eigene Dataverse-URL:" : "Custom Dataverse URL:" }}
+                </label>
+                <input
+                  v-model="form.dataverseCustomUrl"
+                  type="url"
+                  placeholder="https://dataverse.example.org"
+                  class="input input-bordered input-xs font-mono w-full"
+                />
               </div>
             </div>
-            <input
-              id="api-bonndata-toggle"
-              type="checkbox"
-              v-model="form.bonnDataExportEnabled"
-              :aria-label="
-                currentLocale === 'de'
-                  ? 'BonnData / Dataverse Export aktivieren'
-                  : 'Enable BonnData / Dataverse Export'
-              "
-              class="toggle toggle-primary toggle-sm shrink-0"
-            />
-          </label>
+          </div>
+
+          <!-- Plugin 2: Zenodo / InvenioRDM -->
+          <div class="rounded-lg border border-base-300 bg-base-100/80 p-3 space-y-2.5">
+            <label
+              for="api-zenodo-toggle"
+              class="flex items-center justify-between gap-3 cursor-pointer"
+            >
+              <div class="flex items-start gap-2.5">
+                <span class="text-xl mt-0.5">🌐</span>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="font-bold text-sm">Zenodo Plugin (InvenioRDM)</h4>
+                    <span
+                      class="badge badge-xs font-semibold"
+                      :class="form.zenodoExportEnabled ? 'badge-primary' : 'badge-ghost'"
+                    >
+                      {{
+                        form.zenodoExportEnabled
+                          ? currentLocale === "de" ? "Aktiv" : "Active"
+                          : currentLocale === "de" ? "Aus" : "Off"
+                      }}
+                    </span>
+                  </div>
+                  <p class="text-xs text-base-content/65 mt-0.5 leading-relaxed">
+                    {{
+                      currentLocale === "de"
+                        ? "Offenes Forschungsdaten-Repositorium für alle Forschenden ohne eigene Dataverse-Instanz (bis 50 GB pro Datensatz, vorab reservierte DOIs, Bucket-Streaming & Sandbox-Modus)."
+                        : "Open research repository for researchers without an institutional Dataverse (up to 50 GB per dataset, pre-reserved DOIs, bucket streaming & Sandbox mode)."
+                    }}
+                  </p>
+                </div>
+              </div>
+              <input
+                id="api-zenodo-toggle"
+                type="checkbox"
+                v-model="form.zenodoExportEnabled"
+                :aria-label="
+                  currentLocale === 'de'
+                    ? 'Zenodo Plugin aktivieren'
+                    : 'Enable Zenodo Plugin'
+                "
+                class="toggle toggle-primary toggle-sm shrink-0"
+              />
+            </label>
+
+            <div
+              v-if="form.zenodoExportEnabled"
+              class="pt-2 border-t border-base-200 flex items-center gap-2"
+            >
+              <label class="text-[11px] font-semibold text-base-content/75 shrink-0">
+                {{ currentLocale === "de" ? "Umgebung:" : "Environment:" }}
+              </label>
+              <select
+                v-model="form.zenodoEnvironment"
+                class="select select-bordered select-xs flex-1"
+              >
+                <option
+                  v-for="zp in ZENODO_PRESETS"
+                  :key="zp.id"
+                  :value="zp.id"
+                >
+                  {{ zp.name }}
+                </option>
+              </select>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -363,6 +480,7 @@
 <script setup>
 import { ref, reactive, watch, onMounted, onBeforeUnmount } from "vue";
 import { apiCredentials, saveApiCredentials } from "../utils/sharedState.js";
+import { DATAVERSE_PRESETS, ZENODO_PRESETS } from "../utils/repositoryPlugins.js";
 
 const props = defineProps({
   isOpen: { type: Boolean, default: false },
@@ -397,6 +515,10 @@ const form = reactive({
   geonamesUsername: apiCredentials.geonamesUsername || "",
   geonamesPassword: apiCredentials.geonamesPassword || "",
   bonnDataExportEnabled: Boolean(apiCredentials.bonnDataExportEnabled),
+  dataversePreset: apiCredentials.dataversePreset || "bonndata",
+  dataverseCustomUrl: apiCredentials.dataverseCustomUrl || "",
+  zenodoExportEnabled: Boolean(apiCredentials.zenodoExportEnabled),
+  zenodoEnvironment: apiCredentials.zenodoEnvironment || "zenodo",
 });
 
 watch(
@@ -406,6 +528,10 @@ watch(
       form.geonamesUsername = apiCredentials.geonamesUsername || "";
       form.geonamesPassword = apiCredentials.geonamesPassword || "";
       form.bonnDataExportEnabled = Boolean(apiCredentials.bonnDataExportEnabled);
+      form.dataversePreset = apiCredentials.dataversePreset || "bonndata";
+      form.dataverseCustomUrl = apiCredentials.dataverseCustomUrl || "";
+      form.zenodoExportEnabled = Boolean(apiCredentials.zenodoExportEnabled);
+      form.zenodoEnvironment = apiCredentials.zenodoEnvironment || "zenodo";
       saved.value = false;
       testResult.value = null;
     }

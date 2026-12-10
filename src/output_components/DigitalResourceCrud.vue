@@ -864,7 +864,9 @@
                         ><span class="label-text font-bold capitalize">{{
                           getLabel("appellation.id", "id")
                         }}</span
-                        ><span class="text-accent font-black">*</span></label
+                        ><span class="badge badge-xs badge-ghost ml-1.5 font-normal normal-case">{{
+                          currentLocale === "de" ? "optional" : "optional"
+                        }}</span></label
                       >
 
                       <div
@@ -908,18 +910,23 @@
                     </div>
                     <input
                       type="text"
-                      required
                       v-model="form['appellation.id']"
-                      class="input input-bordered w-full validator"
+                      class="input input-bordered w-full"
                       :placeholder="
                         getLabel(
                           'appellation.id',
-                          'e.g. https://doi.org/10.60507/FK2/MHT0HM',
+                          'e.g. DR-01 or https://doi.org/10.60507/FK2/MHT0HM',
                           'plac',
                         )
                       "
                     />
-                    <div class="validator-hint">{{ t("validationHint") }}</div>
+                    <p class="text-[11px] text-base-content/55 mt-1">
+                      {{
+                        currentLocale === "de"
+                          ? "Optional: Lokale Ressourcen-ID oder spätere BonnData-Datei-DOI (kann vor dem Upload bzw. bei Offline-BagIt leer bleiben)."
+                          : "Optional: Local resource ID or future BonnData File DOI (may stay empty before upload or for offline BagIt)."
+                      }}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -962,6 +969,7 @@
 
               <!-- Technical 3D Metadata & Photogrammetry RAW Panel (CARARE 2.0.6 / HECTOR) -->
               <DigitalResource3DMetadata
+                :key="editIndex !== null ? `dr-${editIndex}` : 'dr-new'"
                 :form="form"
                 v-model:formats="form['format']"
                 v-model:formatDetails="form['formatDetails']"
@@ -1142,7 +1150,7 @@
                     <button
                       type="button"
                       class="btn btn-sm btn-primary"
-                      @click.prevent="openDrawer('publicationStatement')"
+                      @click.prevent="openInlinePubStmtForm()"
                     >
                       +
                       {{
@@ -1159,6 +1167,102 @@
                               "publicationStatement",
                               "publicationStatement",
                             )
+                      }}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Inline Publication Statement Editor (replaces slide-over drawer) -->
+                <div
+                  v-if="showInlinePubStmtForm"
+                  class="mb-3 p-3.5 rounded-xl bg-primary/5 border border-primary/25 space-y-3"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-bold text-xs text-primary">
+                      {{
+                        inlinePubStmtEditIndex !== null
+                          ? currentLocale === "de"
+                            ? "✏️ Veröffentlichungsangabe bearbeiten"
+                            : "✏️ Edit Publication Statement"
+                          : currentLocale === "de"
+                            ? "➕ Neue Veröffentlichungsangabe"
+                            : "➕ New Publication Statement"
+                      }}
+                    </span>
+                    <button
+                      type="button"
+                      class="btn btn-xs btn-ghost btn-circle"
+                      @click.prevent="closeInlinePubStmtForm"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="form-control space-y-1">
+                      <label class="label py-0">
+                        <span class="label-text font-semibold text-xs">
+                          {{ getLabel("publicationStatement.publisher", "publisher") }} *
+                        </span>
+                      </label>
+                      <input
+                        type="text"
+                        v-model="inlinePubStmtDraft.publisher"
+                        class="input input-sm input-bordered w-full bg-base-100"
+                        :placeholder="
+                          currentLocale === 'de'
+                            ? 'z. B. Bonn Center for Digital Humanities (BCDH)'
+                            : 'e.g. Bonn Center for Digital Humanities (BCDH)'
+                        "
+                      />
+                    </div>
+                    <div class="form-control space-y-1">
+                      <label class="label py-0">
+                        <span class="label-text font-semibold text-xs">
+                          {{ getLabel("publicationStatement.place", "place") }}
+                        </span>
+                      </label>
+                      <input
+                        type="text"
+                        v-model="inlinePubStmtDraft.place"
+                        class="input input-sm input-bordered w-full bg-base-100"
+                        :placeholder="currentLocale === 'de' ? 'z. B. Bonn' : 'e.g. Bonn'"
+                      />
+                    </div>
+                    <div class="form-control space-y-1">
+                      <label class="label py-0">
+                        <span class="label-text font-semibold text-xs">
+                          {{ getLabel("publicationStatement.date", "date") }}
+                        </span>
+                      </label>
+                      <input
+                        type="date"
+                        v-model="inlinePubStmtDraft.date"
+                        class="input input-sm input-bordered w-full bg-base-100 font-mono"
+                      />
+                    </div>
+                  </div>
+                  <div class="flex justify-end gap-2">
+                    <button
+                      type="button"
+                      class="btn btn-xs btn-ghost"
+                      @click.prevent="closeInlinePubStmtForm"
+                    >
+                      {{ currentLocale === "de" ? "Abbrechen" : "Cancel" }}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-xs btn-primary font-bold"
+                      :disabled="!inlinePubStmtDraft.publisher.trim()"
+                      @click.prevent="saveInlinePubStmtForm"
+                    >
+                      {{
+                        inlinePubStmtEditIndex !== null
+                          ? currentLocale === "de"
+                            ? "Aktualisieren"
+                            : "Update"
+                          : currentLocale === "de"
+                            ? "Hinzufügen"
+                            : "Add"
                       }}
                     </button>
                   </div>
@@ -1205,7 +1309,7 @@
                               type="button"
                               class="btn btn-xs btn-ghost text-info"
                               @click.prevent="
-                                openDrawer('publicationStatement', subIdx)
+                                openInlinePubStmtForm(subIdx)
                               "
                             >
                               {{ t("edit") }}
@@ -1303,7 +1407,9 @@
                     ><span class="label-text font-bold capitalize">{{
                       getLabel("link", "link")
                     }}</span
-                    ><span class="text-accent font-black">*</span></label
+                    ><span class="badge badge-xs badge-ghost ml-1.5 font-normal normal-case">{{
+                      currentLocale === "de" ? "optional" : "optional"
+                    }}</span></label
                   >
 
                   <div
@@ -1347,18 +1453,23 @@
                 </div>
                 <input
                   type="text"
-                  required
                   v-model="form['link']"
-                  class="input input-bordered w-full validator"
+                  class="input input-bordered w-full"
                   :placeholder="
                     getLabel(
                       'link',
-                      'e.g. https://doi.org/10.60507/FK2/MHT0HM/F3BFT8',
+                      'e.g. https://doi.org/10.60507/FK2/MHT0HM/F3BFT8 (optional)',
                       'plac',
                     )
                   "
                 />
-                <div class="validator-hint">{{ t("validationHint") }}</div>
+                <p class="text-[11px] text-base-content/60 mt-1">
+                  {{
+                    currentLocale === "de"
+                      ? "Optional (CARARE 2.0.6 XSD): Bei BonnData wird die Datei-DOI beim BagIt-Export automatisch nachgetragen; bei reinen Offline-BagIt-Paketen ohne DOI einfach leer lassen."
+                      : "Optional (CARARE 2.0.6 XSD): BonnData File DOIs are auto-filled during BagIt export; leave empty for offline BagIt packages without DOIs."
+                  }}
+                </p>
               </div>
               <div class="form-control w-full mb-4">
                 <div class="flex flex-row items-center">
@@ -4035,6 +4146,62 @@ import {
 const isOrgPickerOpen = ref(false);
 const orgPickerTarget = ref("actors");
 
+const showInlinePubStmtForm = ref(false);
+const inlinePubStmtEditIndex = ref(null);
+const inlinePubStmtDraft = reactive({
+  publisher: "",
+  place: "",
+  date: "",
+});
+
+const openInlinePubStmtForm = (editIdx = null) => {
+  inlinePubStmtEditIndex.value = editIdx;
+  if (
+    editIdx !== null &&
+    Array.isArray(form["publicationStatement"]) &&
+    form["publicationStatement"][editIdx]
+  ) {
+    const existing = form["publicationStatement"][editIdx];
+    inlinePubStmtDraft.publisher = existing.publisher || "";
+    inlinePubStmtDraft.place = existing.place || "";
+    inlinePubStmtDraft.date = existing.date || "";
+  } else {
+    inlinePubStmtDraft.publisher = "";
+    inlinePubStmtDraft.place = "";
+    inlinePubStmtDraft.date = new Date().toISOString().substring(0, 10);
+  }
+  showInlinePubStmtForm.value = true;
+};
+
+const closeInlinePubStmtForm = () => {
+  showInlinePubStmtForm.value = false;
+  inlinePubStmtEditIndex.value = null;
+  inlinePubStmtDraft.publisher = "";
+  inlinePubStmtDraft.place = "";
+  inlinePubStmtDraft.date = "";
+};
+
+const saveInlinePubStmtForm = () => {
+  if (!inlinePubStmtDraft.publisher.trim()) return;
+  if (!Array.isArray(form["publicationStatement"])) {
+    form["publicationStatement"] = [];
+  }
+  const entry = {
+    publisher: inlinePubStmtDraft.publisher.trim(),
+    place: inlinePubStmtDraft.place.trim(),
+    date: inlinePubStmtDraft.date.trim(),
+  };
+  if (
+    inlinePubStmtEditIndex.value !== null &&
+    inlinePubStmtEditIndex.value >= 0
+  ) {
+    form["publicationStatement"][inlinePubStmtEditIndex.value] = entry;
+  } else {
+    form["publicationStatement"].push(entry);
+  }
+  closeInlinePubStmtForm();
+};
+
 const openOrgPicker = (target = "actors") => {
   orgPickerTarget.value = target;
   isOrgPickerOpen.value = true;
@@ -4084,12 +4251,9 @@ const handleOrgSelected = (org) => {
   } else if (orgPickerTarget.value === "source") {
     form["recordInformation.source"] = org.name;
   } else if (orgPickerTarget.value === "publicationStatement") {
-    if (
-      activeDrawerField.value === "publicationStatement" &&
-      isDrawerOpen.value
-    ) {
-      drawerForm["publisher"] = org.name;
-      if (org.city) drawerForm["place"] = org.city;
+    if (showInlinePubStmtForm.value) {
+      inlinePubStmtDraft.publisher = org.name;
+      if (org.city) inlinePubStmtDraft.place = org.city;
     } else {
       if (!form["publicationStatement"]) form["publicationStatement"] = [];
       form["publicationStatement"].push({
@@ -5618,11 +5782,8 @@ const handlePersonsSelected = (selectedList) => {
     if (selectedList && selectedList.length > 0) {
       const p = selectedList[0];
       const pubVal = p.organization ? `${p.organization} (${p.name})` : p.name;
-      if (
-        activeDrawerField.value === "publicationStatement" &&
-        isDrawerOpen.value
-      ) {
-        drawerForm["publisher"] = pubVal;
+      if (showInlinePubStmtForm.value) {
+        inlinePubStmtDraft.publisher = pubVal;
       } else {
         if (!form["publicationStatement"]) form["publicationStatement"] = [];
         form["publicationStatement"].push({

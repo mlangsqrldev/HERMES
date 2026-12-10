@@ -30,7 +30,7 @@
           }}
         </span>
         <a
-          href="https://vocabs.bcdh.uni-bonn.de/hector/de/page/material"
+          href="https://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/de/"
           target="_blank"
           rel="noopener"
           class="text-xs link link-hover text-primary flex items-center gap-1 opacity-80 hover:opacity-100"
@@ -300,7 +300,9 @@ const addValue = (entry, rawItem = null) => {
     current.push({
       _value: label,
       "#term": isHector ? label : "",
-      "#namespace": isHector ? "http://vocabs.bcdh.uni-bonn.de/hector/" : "",
+      "#namespace": isHector
+        ? "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/"
+        : "",
       "#termUID": isHector ? uri : "",
       "#lang": defaultMetadataLanguage.value || "de",
     });
@@ -331,11 +333,12 @@ const onSearchInput = () => {
     return;
   }
 
-  // 1. Instant local filter from recent HECTOR terms only
+  // 1. Instant local filter from recent HECTOR terms only (strictly vocabs.bcdh.uni-bonn.de)
   const localMatches = (recentMaterials.value || [])
     .filter(
       (c) =>
         Boolean(c && c.uri && c.uri.trim()) &&
+        !/hector\.bcdh\.uni-bonn\.de/i.test(c.uri) &&
         (c.label || "").toLowerCase().includes(query.toLowerCase()),
     )
     .map((c) => ({
@@ -346,7 +349,7 @@ const onSearchInput = () => {
   suggestions.value = localMatches;
   showDropdown.value = true;
 
-  // 2. Debounced API search against HECTOR Skosmos REST API
+  // 2. Debounced API search against canonical vocabs.bcdh.uni-bonn.de/hector_heritage_assets
   if (searchTimer) clearTimeout(searchTimer);
   searchTimer = setTimeout(async () => {
     if (query.length < 2) return;
@@ -354,20 +357,29 @@ const onSearchInput = () => {
       isSearching.value = true;
       const lang = props.currentLocale === "de" ? "de" : "en";
       const res = await fetch(
-        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
+        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_heritage_assets/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
       );
       if (res.ok) {
         const data = await res.json();
         if (data.results && Array.isArray(data.results)) {
-          const apiSuggestions = data.results.map((r) => ({
-            prefLabel: r.prefLabel || r.altLabel || query,
-            uri: r.uri,
-          }));
-          const seen = new Set(localMatches.map((m) => m.uri));
+          const apiSuggestions = data.results
+            .filter((r) => r.uri && !/hector\.bcdh\.uni-bonn\.de/i.test(r.uri))
+            .map((r) => ({
+              prefLabel: r.prefLabel || r.altLabel || query,
+              uri: r.uri,
+            }));
+          const seenUris = new Set(localMatches.map((m) => m.uri));
+          const seenLabels = new Set(
+            localMatches.map((m) => (m.prefLabel || "").toLowerCase()),
+          );
           const combined = [...localMatches];
           for (const item of apiSuggestions) {
-            if (!seen.has(item.uri)) {
-              seen.add(item.uri);
+            if (
+              !seenUris.has(item.uri) &&
+              !seenLabels.has(item.prefLabel.toLowerCase())
+            ) {
+              seenUris.add(item.uri);
+              seenLabels.add(item.prefLabel.toLowerCase());
               combined.push(item);
             }
           }

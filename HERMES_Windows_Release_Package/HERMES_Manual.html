@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HERMES — Wissenschaftliches Handbuch &amp; Funktionsreferenz | Scholarly Manual &amp; Feature Reference</title>
-  <meta name="description" content="Vollständiges Handbuch für HERMES (Heritage Metadata Entry System, v0.1.37): CARARE 2.0.6, 3D-Digitalisierung, IPTC-KI-Transparenz, 5-Dimensionen-DAP, Normdaten, BagIt RFC 8493 und BonnData/Dataverse." />
+  <meta name="description" content="Vollständiges Handbuch für HERMES (Heritage Metadata Entry System, v1.38.0): CARARE 2.0.6, 3D-Digitalisierung, IPTC-KI-Transparenz, 5-Dimensionen-DAP, Normdaten, BagIt RFC 8493 und BonnData/Dataverse." />
   <link href="fonts/fonts.css" rel="stylesheet" />
   <style>
     /* ==========================================================================
@@ -1233,7 +1233,7 @@
         <div class="brand-meta">
           <div class="brand-meta-top">
             <span class="brand-name">HERMES</span>
-            <span class="version-chip">v0.1.37</span>
+            <span class="version-chip">v1.38.0</span>
           </div>
           <span class="brand-sub">
             <span class="lang-de">Wissenschaftliches Benutzerhandbuch &amp; CARARE 2.0.6 Referenz</span>
@@ -1588,8 +1588,8 @@
             <text x="698" y="254" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="#b4bfd0">• Klick auf Zeile → Feld</text>
           </svg>
           <p class="diagram-caption">
-            <span class="lang-de">Abb. 1: Aufbau der HERMES-Oberfläche (v0.1.37) mit globaler Kopfzeile, Qualitätsampel-Seitenleiste, Formularbereich und ein-/ausblendbarem Live-XML-Splitscreen.</span>
-            <span class="lang-en">Fig. 1: HERMES workspace layout (v0.1.37) showing the global header bar, traffic-light navigation dock, form workspace, and toggleable Live XML split-screen.</span>
+            <span class="lang-de">Abb. 1: Aufbau der HERMES-Oberfläche (v1.38.0) mit globaler Kopfzeile, Qualitätsampel-Seitenleiste, Formularbereich und ein-/ausblendbarem Live-XML-Splitscreen.</span>
+            <span class="lang-en">Fig. 1: HERMES workspace layout (v1.38.0) showing the global header bar, traffic-light navigation dock, form workspace, and toggleable Live XML split-screen.</span>
           </p>
         </div>
 
@@ -2308,10 +2308,10 @@
 
           <div class="card card-top-amber">
             <div class="card-header-row"><span class="card-icon">📦</span><span class="pill pill-amber">Export 3</span></div>
-            <h3><span class="lang-de">BagIt-Archiv (RFC 8493 ZIP)</span><span class="lang-en">BagIt Archive (RFC 8493 ZIP)</span></h3>
+            <h3><span class="lang-de">BagIt Multi-Paket-Archiv (RFC 8493 .tar.gz)</span><span class="lang-en">Multi-Package BagIt Archive (RFC 8493 .tar.gz)</span></h3>
             <p>
-              <span class="lang-de">Langzeitarchivierungs-Container mit <code>bagit.txt</code>, <code>bag-info.txt</code>, <code>manifest-sha256.txt</code>, <code>tagmanifest-sha256.txt</code>, CARARE-XML sowie Ihren gehashten Nutzdaten im Ordner <code>data/</code>.</span>
-              <span class="lang-en">Long-term archival container containing <code>bagit.txt</code>, <code>bag-info.txt</code>, <code>manifest-sha256.txt</code>, <code>tagmanifest-sha256.txt</code>, CARARE XML, and your hashed payload files in <code>data/</code>.</span>
+              <span class="lang-de">Verknüpfte 5-Paket-Struktur (<code>1 of N</code> zentrales Dokumentationspaket mit CARARE-XML, <code>README.txt</code> &amp; <code>fetch.txt</code>; <code>2..N of N</code> eigenständige Datenpakete für HP, LP, GLB &amp; Bilddatensatz) als gestreamte <code>.tar.gz</code>-Archive mit <strong>SHA-256 + SHA-512</strong>, <code>Bag-Group-Identifier</code>, <code>Derived-From</code>, zerstörungsfreien mitreisenden Verweisen in <strong>OBJ / PLY / GLB</strong> sowie strengem MD5-/Größen- und Datei-DOI-Abgleich im BonnData-Entwurf (plus Standalone-Offline-Modus ohne Repositorium &amp; einfaches Metadaten-<code>.zip</code>).</span>
+              <span class="lang-en">Linked multi-bag group (<code>1 of N</code> central documentation package with CARARE XML, <code>README.txt</code> &amp; <code>fetch.txt</code>; <code>2..N of N</code> self-contained data packages for HP, LP, GLB &amp; image dataset) streamed as <code>.tar.gz</code> archives with <strong>SHA-256 + SHA-512</strong>, <code>Bag-Group-Identifier</code>, <code>Derived-From</code>, non-destructive traveling provenance headers in <strong>OBJ / PLY / GLB</strong>, and strict MD5/size/File-DOI verification against a BonnData draft (plus standalone offline mode without repository &amp; legacy metadata-only <code>.zip</code>).</span>
             </p>
           </div>
 
@@ -2819,7 +2819,7 @@
             <span class="lang-de">Druckbare Qualitäts-Checkliste &amp; Tastenkürzel</span>
             <span class="lang-en">Printable Quality Checklist &amp; Keyboard Shortcuts</span>
           </h2>
-          <span class="pill pill-emerald">v0.1.37 Ready</span>
+          <span class="pill pill-emerald">v1.38.0 Ready</span>
         </div>
 
         <div class="grid-2" style="margin-bottom:1.5rem;">
@@ -2853,7 +2853,7 @@
               <h3 style="font-family:var(--font-display);font-size:1.2rem;color:var(--ink);">HERMES — <span class="lang-de">Freigabe- &amp; Export-Checkliste</span><span class="lang-en">Release &amp; Export Checklist</span></h3>
               <span style="font-size:0.78rem;color:var(--ink-muted);">CARARE 2.0.6 XSD · HECTOR 3D · IPTC AI · 5-Dimension DAP · RFC 8493 BagIt · BonnData</span>
             </div>
-            <span class="pill pill-accent">HERMES v0.1.37</span>
+            <span class="pill pill-accent">HERMES v1.38.0</span>
           </div>
 
           <div class="grid-2">
@@ -2970,42 +2970,44 @@
       </section>
 
       <!-- ====================================================================
-           15 · REPOSITORY-EXTENSION: BONNDATA / DATAVERSE (TEMPLATE & MAPPING)
+           15 · REPOSITORY-PLUGINS & RFC 8493 MULTI-PAKET BAGIT
            ==================================================================== -->
       <section class="doc-section" id="bonndata-extension">
         <div class="sec-head">
           <h2>
             <span class="sec-num">15</span>
-            <span class="lang-de">Repository-Extension: BonnData / Dataverse (Vorlage &amp; Feld-für-Feld-Mapping)</span>
-            <span class="lang-en">Repository Extension: BonnData / Dataverse (Template &amp; Field-by-Field Mapping)</span>
+            <span class="lang-de">Repository-Plugins (Dataverse/BonnData &amp; Zenodo) &amp; RFC 8493 Multi-Paket BagIt</span>
+            <span class="lang-en">Repository Plugins (Dataverse/BonnData &amp; Zenodo) &amp; RFC 8493 Multi-Package BagIt</span>
           </h2>
-          <span class="pill pill-emerald">Optional Extension · Template</span>
+          <span class="pill pill-emerald">v1.38.0 · Modular Plugins</span>
         </div>
 
         <p class="lead">
           <span class="lang-de">
-            Die <strong>BonnData-Anbindung</strong> ist eine <strong>optionale, institutionelle Erweiterung (Extension)</strong> für das Forschungsdatenrepositorium der Universität Bonn (<code>bonndata.uni-bonn.de</code>, basierend auf Dataverse). Sie ist für externe Nutzende <strong>standardmäßig deaktiviert</strong>, damit die Exportleiste schlank und neutral bleibt — und dient gleichzeitig als <strong>offene Referenz-Vorlage (Template)</strong>, um HERMES mit geringem Aufwand an andere Repositorien (weitere Dataverse-Instanzen, Zenodo, RADAR, ARCHE, IANUS, DaSCH) anzubinden.
+            HERMES trennt strikt zwischen dem <strong>repositoriumsunabhängigen Kern</strong> (CARARE 2.0.6, 5-Dimensionen-DAP &amp; lokales <strong>RFC 8493 Multi-Paket BagIt `.tar.gz`</strong> inkl. zerstörungsfreier OBJ/PLY/GLB-Verweise) und <strong>optionalen, ein- und ausschaltbaren Repository-Plugins</strong> für <strong>Dataverse</strong> (BonnData, HeiDATA, DaRUS, GRO.data oder Custom URL) sowie <strong>Zenodo</strong> (Produktion &amp; Sandbox). Alle Plugins sind im Auslieferungszustand <strong>standardmäßig deaktiviert</strong>.
           </span>
           <span class="lang-en">
-            The <strong>BonnData integration</strong> is an <strong>optional institutional extension</strong> built for the University of Bonn's research data repository (<code>bonndata.uni-bonn.de</code>, powered by Dataverse). It is <strong>disabled by default</strong> to keep the export panel clean and repository-agnostic for external users — while serving as an <strong>open-source reference template</strong> for adapting HERMES to other repositories (other Dataverse instances, Zenodo, RADAR, ARCHE, IANUS, DaSCH).
+            HERMES strictly separates its <strong>repository-agnostic core</strong> (CARARE 2.0.6, 5-dimension DAP &amp; local <strong>RFC 8493 Multi-Package BagIt `.tar.gz`</strong> with non-destructive OBJ/PLY/GLB provenance pointers) from <strong>optional, toggleable Repository Plugins</strong> for <strong>Dataverse</strong> (BonnData, HeiDATA, DaRUS, GRO.data, or Custom URL) and <strong>Zenodo</strong> (Production &amp; Sandbox). All plugins are <strong>disabled by default</strong>.
           </span>
         </p>
 
         <div class="callout callout-info">
-          <div class="callout-icon">🧩</div>
+          <div class="callout-icon">🔌</div>
           <div class="callout-body">
             <h4>
-              <span class="lang-de">Aktivierung &amp; Nutzung als Template für eigene Repositorien</span>
-              <span class="lang-en">Activation &amp; Using This Extension as a Template for Other Repositories</span>
+              <span class="lang-de">Aktivierung, Zenodo-Plugin &amp; institutionelle Drop-in-Konfiguration (<code>hermes.config.json</code>)</span>
+              <span class="lang-en">Activation, Zenodo Plugin &amp; Institutional Drop-In Config (<code>hermes.config.json</code>)</span>
             </h4>
             <p>
               <span class="lang-de">
-                <strong>Aktivieren / Deaktivieren:</strong> Öffnen Sie oben rechts die <strong>API-Einstellungen (🔑)</strong> und schalten Sie <strong>„BonnData / Dataverse Export“</strong> ein oder aus. Die Einstellung wird lokal im Browser gespeichert (<code>hermes_api_credentials.bonnDataExportEnabled</code>).<br />
-                <strong>Als Vorlage anpassen:</strong> Die gesamte Transformationslogik ist sauber gekapselt in <code>src/utils/bonndataExporter.js</code> (CARARE 2.0.6 → Dataverse JSON) und <code>src/components/BonnDataExportModal.vue</code> (API-Client &amp; Upload-Dialog). Für andere Dataverse-Repositorien reicht oft das Ändern der <code>baseUrl</code>; für Zenodo, RADAR oder ARCHE lässt sich <code>buildBonnDataJson()</code> direkt als Blaupause für einen eigenen Exporter kopieren.
+                <strong>Aktivieren / Deaktivieren:</strong> Öffnen Sie oben rechts die <strong>API-Einstellungen (🔑)</strong> und schalten Sie gezielt <strong>„Dataverse / BonnData Plugin“</strong> (mit Instanz-Preset) und/oder <strong>„Zenodo Plugin (InvenioRDM)“</strong> (<code>zenodo.org</code> oder <code>sandbox.zenodo.org</code>) ein. Ohne aktives Plugin öffnet das BagIt-Cockpit neutral im <strong>Standalone-Modus</strong>.<br />
+                <strong>Institutionelle Verteilung ohne Neubau:</strong> Legen Sie eine <code>hermes.config.json</code> neben <code>HERMES.exe</code> ab (Vorlage: <code>hermes.config.example.json</code>), um für Ihr Haus z.&nbsp;B. BonnData, HeiDATA oder Zenodo automatisch vorzukonfigurieren.<br />
+                <strong>Multi-Paket BagIt &amp; 18-GB-Split:</strong> Jedes Datenpaket (<code>2..N</code>) ist ein eigenständiges RFC-8493-BagIt-Archiv (SHA-256 + SHA-512 + <code>bag-info.txt</code>). Das zentrale Paket (<code>1 of N</code>) referenziert alle externen Pakete über <code>fetch.txt</code> (oder bettet sie im Standalone-Modus direkt ein). Datensätze über dem 20-GB-API-Limit von Dataverse lassen sich per 1-Klick in RFC-8493-Teilpakete <code>≤ 18 GB</code> splitten und werden in CARARE 2.0.6 über wiederholbare <code>&lt;hasPart&gt;</code>-File-DOIs verknüpft. Zenodo unterstützt Bucket-Streaming (<code>PUT</code>) bis <strong>50 GB</strong> pro Datensatz inkl. vorab reservierter DOI.
               </span>
               <span class="lang-en">
-                <strong>Enable / Disable:</strong> Open <strong>API Settings (🔑)</strong> in the top bar and toggle <strong>"BonnData / Dataverse Export"</strong> on or off. The preference is stored locally (<code>hermes_api_credentials.bonnDataExportEnabled</code>).<br />
-                <strong>Adapt as a Template:</strong> All mapping and upload logic is cleanly isolated in <code>src/utils/bonndataExporter.js</code> (CARARE 2.0.6 → Dataverse JSON) and <code>src/components/BonnDataExportModal.vue</code> (API client &amp; upload modal). For other Dataverse installations, changing <code>baseUrl</code> is often sufficient; for Zenodo, RADAR, or ARCHE, <code>buildBonnDataJson()</code> can be copied directly as a blueprint.
+                <strong>Enable / Disable:</strong> Open <strong>API Settings (🔑)</strong> in the top bar and toggle <strong>"Dataverse / BonnData Plugin"</strong> (with instance preset) and/or <strong>"Zenodo Plugin (InvenioRDM)"</strong> (<code>zenodo.org</code> or <code>sandbox.zenodo.org</code>). With no plugin enabled, the BagIt Cockpit opens neutrally in <strong>Standalone Mode</strong>.<br />
+                <strong>Institutional Deployment without Rebuilding:</strong> Place a <code>hermes.config.json</code> file next to <code>HERMES.exe</code> (template: <code>hermes.config.example.json</code>) to pre-enable your institution's repository automatically.<br />
+                <strong>Multi-Package BagIt &amp; 18 GB Split:</strong> Every data archive (<code>2..N</code>) is a self-contained RFC 8493 BagIt package (SHA-256 + SHA-512 + <code>bag-info.txt</code>). The central package (<code>1 of N</code>) links external packages via <code>fetch.txt</code> (or embeds them directly in Standalone mode). Folders exceeding Dataverse's 20 GB API limit can be 1-click split into <code>≤ 18 GB</code> RFC 8493 chunks and linked in CARARE 2.0.6 via repeatable <code>&lt;hasPart&gt;</code> File DOIs. Zenodo supports direct Bucket streaming (<code>PUT</code>) up to <strong>50 GB</strong> per dataset with pre-reserved DOIs.
               </span>
             </p>
           </div>
@@ -3069,13 +3071,13 @@
               </tr>
               <tr>
                 <td><code>dsDescription</code></td>
-                <td><code>heritageAsset.characters.description</code> (<span class="lang-de">Fallback</span><span class="lang-en">fallback</span> <code>collection.statement</code>) + <span class="lang-de">DAP-Hinweis aus</span><span class="lang-en">DAP summary note from</span> <code>activity.consistsOf</code></td>
-                <td><span class="lang-de">Prägnante Objektbeschreibung plus sauberer Verweis auf das vollständige 5-Dimensionen-DAP (über alle Activities aggregiert) im CARARE-XML-/BagIt-Paket.</span><span class="lang-en">Concise object description plus a clean reference to the full 5-dimension DAP (aggregated across all activities) in the CARARE XML / BagIt package.</span></td>
+                <td><code>collection.statement</code> + <code>heritageAsset.description</code> + BagIt-Struktur + <code>rights.copyrightCreditLine</code></td>
+                <td><span class="lang-de">Wird als <strong>ein einziger HTML-formatierter Block</strong> (<code>&lt;p&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;ul&gt;&lt;li&gt;</code>, <code>&lt;code&gt;</code>) strikt in der vorab gewählten Metadatensprache (<code>en</code> / <code>de-DE</code>) erzeugt — inkl. Ordnerliste und verpflichtender Credit-Line.</span><span class="lang-en">Emitted as a <strong>single HTML-formatted block</strong> (<code>&lt;p&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;ul&gt;&lt;li&gt;</code>, <code>&lt;code&gt;</code>) strictly in the selected metadata language (<code>en</code> / <code>de-DE</code>), including the BagIt folder list and attribution notice.</span></td>
               </tr>
               <tr>
-                <td><code>subject</code></td>
-                <td><span class="lang-de">Konstante (Dataverse-Vokabular)</span><span class="lang-en">Constant (Dataverse vocabulary)</span></td>
-                <td><code>Arts and Humanities</code></td>
+                <td><code>subject</code> &amp; <code>subjectRefinement</code></td>
+                <td><span class="lang-de">Dataverse-Fachgebiet + DFG-Fachsystematik 2024 (<code>dfgfo2024</code>)</span><span class="lang-en">Dataverse subject + DFG Classification 2024 (<code>dfgfo2024</code>)</span></td>
+                <td><code>Arts and Humanities</code> + <span class="lang-de">wählbares DFG-Fachgebiet (z.&nbsp;B. <code>Classical, Roman, Christian and Islamic Archaeology [111-04]</code> → <code>https://w3id.org/dfgfo/2024/111-04</code>).</span><span class="lang-en">selectable DFG refinement (e.g. <code>Classical, Roman, Christian and Islamic Archaeology [111-04]</code> → <code>https://w3id.org/dfgfo/2024/111-04</code>).</span></td>
               </tr>
               <tr>
                 <td><code>freeKeyword</code></td>
@@ -3093,9 +3095,9 @@
                 <td><span class="lang-de">Befüllt <code>topicClassKey</code>, <code>topicClassValue</code>, <code>topicClassVocab</code> und <code>topicClassVocabURI</code> automatisch aus validierten Normdaten-URIs.</span><span class="lang-en">Automatically populates <code>topicClassKey</code>, <code>topicClassValue</code>, <code>topicClassVocab</code>, and <code>topicClassVocabURI</code> from validated authority URIs.</span></td>
               </tr>
               <tr>
-                <td><code>publication</code></td>
+                <td><code>publication</code> &amp; <code>otherReferences</code></td>
                 <td><code>heritageAsset.references</code></td>
-                <td><span class="lang-de">Zitation, Relationstyp (<code>References</code> oder <code>IsReferencedBy</code>), automatisch erkannte DOI oder ISBN inkl. <code>publicationURL</code>.</span><span class="lang-en">Citation, relation type (<code>References</code> or <code>IsReferencedBy</code>), auto-parsed DOI or ISBN and <code>publicationURL</code>.</span></td>
+                <td><span class="lang-de">Publikationen mit DOI, ISBN, URL oder expliziter Relation (<code>IsSupplementTo</code>, <code>IsReferencedBy</code>) gehen in <code>Related Publication</code>; allgemeine Hintergrundliteratur kompakt in <code>Other Reference</code>.</span><span class="lang-en">Publications with DOI, ISBN, URL, or explicit dataset relation (<code>IsSupplementTo</code>, <code>IsReferencedBy</code>) go to <code>Related Publication</code>; general background bibliography goes compactly to <code>Other Reference</code>.</span></td>
               </tr>
               <tr>
                 <td><code>language</code></td>
@@ -3148,9 +3150,9 @@
                 <td><span class="lang-de">Zusammenfassung der enthaltenen Assets, 3D-Ressourcen und Activities (CARARE 2.0.6).</span><span class="lang-en">Summary of included Heritage Assets, 3D Resources, and Activities (CARARE 2.0.6).</span></td>
               </tr>
               <tr>
-                <td><code>geospatial.geographicCoverage</code> &amp; <code>geographicBoundingBox</code></td>
-                <td><code>heritageAsset.spatial</code> (<span class="lang-de">Fallback</span><span class="lang-en">fallback</span> <code>collection/activity.spatial</code>)</td>
-                <td><span class="lang-de">Objektspezifische Herkunft wird bevorzugt; über 45 ISO-Ländercodes (inkl. Mittelmeer- &amp; Vorderasien-Archäologie) werden auf Dataverse-Ländernamen gemappt. Punkt-Koordinaten werden nur als <code>geographicBoundingBox</code> ausgegeben, wenn genau ein Ort vorliegt (eindeutige Zuordnung, Lat/Lon-Wertebereich geprüft).</span><span class="lang-en">Prefers object-level provenance; maps 45+ ISO country codes (including Mediterranean &amp; Near Eastern archaeology) to Dataverse controlled names. Point coordinates are emitted as <code>geographicBoundingBox</code> only when a single location is present (unambiguous mapping, lat/lon bounds validated).</span></td>
+                <td><code>geospatial.geographicCoverage</code>, <code>geographicBoundingBox</code> &amp; <code>CoordinateReferenceSystem</code></td>
+                <td><code>heritageAsset.spatial</code> + <code>EPSG</code> aus <code>digitalResource.extent</code> / <code>formatDetails</code></td>
+                <td><span class="lang-de">Objektspezifische Herkunft (45+ ISO-Ländercodes), eindeutige WGS84-Koordinaten sowie automatische Extraktion des <strong>CoordinateReferenceSystem</strong> (z.&nbsp;B. <code>Code Space: EPSG</code>, <code>Code: 32633</code>).</span><span class="lang-en">Object-level provenance (45+ ISO country codes), unambiguous WGS84 coordinates, plus automatic extraction of <strong>CoordinateReferenceSystem</strong> (e.g. <code>Code Space: EPSG</code>, <code>Code: 32633</code>).</span></td>
               </tr>
               <tr>
                 <td><code>datasetVersion.license</code></td>
@@ -3169,18 +3171,24 @@
               <span class="lang-en">Recommended Repository Folder Layout (Dataverse Tree View)</span>
             </h4>
             <p>
-              <span class="lang-de">
-                Für maximale Übersichtlichkeit bei 3D-Datensätzen in BonnData/Dataverse empfehlen wir eine dreiteilige Ordnerstruktur über <code>directoryLabel</code> (in Dataverse manuell im Draft oder per File-Metadata-API setzbar, ohne Einfluss auf die File-DOIs):<br />
-                <code>01_3D_Models/</code> (High-Poly-Master, Low-Poly-Derivat, Game-Ready <code>.glb</code>) ·
-                <code>02_Texture_Images/</code> (Fotogrammetrie-/Textur-Bilddatensatz) ·
-                <code>03_Documentation/</code> (vollständiger entpackter RFC-8493-BagIt-Ordner inkl. CARARE-XML &amp; Manifesten + optional <code>.tar.gz</code>-Archiv).
-              </span>
-              <span class="lang-en">
-                For clean navigation of 3D datasets in BonnData/Dataverse, we recommend a three-folder layout via <code>directoryLabel</code> (configured manually in the Dataverse draft or via the File Metadata API, preserving all File DOIs):<br />
-                <code>01_3D_Models/</code> (high-poly master, low-poly derivative, game-ready <code>.glb</code>) ·
-                <code>02_Texture_Images/</code> (photogrammetry/texture image dataset) ·
-                <code>03_Documentation/</code> (complete unpacked RFC 8493 BagIt folder with CARARE XML &amp; manifests + optional <code>.tar.gz</code> archive).
-              </span>
+                <span class="lang-de">
+                  HERMES erzeugt standardmäßig eine saubere, typbasierte Ordnerstruktur (und legt bei 18-GB-Splits automatisch einen eigenen Unterordner an) — jeder Pfad wird zusätzlich in CARARE 2.0.6 dokumentiert:<br />
+                  <code>README.txt</code> (Dataset-Root, BonnData-Pflichtdatei) ·
+                  <code>01_3D_Models/</code> (3D-Meshes) ·
+                  <code>02_TLS_Pointcloud/</code> (Laserscans E57) ·
+                  <code>03_Photogrammetry_Images/</code> (Bilddatensätze / ≤ 18 GB Teilpakete) ·
+                  <code>04_Geodetic_Survey/</code> (Fest-/Passpunkte &amp; Skizzen) ·
+                  <code>05_Documentation/</code> (zentrales BagIt-Paket 1 of N mit CARARE-XML, DAP, <code>fetch.txt</code> &amp; SHA-256/512).
+                </span>
+                <span class="lang-en">
+                  HERMES automatically assigns a clean type-based folder layout (and creates dedicated subfolders on 18 GB splits), recording every path inside CARARE 2.0.6:<br />
+                  <code>README.txt</code> (dataset root, compulsory on BonnData) ·
+                  <code>01_3D_Models/</code> (3D meshes) ·
+                  <code>02_TLS_Pointcloud/</code> (TLS E57 point clouds) ·
+                  <code>03_Photogrammetry_Images/</code> (imagery / ≤ 18 GB split parts) ·
+                  <code>04_Geodetic_Survey/</code> (control network &amp; survey sketches) ·
+                  <code>05_Documentation/</code> (central BagIt package 1 of N with CARARE XML, DAP, <code>fetch.txt</code> &amp; SHA-256/512).
+                </span>
             </p>
           </div>
         </div>
@@ -3201,7 +3209,7 @@
             <span style="color:#E07A42;font-family:var(--font-display);font-weight:800;font-size:0.85rem;letter-spacing:0.06em;">ΗΕΡΜΗΣ</span>
           </div>
           <div>
-            <strong style="color:var(--ink);">HERMES — Heritage Metadata Entry System (v0.1.37)</strong><br />
+            <strong style="color:var(--ink);">HERMES — Heritage Metadata Entry System (v1.38.0)</strong><br />
             <span>Jointly developed by Bonn Center for Digital Humanities (BCDH) &amp; Staatliche Museen zu Berlin – Preußischer Kulturbesitz (SPK)</span>
           </div>
         </div>

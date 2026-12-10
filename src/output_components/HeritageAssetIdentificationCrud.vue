@@ -5211,10 +5211,11 @@
                           </div>
 
                           <input
-                            type="number"
-                            step=".00000001"
-                            v-model="drawerForm['geometry.quickpoint.x']"
-                            class="input input-bordered w-full validator [&::-webkit-inner-spin-button]:appearance-none"
+                            type="text"
+                            inputmode="decimal"
+                            :value="drawerForm['geometry.quickpoint.x']"
+                            @input="(e) => { const v = e.target.value.replace(/,/g, '.').replace(/[^0-9.-]/g, ''); drawerForm['geometry.quickpoint.x'] = v; if (e.target.value !== v) e.target.value = v; }"
+                            class="input input-bordered w-full validator"
                             :placeholder="
                               getLabel(
                                 'spatial.geometry.quickpoint.x',
@@ -5281,10 +5282,11 @@
                           </div>
 
                           <input
-                            type="number"
-                            step=".00000001"
-                            v-model="drawerForm['geometry.quickpoint.y']"
-                            class="input input-bordered w-full validator [&::-webkit-inner-spin-button]:appearance-none"
+                            type="text"
+                            inputmode="decimal"
+                            :value="drawerForm['geometry.quickpoint.y']"
+                            @input="(e) => { const v = e.target.value.replace(/,/g, '.').replace(/[^0-9.-]/g, ''); drawerForm['geometry.quickpoint.y'] = v; if (e.target.value !== v) e.target.value = v; }"
+                            class="input input-bordered w-full validator"
                             :placeholder="
                               getLabel(
                                 'spatial.geometry.quickpoint.y',
@@ -5351,10 +5353,11 @@
                           </div>
 
                           <input
-                            type="number"
-                            step=".00000001"
-                            v-model="drawerForm['geometry.quickpoint.z']"
-                            class="input input-bordered w-full validator [&::-webkit-inner-spin-button]:appearance-none"
+                            type="text"
+                            inputmode="decimal"
+                            :value="drawerForm['geometry.quickpoint.z']"
+                            @input="(e) => { const v = e.target.value.replace(/,/g, '.').replace(/[^0-9.-]/g, ''); drawerForm['geometry.quickpoint.z'] = v; if (e.target.value !== v) e.target.value = v; }"
+                            class="input input-bordered w-full validator"
                             :placeholder="
                               getLabel(
                                 'spatial.geometry.quickpoint.z',

@@ -401,7 +401,8 @@
 
     <EquipmentPickerModal
       :is-open="isEqPickerOpen"
-      :current-locale="currentLocale"
+      mode="select"
+      :locale="currentLocale"
       @close="isEqPickerOpen = false"
       @select="handleEquipmentPoolSelect"
     />
@@ -430,17 +431,24 @@ const poolHardwareLabels = computed(() => {
     .filter(Boolean);
 });
 
-const handleEquipmentPoolSelect = (eq) => {
-  if (!eq) return;
-  const brand = String(eq.manufacturer || "").trim();
-  const model = String(eq.model || eq.name || "").trim();
-  const label =
-    brand && model && !model.toLowerCase().includes(brand.toLowerCase())
-      ? `${brand} ${model}`
-      : model || brand;
-  if (label && !selectedHardware.value.includes(label)) {
-    selectedHardware.value.push(label);
-  }
+const handleEquipmentPoolSelect = (selection) => {
+  const items = Array.isArray(selection)
+    ? selection
+    : selection
+      ? [selection]
+      : [];
+  items.forEach((eq) => {
+    if (!eq) return;
+    const brand = String(eq.manufacturer || "").trim();
+    const model = String(eq.model || eq.name || "").trim();
+    const label =
+      brand && model && !model.toLowerCase().includes(brand.toLowerCase())
+        ? `${brand} ${model}`
+        : model || brand;
+    if (label && !selectedHardware.value.includes(label)) {
+      selectedHardware.value.push(label);
+    }
+  });
   isEqPickerOpen.value = false;
 };
 
@@ -559,36 +567,7 @@ const SOFTWARE_PRESETS = [
 
 const selectMethod = (method) => {
   activeMethod.value = method;
-  if (method === "photogrammetry") {
-    selectedHardware.value = [
-      "Nikon Z 8 (45.7 MP)",
-      "NIKKOR Z 50mm f/1.8 S",
-      "Polfilter & Ringlicht",
-    ];
-    selectedSoftware.value = ["RealityCapture 1.4", "Blender 4.3 LTS"];
-  } else if (method === "sls") {
-    selectedHardware.value = [
-      "Artec Leo (VCSEL 3D-Scanner)",
-      "Optische Kalibriertargets",
-    ];
-    selectedSoftware.value = ["Artec Studio 19 Pro", "Blender 4.3 LTS"];
-  } else if (method === "tls") {
-    selectedHardware.value = [
-      "Leica RTC360 (3D-Laserscanner)",
-      "Geodätische Passmarken",
-    ];
-    selectedSoftware.value = ["FARO SCENE", "CloudCompare"];
-  } else if (method === "hybrid") {
-    selectedHardware.value = [
-      "Artec Leo (VCSEL 3D-Scanner)",
-      "Sony A7R V (61 MP)",
-    ];
-    selectedSoftware.value = [
-      "Artec Studio 19 Pro",
-      "RealityCapture 1.4",
-      "Blender 4.3 LTS",
-    ];
-  }
+  // Never arbitrarily pre-select hardware or software when switching method — user picks explicitly!
 };
 
 const toggleHardware = (name) => {

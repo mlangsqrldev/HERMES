@@ -663,15 +663,53 @@ const findTagBlocksInRange = (lines, tag, minLine, maxLine) => {
   return blocks;
 };
 
-const getSectionLineBounds = (lines, sectionTag) => {
+const getSectionLineBounds = (
+  lines,
+  sectionTag,
+  entityId = "",
+  entityIndex = null,
+  textHint = "",
+) => {
   if (!sectionTag || !TOP_SECTIONS.includes(sectionTag)) {
     return { minLine: 1, maxLine: lines.length };
   }
   const blocks = findTagBlocksInRange(lines, sectionTag, 1, lines.length);
-  if (blocks.length > 0) {
-    return { minLine: blocks[0].start, maxLine: blocks[0].end };
+  if (blocks.length === 0) {
+    return { minLine: 1, maxLine: lines.length };
   }
-  return { minLine: 1, maxLine: lines.length };
+  if (blocks.length > 1) {
+    const cleanId = String(entityId || "").trim();
+    if (cleanId) {
+      const idMatch = blocks.find(
+        (b) =>
+          b.text.includes(`<id>${cleanId}</id>`) ||
+          b.text.includes(`>${cleanId}<`),
+      );
+      if (idMatch) {
+        return { minLine: idMatch.start, maxLine: idMatch.end };
+      }
+    }
+    if (
+      typeof entityIndex === "number" &&
+      entityIndex >= 0 &&
+      entityIndex < blocks.length
+    ) {
+      return {
+        minLine: blocks[entityIndex].start,
+        maxLine: blocks[entityIndex].end,
+      };
+    }
+    if (textHint && textHint.trim()) {
+      const needle = textHint.trim().toLowerCase();
+      const hintMatch = blocks.find((b) =>
+        b.text.toLowerCase().includes(needle),
+      );
+      if (hintMatch) {
+        return { minLine: hintMatch.start, maxLine: hintMatch.end };
+      }
+    }
+  }
+  return { minLine: blocks[0].start, maxLine: blocks[0].end };
 };
 
 const detectSectionForLine = (lines, lineNumber) => {
@@ -717,15 +755,28 @@ const jumpToXmlTag = (
   sectionTag = "",
   textHint = "",
   emitToForm = false,
+  entityId = "",
+  entityIndex = null,
 ) => {
   const lines = xmlLines.value;
   if (!lines.length) return;
 
-  const { minLine, maxLine } = getSectionLineBounds(lines, sectionTag);
+  const { minLine, maxLine } = getSectionLineBounds(
+    lines,
+    sectionTag,
+    entityId,
+    entityIndex,
+    textHint,
+  );
 
   let blocks = findTagBlocksInRange(lines, tagName, minLine, maxLine);
   if (blocks.length === 0 && (minLine > 1 || maxLine < lines.length)) {
-    blocks = findTagBlocksInRange(lines, tagName, 1, lines.length);
+    // Only fall back within the section's own block if tag is absent, otherwise highlight section header
+    if (sectionTag && TOP_SECTIONS.includes(sectionTag)) {
+      blocks = [];
+    } else {
+      blocks = findTagBlocksInRange(lines, tagName, 1, lines.length);
+    }
   }
 
   let matchedBlock = null;
@@ -738,15 +789,15 @@ const jumpToXmlTag = (
       matchedBlock = blocks[0];
     }
   } else if (sectionTag && TOP_SECTIONS.includes(sectionTag)) {
-    const secBlocks = findTagBlocksInRange(lines, sectionTag, 1, lines.length);
-    if (secBlocks.length > 0) {
-      matchedBlock = {
-        start: secBlocks[0].start,
-        end: Math.min(secBlocks[0].start + 8, secBlocks[0].end),
-        tagName: sectionTag,
-        text: secBlocks[0].text,
-      };
-    }
+    matchedBlock = {
+      start: minLine,
+      end: Math.min(minLine + 8, maxLine),
+      tagName: sectionTag,
+      text: lines
+        .slice(minLine - 1, Math.min(minLine + 8, maxLine))
+        .map((l) => l.raw)
+        .join("\n"),
+    };
   }
 
   if (matchedBlock) {
@@ -780,6 +831,8 @@ watch(
       target.sectionTag,
       target.textHint,
       false,
+      target.entityId || "",
+      target.entityIndex ?? null,
     );
   },
   { deep: true },

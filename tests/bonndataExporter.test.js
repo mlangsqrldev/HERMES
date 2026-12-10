@@ -34,12 +34,26 @@ describe("bonndataExporter cleanup, security & optional BonnData extension", () 
     expect(isLicenceDowngrade("CC BY-NC-SA 4.0", ["CC BY-SA 4.0", "CC0 1.0"])).toBe(false);
   });
 
-  it("handles empty/minimal inputs gracefully without throwing", () => {
+  it("handles empty/minimal inputs gracefully without throwing and always supplies required author", () => {
     const res = buildBonnDataJson({});
     const cit = res.datasetVersion.metadataBlocks.citation.fields;
     expect(cit.find((f) => f.typeName === "title")?.value).toBe("HERMES 3D Cultural Heritage Dataset");
+    expect(cit.find((f) => f.typeName === "author")?.value?.[0]?.authorName?.value).toBe("HERMES Data Provider");
     expect(cit.find((f) => f.typeName === "freeKeyword")?.value?.length).toBeGreaterThan(0);
     expect(res.datasetVersion.metadataBlocks.geospatial).toBeUndefined();
+
+    const withFallback = buildBonnDataJson({
+      fallbackMeta: {
+        title: "MTP_S1_PL1",
+        authorName: "Matthias Lang",
+        contactName: "Matthias Lang",
+        contactEmail: "mlang2@uni-bonn.de",
+      },
+    });
+    const cit2 = withFallback.datasetVersion.metadataBlocks.citation.fields;
+    expect(cit2.find((f) => f.typeName === "title")?.value).toBe("MTP_S1_PL1");
+    expect(cit2.find((f) => f.typeName === "author")?.value?.[0]?.authorName?.value).toBe("Matthias Lang");
+    expect(cit2.find((f) => f.typeName === "datasetContact")?.value?.[0]?.datasetContactEmail?.value).toBe("mlang2@uni-bonn.de");
   });
 
   it("produces clean, deduplicated BonnData metadata with institutional contributors, ISBN/DOI, extended countries, and safe validation", () => {
@@ -93,9 +107,14 @@ describe("bonndataExporter cleanup, security & optional BonnData extension", () 
           "characters.temporal": [
             {
               periodName: "Late Classical",
-              startDate: "-0360", // BCE -> skipped in timePeriodCovered
-              endDate: "320", // 3-digit CE -> padded to 0320
+              startDate: "-0360", // BCE -> entire span skipped to avoid distorted single-ended range
+              endDate: "320",
               dateRangeQualifier: "http://n2t.net/ark:/99152/p0z5nvh5rr9",
+            },
+            {
+              periodName: "Imperial Roman",
+              startDate: "150", // 3-digit CE -> padded to 0150
+              endDate: "320", // 3-digit CE -> padded to 0320
             },
             {
               startDate: "2025-99-99", // invalid month/day -> skipped
@@ -210,11 +229,11 @@ describe("bonndataExporter cleanup, security & optional BonnData extension", () 
     const descs = (getF("dsDescription")?.value || []).map((d) => d.dsDescriptionValue.value);
     expect(descs.some((d) => d.includes("2-dimension Digital Authenticity Profile (DAP)"))).toBe(true);
 
-    // 9. Time period covered: BCE skipped, 3-digit padded to 0320, invalid 2025-99-99 skipped
+    // 9. Time period covered: BCE span skipped (no distorted half-range), 3-digit CE padded to 0320, invalid 2025-99-99 skipped
     const tps = getF("timePeriodCovered")?.value || [];
     expect(tps.length).toBe(1);
+    expect(tps[0].timePeriodCoveredStart?.value).toBe("0150");
     expect(tps[0].timePeriodCoveredEnd?.value).toBe("0320");
-    expect(tps[0].timePeriodCoveredStart).toBeUndefined();
 
     // 10. Geospatial: TN mapped to Tunisia, no "[object Object]", no ambiguous single-point box
     const geo = res.datasetVersion.metadataBlocks.geospatial;
