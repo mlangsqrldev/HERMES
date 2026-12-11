@@ -94,6 +94,23 @@ const normalizePersonKey = (rawName) =>
     .trim()
     .toLowerCase();
 
+const formatZenodoPersonName = (rawName) => {
+  const s = String(rawName || "").trim();
+  if (!s || s.includes(",")) return s;
+  // Do not invert corporate / institutional names
+  if (
+    /\b(university|universität|institute|institut|museum|parco|stiftung|center|centre|bcdh|spk|smb|soprintendenza|faculty|department|verbund|gmbh|e\.v\.|ag)\b/i.test(
+      s,
+    )
+  ) {
+    return s;
+  }
+  const parts = s.split(/\s+/);
+  if (parts.length < 2) return s;
+  const family = parts.pop();
+  return `${family}, ${parts.join(" ")}`;
+};
+
 export function mapZenodoLicenseId(licenseInput) {
   const s = String(licenseInput || "").trim().toLowerCase();
   if (!s) return "cc-by-4.0";
@@ -227,8 +244,9 @@ export function buildZenodoMetadataPayload({
 
   for (const c of candidates) {
     const isAuthor = allowedKeys ? allowedKeys.has(c.key) : c.recommendedAsAuthor;
+    const zName = formatZenodoPersonName(c.name);
     if (isAuthor) {
-      const entry = { name: c.name };
+      const entry = { name: zName };
       if (c.affiliation) entry.affiliation = c.affiliation;
       if (c.identifierScheme === "ORCID" && c.identifier) {
         entry.orcid = c.identifier;
@@ -239,7 +257,7 @@ export function buildZenodoMetadataPayload({
         const ck = `${c.key}|ProjectLeader`;
         if (!seenContribs.has(ck)) {
           seenContribs.add(ck);
-          const ce = { name: c.name, type: "ProjectLeader" };
+          const ce = { name: zName, type: "ProjectLeader" };
           if (c.affiliation) ce.affiliation = c.affiliation;
           if (c.identifierScheme === "ORCID" && c.identifier) ce.orcid = c.identifier;
           contributors.push(ce);
@@ -251,7 +269,7 @@ export function buildZenodoMetadataPayload({
       const ck = `${c.key}|${zType}`;
       if (!seenContribs.has(ck)) {
         seenContribs.add(ck);
-        const ce = { name: c.name, type: zType };
+        const ce = { name: zName, type: zType };
         if (c.affiliation) ce.affiliation = c.affiliation;
         if (c.identifierScheme === "ORCID" && c.identifier) ce.orcid = c.identifier;
         contributors.push(ce);
@@ -309,7 +327,11 @@ export function buildZenodoMetadataPayload({
   }
   if (Array.isArray(bagPackages) && bagPackages.length > 0) {
     const items = bagPackages.map((p) => {
-      const fn = String(p?.filename || p?.packageName || "").trim();
+      const fn = String(
+        p?.filename ||
+          p?.packageName ||
+          (p?.folder && p.folder !== "(root)" ? `${String(p.folder).replace(/\/+$/, "")}/` : "README.txt"),
+      ).trim();
       const role = String(p?.role || p?.packageRole || "").trim();
       return `<li><code>${escapeHtml(fn)}</code>${role ? ` — ${escapeHtml(role)}` : ""}</li>`;
     });
@@ -359,14 +381,27 @@ export function buildZenodoMetadataPayload({
     (Array.isArray(h.keywords) ? h.keywords : []).forEach(addKw);
     (Array.isArray(h["characters.heritageAssetType"]) ? h["characters.heritageAssetType"] : []).forEach(addKw);
     (Array.isArray(h["characters.materials"]) ? h["characters.materials"] : []).forEach(addKw);
+    (Array.isArray(h.temporal) ? h.temporal : []).forEach((t) => {
+      if (t?.dateRangeQualifier) addKw(t.dateRangeQualifier);
+      if (t?.timeSpanName) addKw(t.timeSpanName);
+    });
+  }
+  for (const act of activityItems) {
+    if (act?.eventType) addKw(act.eventType);
+    (Array.isArray(act?.methods) ? act.methods : []).forEach(addKw);
+    (Array.isArray(act?.consistsOf) ? act.consistsOf : []).forEach((co) => {
+      if (co?.methods) addKw(co.methods);
+    });
   }
   kwSet.add("CARARE 2.0.6");
   kwSet.add("BagIt RFC 8493");
   kwSet.add("3D Cultural Heritage");
 
-  // 6. Related Identifiers (DOIs / URLs from references)
+  // 6. Related Identifiers (DOIs / URLs) & Plain Bibliography References
   const relatedIdentifiers = [];
   const seenRelIds = new Set();
+  const plainReferences = [];
+  const seenPlainRefs = new Set();
   for (const h of heritageItems) {
     for (const refItem of Array.isArray(h.references) ? h.references : []) {
       const cit =
@@ -396,6 +431,12 @@ export function buildZenodoMetadataPayload({
             scheme: "doi",
           });
         }
+        // Also include the full formatted citation in Zenodo's References list
+        const fullRef = cit ? `${cit}. https://doi.org/${doi}` : `https://doi.org/${doi}`;
+        if (!seenPlainRefs.has(fullRef.toLowerCase())) {
+          seenPlainRefs.add(fullRef.toLowerCase());
+          plainReferences.push(fullRef);
+        }
       } else if (/^https?:\/\//i.test(rawUrl)) {
         if (!seenRelIds.has(rawUrl.toLowerCase())) {
           seenRelIds.add(rawUrl.toLowerCase());
@@ -405,8 +446,122 @@ export function buildZenodoMetadataPayload({
             scheme: "url",
           });
         }
+        const fullRef = cit ? `${cit}. ${rawUrl}` : rawUrl;
+        if (!seenPlainRefs.has(fullRef.toLowerCase())) {
+          seenPlainRefs.add(fullRef.toLowerCase());
+          plainReferences.push(fullRef);
+        }
+      } else if (cit && !seenPlainRefs.has(cit.toLowerCase())) {
+        seenPlainRefs.add(cit.toLowerCase());
+        plainReferences.push(cit);
       }
     }
+  }
+
+  // 6b. Geospatial Locations (Zenodo `locations`: lat, lon, place, description)
+  const locations = [];
+  const seenLocs = new Set();
+  const extractLocationsFromSpatial = (spatialList, fallbackPlace = "") => {
+    const arr = Array.isArray(spatialList) ? spatialList : spatialList ? [spatialList] : [];
+    for (const sp of arr) {
+      if (!sp || typeof sp !== "object") continue;
+      const placeParts = [
+        extractLocalized(sp.placeName || sp["locationSet.namedLocation"] || sp.namedLocation, lang),
+        String(sp.city || sp.municipality || "").trim(),
+        String(sp.state || sp.region || "").trim(),
+        String(sp.country || sp.nation || "").trim(),
+      ].filter(Boolean);
+      const place = [...new Set(placeParts)].join(", ") || fallbackPlace;
+      const latRaw = sp.lat ?? sp.latitude ?? sp["geometry.lat"] ?? sp.y;
+      const lonRaw = sp.lon ?? sp.lng ?? sp.longitude ?? sp["geometry.lon"] ?? sp.x;
+      const lat = latRaw !== undefined && latRaw !== "" ? Number(latRaw) : NaN;
+      const lon = lonRaw !== undefined && lonRaw !== "" ? Number(lonRaw) : NaN;
+      if (!place && (Number.isNaN(lat) || Number.isNaN(lon))) continue;
+      const locKey = `${place.toLowerCase()}|${Number.isNaN(lat) ? "" : lat.toFixed(4)}|${Number.isNaN(lon) ? "" : lon.toFixed(4)}`;
+      if (seenLocs.has(locKey)) continue;
+      seenLocs.add(locKey);
+      const locEntry = { place: place || "Site Location" };
+      if (!Number.isNaN(lat) && !Number.isNaN(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+        locEntry.lat = lat;
+        locEntry.lon = lon;
+      }
+      const spDesc = extractLocalized(sp.description || sp.statement, lang);
+      if (spDesc) locEntry.description = spDesc;
+      locations.push(locEntry);
+    }
+  };
+  for (const h of heritageItems) {
+    extractLocationsFromSpatial(h.spatial, extractLocalized(h["appellation.name"], lang));
+  }
+  if (locations.length === 0) {
+    extractLocationsFromSpatial(collectionForm.spatial);
+    for (const act of activityItems) extractLocationsFromSpatial(act.spatial);
+  }
+
+  // 6c. Dates (Zenodo `dates`: Collected / Created)
+  const normalizeIsoDate = (val) => {
+    const s = String(val || "").trim().replace(/T.*$/, "");
+    return /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(s) ? s : "";
+  };
+  const dates = [];
+  for (const act of activityItems) {
+    const start = normalizeIsoDate(act?.startDate || act?.temporal?.start || act?.["temporal.start"]);
+    const end = normalizeIsoDate(act?.endDate || act?.temporal?.end || act?.["temporal.end"]);
+    if (start || end) {
+      const entry = { type: "Collected" };
+      if (start) entry.start = start;
+      if (end) entry.end = end;
+      const actLabel = extractLocalized(act?.eventType || act?.["appellation.name"], lang);
+      if (actLabel) entry.description = actLabel;
+      dates.push(entry);
+    }
+  }
+
+  // 6d. Methodology (Zenodo `method`: HTML summary of 3D capture methods, software, equipment & 5-dim DAP)
+  const methodParts = [];
+  const methodsSet = new Set();
+  const softwareSet = new Set();
+  const equipmentSet = new Set();
+  const dapDims = new Set();
+  for (const act of activityItems) {
+    const ev = extractLocalized(act?.eventType, lang);
+    if (ev) methodsSet.add(ev.replace(/\s*\(https?:\/\/[^\s)]+\)\s*$/, "").trim());
+    for (const co of Array.isArray(act?.consistsOf) ? act.consistsOf : []) {
+      const m = extractLocalized(co?.methods, lang);
+      if (m) methodsSet.add(m.replace(/\s*\(https?:\/\/[^\s)]+\)\s*$/, "").trim());
+      if (co?.software) softwareSet.add(String(co.software).trim());
+      if (co?.equipment) equipmentSet.add(String(co.equipment).trim());
+    }
+    const pd = act?.paradata || {};
+    if (pd.dap1) dapDims.add("DAP-1");
+    if (pd.dap2) dapDims.add("DAP-2");
+    if (pd.dap3) dapDims.add("DAP-3");
+    if (pd.dap4) dapDims.add("DAP-4");
+    if (pd.dap5) dapDims.add("DAP-5");
+  }
+  if (methodsSet.size > 0) {
+    methodParts.push(
+      `<p><b>${isDe ? "Erfassungs- &amp; Dokumentationsmethoden" : "Capture &amp; Documentation Methods"}</b><br>${escapeHtml(Array.from(methodsSet).join(", "))}</p>`,
+    );
+  }
+  if (equipmentSet.size > 0) {
+    methodParts.push(
+      `<p><b>${isDe ? "Verwendete Hardware / Sensoren" : "Hardware / Sensors"}</b><br>${escapeHtml(Array.from(equipmentSet).join(", "))}</p>`,
+    );
+  }
+  if (softwareSet.size > 0) {
+    methodParts.push(
+      `<p><b>${isDe ? "Verwendete Software" : "Processing Software"}</b><br>${escapeHtml(Array.from(softwareSet).join(", "))}</p>`,
+    );
+  }
+  if (dapDims.size > 0) {
+    methodParts.push(
+      `<p><b>Digital Authenticity Profile (DAP)</b><br>${
+        isDe
+          ? `Dokumentiert nach dem ${dapDims.size}-dimensionalen DAP (${Array.from(dapDims).join(", ")}) im begleitenden CARARE-2.0.6-XML / RFC-8493-BagIt-Paket.`
+          : `Documented using the ${dapDims.size}-dimension Digital Authenticity Profile (${Array.from(dapDims).join(", ")}) in the accompanying CARARE 2.0.6 XML / RFC 8493 BagIt package.`
+      }</p>`,
+    );
   }
 
   // 7. Access right
@@ -419,6 +574,14 @@ export function buildZenodoMetadataPayload({
       : "open";
 
   const todayIso = new Date().toISOString().slice(0, 10);
+  const cleanCredit = copyrightCreditLine.replace(/\.+$/, "");
+  const fundingAgency = String(collectionForm?.funding || "").trim();
+  const grantVal = String(collectionForm?.grantNumber || "").trim();
+  const fundingNote =
+    fundingAgency || grantVal
+      ? `${isDe ? "Förderung" : "Funding"}: ${[fundingAgency, grantVal].filter(Boolean).join(" — ")}.`
+      : "";
+
   const metadata = {
     title,
     upload_type: "dataset",
@@ -428,10 +591,12 @@ export function buildZenodoMetadataPayload({
     access_right: accessRight,
     keywords: Array.from(kwSet),
     language: ZENODO_LANG_ISO639_3[lang] || "eng",
+    version: String(collectionForm?.version || "1.0.0").trim(),
     notes: [
-      copyrightCreditLine
-        ? `${isDe ? "Namensnennung / Copyright" : "Attribution / Copyright"} (${mappedLic.name}): ${copyrightCreditLine}.`
+      cleanCredit
+        ? `${isDe ? "Namensnennung / Copyright" : "Attribution / Copyright"} (${mappedLic.name}): ${cleanCredit}.`
         : "",
+      fundingNote,
       `Documented with HERMES${hermesVersion ? ` v${String(hermesVersion).replace(/^v/i, "")}` : ""} (CARARE 2.0.6 XML, 5-dimension Digital Authenticity Profile, RFC 8493 BagIt).`,
     ]
       .filter(Boolean)
@@ -449,6 +614,27 @@ export function buildZenodoMetadataPayload({
   }
   if (relatedIdentifiers.length > 0) {
     metadata.related_identifiers = relatedIdentifiers;
+  }
+  if (plainReferences.length > 0) {
+    metadata.references = plainReferences;
+  }
+  if (locations.length > 0) {
+    metadata.locations = locations;
+  }
+  if (dates.length > 0) {
+    metadata.dates = dates;
+  }
+  if (methodParts.length > 0) {
+    metadata.method = methodParts.join("\n");
+  }
+  const publisherName = String(
+    digitalItems[0]?.["publicationStatement.publisher"] ||
+      collectionForm?.["recordInformation.source"] ||
+      collectionForm?.source ||
+      "",
+  ).trim();
+  if (publisherName) {
+    metadata.imprint_publisher = publisherName;
   }
   const cleanCommunity = String(communitySlug || "").trim();
   if (cleanCommunity) {

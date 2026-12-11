@@ -2670,17 +2670,120 @@
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    class="btn btn-sm btn-primary"
-                    @click.prevent="openDrawer('references')"
-                  >
-                    {{
-                      currentLocale === "de"
-                        ? getLabel("references", "references") + " " + t("add")
-                        : t("add") + " " + getLabel("references", "references")
-                    }}
-                  </button>
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline btn-secondary"
+                      @click.prevent="showBibtexImporter = !showBibtexImporter"
+                    >
+                      📚 {{ currentLocale === "de" ? "BibTeX importieren" : "Import BibTeX" }}
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-primary"
+                      @click.prevent="openDrawer('references')"
+                    >
+                      {{
+                        currentLocale === "de"
+                          ? getLabel("references", "references") + " " + t("add")
+                          : t("add") + " " + getLabel("references", "references")
+                      }}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Inline BibTeX Reference Importer -->
+                <div
+                  v-if="showBibtexImporter"
+                  class="mb-3 p-3 rounded-xl border border-secondary/30 bg-base-200/60 space-y-2"
+                >
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-semibold">
+                      📚
+                      {{
+                        currentLocale === "de"
+                          ? "BibTeX-Einträge einfügen oder .bib-Datei laden (Zotero, JabRef, Google Scholar, Zenodo)"
+                          : "Paste BibTeX entries or load a .bib file (Zotero, JabRef, Google Scholar, Zenodo)"
+                      }}
+                    </span>
+                    <div class="flex items-center gap-2">
+                      <label class="btn btn-xs btn-outline cursor-pointer">
+                        📂 {{ currentLocale === "de" ? ".bib-Datei wählen" : "Load .bib file" }}
+                        <input
+                          type="file"
+                          accept=".bib,.bibtex,.txt"
+                          class="hidden"
+                          @change="onBibtexFileSelected"
+                        />
+                      </label>
+                      <select
+                        v-model="bibtexRelationType"
+                        class="select select-bordered select-xs"
+                        :title="currentLocale === 'de' ? 'Standard-Beziehungstyp' : 'Default relation type'"
+                      >
+                        <option value="References">References</option>
+                        <option value="IsSupplementTo">IsSupplementTo</option>
+                        <option value="IsReferencedBy">IsReferencedBy</option>
+                      </select>
+                    </div>
+                  </div>
+                  <textarea
+                    v-model="bibtexRawInput"
+                    rows="5"
+                    class="textarea textarea-bordered w-full font-mono text-xs"
+                    placeholder="@article{Pathe2026, author={Pathé, Philippe and Lang, Matthias and Feist, Sabine}, title={...}, journal={VDVmagazin}, year={2026}, doi={10.14627/vdvmagazin-2026-5-3}}"
+                  ></textarea>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs text-base-content/70">
+                      <template v-if="bibtexParsedPreview.length > 0">
+                        ✅
+                        {{
+                          currentLocale === "de"
+                            ? `${bibtexParsedPreview.length} BibTeX-Eintrag/Einträge erkannt`
+                            : `${bibtexParsedPreview.length} BibTeX entry/entries detected`
+                        }}
+                      </template>
+                      <template v-else-if="bibtexRawInput.trim()">
+                        ⚠️
+                        {{
+                          currentLocale === "de"
+                            ? "Kein gültiger BibTeX-Eintrag (@article{...}, @book{...}) erkannt."
+                            : "No valid BibTeX entry (@article{...}, @book{...}) detected."
+                        }}
+                      </template>
+                      <template v-else>
+                        {{
+                          currentLocale === "de"
+                            ? "Unterstützt @article, @book, @incollection, @inproceedings, DOI, ISBN & LaTeX-Umlaute."
+                            : "Supports @article, @book, @incollection, @inproceedings, DOI, ISBN & LaTeX accents."
+                        }}
+                      </template>
+                    </span>
+                    <div class="flex gap-2">
+                      <button
+                        type="button"
+                        class="btn btn-xs btn-ghost"
+                        @click.prevent="
+                          showBibtexImporter = false;
+                          bibtexRawInput = '';
+                        "
+                      >
+                        {{ currentLocale === "de" ? "Abbrechen" : "Cancel" }}
+                      </button>
+                      <button
+                        type="button"
+                        class="btn btn-xs btn-secondary"
+                        :disabled="bibtexParsedPreview.length === 0"
+                        @click.prevent="importParsedBibtexReferences"
+                      >
+                        {{
+                          currentLocale === "de"
+                            ? `${bibtexParsedPreview.length} übernehmen`
+                            : `Import ${bibtexParsedPreview.length}`
+                        }}
+                      </button>
+                    </div>
+                  </div>
                 </div>
 
                 <div class="overflow-x-auto">
@@ -5880,6 +5983,7 @@ import PlaceAutocomplete from "../components/PlaceAutocomplete.vue";
 import SpatialMapPicker from "../components/SpatialMapPicker.vue";
 
 import LanguageBadgePicker from "../components/LanguageBadgePicker.vue";
+import { parseBibtexToHermesReferences } from "../utils/bibtexParser.js";
 
 import {
   savedOrganizations,
@@ -5914,6 +6018,60 @@ import {
 } from "../utils/sharedState.js";
 
 const currentLocale = inject("currentLocale", ref("en"));
+
+// ── BibTeX Reference Importer ──
+const showBibtexImporter = ref(false);
+const bibtexRawInput = ref("");
+const bibtexRelationType = ref("References");
+const bibtexParsedPreview = computed(() =>
+  parseBibtexToHermesReferences(bibtexRawInput.value),
+);
+
+const onBibtexFileSelected = async (event) => {
+  const file = event?.target?.files?.[0];
+  if (!file) return;
+  try {
+    bibtexRawInput.value = await file.text();
+  } catch (err) {
+    console.error("Failed to read .bib file:", err);
+  } finally {
+    if (event?.target) event.target.value = "";
+  }
+};
+
+const importParsedBibtexReferences = () => {
+  const parsed = bibtexParsedPreview.value;
+  if (!parsed.length) return;
+  if (!Array.isArray(form["references"])) {
+    form["references"] = [];
+  }
+  const existingKeys = new Set(
+    form["references"].map((r) =>
+      String(r?.["appellation.id"] || r?.["appellation.name"] || "")
+        .trim()
+        .toLowerCase(),
+    ),
+  );
+  for (const entry of parsed) {
+    const dedupKey = String(entry["appellation.id"] || entry["appellation.name"] || "")
+      .trim()
+      .toLowerCase();
+    if (dedupKey && existingKeys.has(dedupKey)) continue;
+    existingKeys.add(dedupKey);
+    const refObj = {
+      "appellation.name": entry["appellation.name"],
+      "appellation.id": entry["appellation.id"],
+      link: entry.link,
+      relationType: bibtexRelationType.value || "References",
+    };
+    form["references"].push(refObj);
+    if (typeof recordRecentReference === "function") {
+      recordRecentReference(refObj);
+    }
+  }
+  bibtexRawInput.value = "";
+  showBibtexImporter.value = false;
+};
 
 const fieldLabels = {
   recordInformation: {

@@ -3163,6 +3163,193 @@
           </table>
         </div>
 
+        <h3 class="sec-subhead">
+          <span>🏛️</span>
+          <span class="lang-de">Praxisbeispiel &amp; JSON-Vorlage: Synagoge von Ostia Antica (HERMES → BonnData)</span>
+          <span class="lang-en">Worked Example &amp; JSON Template: Synagogue of Ostia Antica (HERMES → BonnData)</span>
+        </h3>
+
+        <p>
+          <span class="lang-de">
+            Die folgende Tabelle zeigt das konkrete Mapping am Beispiel der <strong>Synagoge von Ostia Antica</strong> (Metadatensprache <code>en</code> für die BonnData-Collection <code>3D</code>). Die komplette, direkt nutzbare Dataverse-Native-API-Vorlage liegt im Repository unter <code>samples/bonndata_ostia_synagogue_template.json</code> (englische Vollreferenz: <code>wiki/BonnData-Mapping-Ostia-Synagogue.md</code>).
+          </span>
+          <span class="lang-en">
+            The table below illustrates the concrete mapping using the <strong>Synagogue of Ostia Antica</strong> 3D documentation project (metadata language <code>en</code> for the BonnData <code>3D</code> collection). The complete, ready-to-use Dataverse Native API JSON template is stored in the repository at <code>samples/bonndata_ostia_synagogue_template.json</code> (full English reference: <code>wiki/BonnData-Mapping-Ostia-Synagogue.md</code>).
+          </span>
+        </p>
+
+        <div class="table-wrap">
+          <table class="doc-table" style="table-layout:fixed;width:100%;">
+            <colgroup>
+              <col style="width:22%;" />
+              <col style="width:28%;" />
+              <col style="width:50%;" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th><span class="lang-de">BonnData-Feld</span><span class="lang-en">BonnData Field</span></th>
+                <th><span class="lang-de">HERMES-Eingabe (Ostia)</span><span class="lang-en">HERMES Input (Ostia)</span></th>
+                <th><span class="lang-de">Ergebnis im BonnData-JSON</span><span class="lang-en">Mapped Dataverse JSON Output</span></th>
+              </tr>
+            </thead>
+            <tbody style="overflow-wrap:anywhere;">
+              <tr>
+                <td><code>metadataLanguage</code> &amp; <code>license</code></td>
+                <td><code>en</code> · <code>CC BY-NC-SA 4.0</code></td>
+                <td><code>metadataLanguage: "en"</code>; <code>datasetVersion.license: CC BY-NC-SA 4.0</code></td>
+              </tr>
+              <tr>
+                <td><code>title</code> &amp; <code>alternativeTitle</code></td>
+                <td><code>3D Documentation of the Synagogue of Ostia Antica</code> (`@en`) · <code>Synagogue of Ostia Antica</code></td>
+                <td><code>title</code> = primary English title; <code>alternativeTitle</code> = <code>["Synagogue of Ostia Antica"]</code> (DE/IT variants strictly excluded on <code>en</code> export)</td>
+              </tr>
+              <tr>
+                <td><code>author</code> vs. <code>contributor</code></td>
+                <td>Matthias Lang, Philippe Pathé &amp; Sabine Feist (<em>Surveyor / Author</em>) · Sabine Feist &amp; Jan Rüggemeier (<em>Project Leader</em>)</td>
+                <td><code>author</code>: <code>Lang, Matthias</code> (ORCID <code>0000-0003-3047-2722</code>), <code>Pathé, Philippe</code> (ORCID <code>0009-0007-2582-964X</code>), <code>Feist, Sabine</code> (ORCID <code>0000-0002-7968-1501</code>) · <code>contributor</code>: <code>Feist, Sabine</code> &amp; <code>Rüggemeier, Jan</code> (<code>Project Leader</code>)</td>
+              </tr>
+              <tr>
+                <td><code>datasetContact</code> &amp; <code>depositor</code></td>
+                <td>Matthias Lang (`matthias.lang@uni-bonn.de`, BCDH)</td>
+                <td>Populates <code>datasetContact</code> (name, affiliation, email) + <code>depositor: "Lang, Matthias"</code></td>
+              </tr>
+              <tr>
+                <td><code>subjectRefinement</code></td>
+                <td>DFG 2024: <code>111-04</code></td>
+                <td><code>Classical, Roman, Christian and Islamic Archaeology [111-04]</code> (<code>dfgfo2024</code>, <code>https://w3id.org/dfgfo/2024/111-04</code>)</td>
+              </tr>
+              <tr>
+                <td><code>keyword</code> &amp; <code>topicClassification</code></td>
+                <td><code>Brick</code>, <code>Synagogue</code>, <code>laser scanning</code> (HECTOR URIs)</td>
+                <td>Controlled <code>keyword</code> (<code>Brick</code> → HECTOR URI) &amp; <code>topicClassification</code> (<code>Synagogue</code>, <code>laser scanning</code> → HECTOR URIs)</td>
+              </tr>
+              <tr>
+                <td><code>publication</code> &amp; <code>otherReferences</code></td>
+                <td>Pathé – Lang – Feist 2026 (DOI) · Floriani Squarciapino 1961</td>
+                <td><code>publication</code>: <code>IsSupplementTo</code>, DOI <code>10.14627/vdvmagazin-2026-5-3</code> · <code>otherReferences</code>: <code>Floriani Squarciapino 1961, BdA 46, 326–337</code></td>
+              </tr>
+              <tr>
+                <td><code>software</code> &amp; <code>grantNumber</code></td>
+                <td>FARO SCENE 2023 · Agisoft Metashape 2.1 · DFG 441958489</td>
+                <td><code>software</code>: split into name + version · <code>grantNumber</code>: <code>DFG – NFDI4Objects</code> / <code>441958489</code></td>
+              </tr>
+              <tr>
+                <td><code>geospatial</code> &amp; <code>CRS</code></td>
+                <td><code>IT</code>, Lazio, Ostia Antica · <code>41.7519° N, 12.2886° E</code> · <code>EPSG:32633</code></td>
+                <td><code>country: "Italy"</code>, <code>state: "Lazio"</code>, <code>city: "Ostia Antica"</code>, WGS84 BBox + <code>CoordinateReferenceSystem</code> (<code>EPSG</code> / <code>32633</code>)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">✨</div>
+          <div class="callout-body">
+            <h4>
+              <span class="lang-de">Dataverse-sichere HTML-Formatierung für <code>dsDescription</code> (Vorschau der Vorlage)</span>
+              <span class="lang-en">Dataverse-Safe HTML Formatting for <code>dsDescription</code> (Template Preview)</span>
+            </h4>
+            <p>
+              <span class="lang-de">Dataverse unterstützt in <code>dsDescriptionValue</code> die HTML-Tags der Jsoup <code>Safelist.basic()</code> (<code>&lt;p&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;code&gt;</code>). HERMES erzeugt daraus automatisch einen sauber gegliederten Beschreibungsblock — so wird die Vorlage der Synagoge von Ostia Antica in BonnData dargestellt:</span>
+              <span class="lang-en">Dataverse renders <code>dsDescriptionValue</code> using Jsoup's <code>Safelist.basic()</code> tags (<code>&lt;p&gt;</code>, <code>&lt;br&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code>, <code>&lt;code&gt;</code>). HERMES automatically emits a single structured HTML block — rendered preview of the Ostia Antica Synagogue template in BonnData:</span>
+            </p>
+            <div style="background:var(--bg-card,#ffffff);border:1px solid var(--border,#e2e8f0);border-radius:10px;padding:14px 16px;margin-top:10px;font-size:0.92rem;line-height:1.55;">
+              <p style="margin:0 0 8px 0;"><b>Overview</b><br />High-resolution terrestrial laser scanning (TLS) and photogrammetric 3D documentation of the ancient Synagogue of Ostia Antica (Lazio, Italy), authored in CARARE 2.0.6 with HERMES and archived as an RFC 8493 Multi-Package BagIt dataset.</p>
+              <p style="margin:0 0 8px 0;"><b>Synagogue of Ostia Antica</b><br />Late antique Roman synagogue complex located outside the Porta Marina of Ostia Antica, featuring brick-faced opus vittatum and opus latericium masonry, a main prayer hall with aedicula (Torah shrine), triclinium, and adjacent service rooms.</p>
+              <p style="margin:0 0 8px 0;"><b>Documentation &amp; Paradata</b><br />Complete paradata and the 5-dimension Digital Authenticity Profile (DAP) are provided in the accompanying CARARE 2.0.6 XML / RFC 8493 BagIt documentation package.</p>
+              <p style="margin:0 0 4px 0;"><b>Dataset Structure (RFC 8493 Multi-Package BagIt, 5 packages + root README.txt)</b></p>
+              <ul style="margin:0 0 8px 18px;padding:0;">
+                <li><code>README.txt</code> — Dataset overview &amp; package inventory</li>
+                <li><code>01_3D_Models/</code> — High-resolution master mesh &amp; textured derivative 3D models</li>
+                <li><code>02_TLS_Pointcloud/</code> — Georeferenced terrestrial laser scanning point clouds (E57)</li>
+                <li><code>03_Photogrammetry_Images/</code> — Calibrated photogrammetry image set</li>
+                <li><code>04_Geodetic_Survey/</code> — Control points, total station survey &amp; georeferencing log</li>
+                <li><code>05_Documentation/</code> — Central RFC 8493 BagIt package with CARARE 2.0.6 XML, SHA-256/SHA-512 manifests &amp; PDF report</li>
+              </ul>
+              <p style="margin:0;"><b>Mandatory Attribution &amp; Copyright Notice (CC BY-NC-SA 4.0)</b><br /><i>© Bonn Center for Digital Humanities (BCDH), University of Bonn / Parco Archeologico di Ostia Antica. Licensed under CC BY-NC-SA 4.0.</i></p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sec-subhead">
+          <span>🌐</span>
+          <span class="lang-de">Feld-für-Feld-Mapping: CARARE 2.0.6 → Zenodo / InvenioRDM (Beispiel Synagoge von Ostia Antica)</span>
+          <span class="lang-en">Field-by-Field Mapping: CARARE 2.0.6 → Zenodo / InvenioRDM (Ostia Antica Synagogue Example)</span>
+        </h3>
+
+        <p>
+          <span class="lang-de">
+            Das optionale <strong>Zenodo-Plugin</strong> (<code>src/utils/zenodoExporter.js</code>) überträgt alle zentralen CARARE-2.0.6- und 5-Dimensionen-DAP-Metadaten inklusive <strong>vorab reservierter DOI</strong>, <strong>Bucket-Streaming bis 50 GB</strong>, automatischer <strong>MD5-Verifikation</strong> und <strong>BibTeX-importierter Literaturangaben</strong> direkt in die Zenodo Deposition API v1 / InvenioRDM (englische Vollreferenz: <code>wiki/Zenodo-Mapping-Ostia-Synagogue.md</code>):
+          </span>
+          <span class="lang-en">
+            The optional <strong>Zenodo Plugin</strong> (<code>src/utils/zenodoExporter.js</code>) maps all core CARARE 2.0.6 and 5-dimension DAP metadata — including <strong>pre-reserved DOIs</strong>, <strong>direct Bucket streaming up to 50 GB</strong>, automatic <strong>MD5 verification</strong>, and <strong>BibTeX-imported references</strong> — directly to Zenodo Deposition API v1 / InvenioRDM (full English reference: <code>wiki/Zenodo-Mapping-Ostia-Synagogue.md</code>):
+          </span>
+        </p>
+
+        <div class="table-wrap">
+          <table class="doc-table" style="table-layout:fixed;width:100%;">
+            <colgroup>
+              <col style="width:23%;" />
+              <col style="width:29%;" />
+              <col style="width:48%;" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th><span class="lang-de">Zenodo / InvenioRDM Feld</span><span class="lang-en">Zenodo / InvenioRDM Field</span></th>
+                <th><span class="lang-de">HERMES / CARARE Quelle</span><span class="lang-en">HERMES / CARARE Source</span></th>
+                <th><span class="lang-de">Mapping-Regel &amp; Beispiel (Ostia)</span><span class="lang-en">Mapping Rule &amp; Example (Ostia)</span></th>
+              </tr>
+            </thead>
+            <tbody style="overflow-wrap:anywhere;">
+              <tr>
+                <td><code>title</code>, <code>upload_type</code> &amp; <code>prereserve_doi</code></td>
+                <td><code>collectionInformation.title</code> (in <code>metadataLanguage</code>)</td>
+                <td><code>upload_type: "dataset"</code>; reserviert vor dem Datei-Upload eine DOI (z.&nbsp;B. <code>10.5281/zenodo.&lt;id&gt;</code>) für <code>README.txt</code> &amp; CARARE XML.</td>
+              </tr>
+              <tr>
+                <td><code>creators</code></td>
+                <td><code>activity.actors</code> (operative Rollen: Vermessung, Verarbeitung, Autor)</td>
+                <td>Automatisch als <code>Nachname, Vorname</code> (<code>Lang, Matthias</code>, <code>Pathé, Philippe</code>, <code>Feist, Sabine</code>) inkl. <code>orcid</code> &amp; <code>affiliation</code> — Zenodo trennt sauber in <code>family_name</code> + <code>given_name</code>.</td>
+              </tr>
+              <tr>
+                <td><code>contributors</code></td>
+                <td>Leitungsrollen + institutionelle Kontakte</td>
+                <td><code>Feist, Sabine</code> &amp; <code>Rüggemeier, Jan</code> (<code>ProjectLeader</code>) + <code>Parco Archeologico di Ostia Antica</code> (<code>HostingInstitution</code>, uninvertiert).</td>
+              </tr>
+              <tr>
+                <td><code>description</code></td>
+                <td><code>collection.statement</code> + <code>heritageAsset.description</code> + BagIt-Liste + Credit-Line</td>
+                <td>Ein sauberer HTML-Block (<code>&lt;p&gt;</code>, <code>&lt;b&gt;</code>, <code>&lt;i&gt;</code>, <code>&lt;ul&gt;&lt;li&gt;&lt;code&gt;</code>) strikt in der gewählten Sprache.</td>
+              </tr>
+              <tr>
+                <td><code>method</code> *(InvenioRDM Methods)*</td>
+                <td><code>activity.methods</code>, <code>consistsOf</code> (Hardware, Software), <code>paradata</code> (DAP-1..5)</td>
+                <td>HTML-formatierter Methodik-Block: TLS &amp; Photogrammetrie, <code>Faro Focus S350</code>, <code>Nikon Z8</code>, <code>FARO SCENE 2023</code>, <code>Agisoft Metashape 2.1</code> + 5-Dimensionen-DAP.</td>
+              </tr>
+              <tr>
+                <td><code>related_identifiers</code> &amp; <code>references</code></td>
+                <td><code>heritageAsset.references</code> *(manuell oder via <strong>📚 BibTeX-Importer</strong>)*</td>
+                <td>Referenzen mit DOI/URL gehen <strong>sowohl</strong> strukturiert in <code>related_identifiers</code> (<code>isSupplementTo</code>, <code>10.14627/vdvmagazin-2026-5-3</code>) <strong>als auch</strong> zusammen mit Freitext-Literatur (<code>Floriani Squarciapino 1961</code>) in <code>references</code>.</td>
+              </tr>
+              <tr>
+                <td><code>locations</code></td>
+                <td><code>heritageAsset.spatial</code> (WGS 84)</td>
+                <td>GeoJSON-Punkt (<code>[12.2886, 41.7519]</code>), Ortsname (<code>Synagogue of Ostia Antica, Ostia Antica, Lazio, Italy</code>) &amp; Beschreibung.</td>
+              </tr>
+              <tr>
+                <td><code>dates</code>, <code>version</code>, <code>language</code> &amp; <code>imprint_publisher</code></td>
+                <td><code>activity.startDate/endDate</code>, <code>version</code>, <code>metadataLanguage</code>, <code>source</code></td>
+                <td><code>2023-09-10/2023-09-15</code> (<code>Collected</code>), <code>version: "1.0.0"</code>, ISO-639-3 (<code>eng</code> / <code>deu</code>), Publisher (<code>BCDH, University of Bonn</code>).</td>
+              </tr>
+              <tr>
+                <td><code>keywords</code>, <code>license</code> &amp; <code>notes</code></td>
+                <td>Schlagwörter, Materialien, Epochen, Methoden, Lizenz, DFG-Förderung</td>
+                <td>Deduplizierte Keywords (<code>Brick</code>, <code>Late Antiquity</code>, <code>CARARE 2.0.6</code> …), SPDX-Lizenz (<code>cc-by-nc-sa-4.0</code>), Attribution &amp; DFG-Förderhinweis (<code>441958489</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="callout callout-tip">
           <div class="callout-icon">📁</div>
           <div class="callout-body">

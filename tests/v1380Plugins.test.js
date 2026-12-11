@@ -137,14 +137,14 @@ describe("HERMES v1.38.0 Modular Repository Plugin Architecture (Dataverse/BonnD
     expect(metadata.description).toContain("su concessione del Parco archeologico di Ostia antica");
     expect(metadata.creators).toEqual([
       {
-        name: "Matthias Lang",
+        name: "Lang, Matthias",
         affiliation: "BCDH, University of Bonn",
         orcid: "0000-0003-3047-2722",
       },
     ]);
     expect(
       metadata.contributors.some(
-        (c) => c.name === "Jan Rüggemeier" && c.type === "ProjectLeader",
+        (c) => c.name === "Rüggemeier, Jan" && c.type === "ProjectLeader",
       ),
     ).toBe(true);
     expect(

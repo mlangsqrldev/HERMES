@@ -35,6 +35,10 @@ Because all transformation logic is cleanly isolated in `src/utils/bonndataExpor
 
 ### Field-by-Field Mapping: CARARE 2.0.6 → BonnData / Dataverse
 
+> **Worked Examples & Ready-to-Use Templates (Synagogue of Ostia Antica):**
+> - **BonnData / Dataverse:** [`BonnData-Mapping-Ostia-Synagogue.md`](BonnData-Mapping-Ostia-Synagogue.md) + Dataverse Native API JSON template [`samples/bonndata_ostia_synagogue_template.json`](../samples/bonndata_ostia_synagogue_template.json)
+> - **Zenodo (InvenioRDM):** [`Zenodo-Mapping-Ostia-Synagogue.md`](Zenodo-Mapping-Ostia-Synagogue.md) (live-verified against Zenodo Deposition API v1 / InvenioRDM)
+
 | BonnData / Dataverse Field | CARARE 2.0.6 Source in HERMES | Mapping Rule & Normalization |
 | :--- | :--- | :--- |
 | `metadataLanguage` | Selection in **BonnData Export Modal** (checked against target collection) | Top-level Dataverse API field (e.g., `"en"` for `3D`, `"en"` or `"de-DE"` for `bcdh`). |

@@ -1,0 +1,589 @@
+{
+  "metadataLanguage": "en",
+  "datasetVersion": {
+    "license": {
+      "name": "CC BY-NC-SA 4.0",
+      "uri": "http://creativecommons.org/licenses/by-nc-sa/4.0"
+    },
+    "metadataBlocks": {
+      "citation": {
+        "displayName": "Citation Metadata",
+        "fields": [
+          {
+            "typeName": "title",
+            "typeClass": "primitive",
+            "multiple": false,
+            "value": "3D Documentation of the Synagogue of Ostia Antica"
+          },
+          {
+            "typeName": "alternativeTitle",
+            "typeClass": "primitive",
+            "multiple": true,
+            "value": [
+              "Synagogue of Ostia Antica"
+            ]
+          },
+          {
+            "typeName": "otherId",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "otherIdAgency": {
+                  "typeName": "otherIdAgency",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "HERMES / CARARE"
+                },
+                "otherIdValue": {
+                  "typeName": "otherIdValue",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Ostia_Synagogue"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "author",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "authorName": {
+                  "typeName": "authorName",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Lang, Matthias"
+                },
+                "authorAffiliation": {
+                  "typeName": "authorAffiliation",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Bonn Center for Digital Humanities (BCDH), University of Bonn"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "typeClass": "controlledVocabulary",
+                  "multiple": false,
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "0000-0003-3047-2722"
+                }
+              },
+              {
+                "authorName": {
+                  "typeName": "authorName",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Pathé, Philippe"
+                },
+                "authorAffiliation": {
+                  "typeName": "authorAffiliation",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Bonn Center for Digital Humanities (BCDH), University of Bonn"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "typeClass": "controlledVocabulary",
+                  "multiple": false,
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "0009-0007-2582-964X"
+                }
+              },
+              {
+                "authorName": {
+                  "typeName": "authorName",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Feist, Sabine"
+                },
+                "authorAffiliation": {
+                  "typeName": "authorAffiliation",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Department of Christian Archaeology, University of Bonn"
+                },
+                "authorIdentifierScheme": {
+                  "typeName": "authorIdentifierScheme",
+                  "typeClass": "controlledVocabulary",
+                  "multiple": false,
+                  "value": "ORCID"
+                },
+                "authorIdentifier": {
+                  "typeName": "authorIdentifier",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "0000-0002-7968-1501"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "datasetContact",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "datasetContactName": {
+                  "typeName": "datasetContactName",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Lang, Matthias"
+                },
+                "datasetContactAffiliation": {
+                  "typeName": "datasetContactAffiliation",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Bonn Center for Digital Humanities (BCDH), University of Bonn"
+                },
+                "datasetContactEmail": {
+                  "typeName": "datasetContactEmail",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "matthias.lang@uni-bonn.de"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "dsDescription",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "dsDescriptionValue": {
+                  "typeName": "dsDescriptionValue",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "<p><b>Overview</b><br>High-resolution terrestrial laser scanning (TLS) and photogrammetric 3D documentation of the ancient Synagogue of Ostia Antica (Lazio, Italy), authored in CARARE 2.0.6 with HERMES and archived as an RFC 8493 Multi-Package BagIt dataset.</p>\n<p><b>Synagogue of Ostia Antica</b><br>Late antique Roman synagogue complex located outside the Porta Marina of Ostia Antica, featuring brick-faced opus vittatum and opus latericium masonry, a main prayer hall with aedicula (Torah shrine), triclinium, and adjacent service rooms.</p>\n<p><b>Documentation &amp; Paradata</b><br>Complete paradata and the 5-dimension Digital Authenticity Profile (DAP) are provided in the accompanying CARARE 2.0.6 XML / RFC 8493 BagIt documentation package.</p>\n<p><b>Dataset Structure (RFC 8493 Multi-Package BagIt, 5 packages + root README.txt)</b></p><ul><li><code>README.txt</code> — Dataset overview &amp; package inventory</li><li><code>01_3D_Models/</code> — High-resolution master mesh &amp; textured derivative 3D models</li><li><code>02_TLS_Pointcloud/</code> — Georeferenced terrestrial laser scanning point clouds (E57)</li><li><code>03_Photogrammetry_Images/</code> — Calibrated photogrammetry image set</li><li><code>04_Geodetic_Survey/</code> — Control points, total station survey &amp; georeferencing log</li><li><code>05_Documentation/</code> — Central RFC 8493 BagIt package with CARARE 2.0.6 XML, SHA-256/SHA-512 manifests &amp; PDF report</li></ul>\n<p><b>Mandatory Attribution &amp; Copyright Notice (CC BY-NC-SA 4.0)</b><br><i>© Bonn Center for Digital Humanities (BCDH), University of Bonn / Parco Archeologico di Ostia Antica. Licensed under CC BY-NC-SA 4.0.</i></p>"
+                },
+                "dsDescriptionDate": {
+                  "typeName": "dsDescriptionDate",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "2026-11-26"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "subject",
+            "typeClass": "controlledVocabulary",
+            "multiple": true,
+            "value": [
+              "Arts and Humanities"
+            ]
+          },
+          {
+            "typeName": "subjectRefinement",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "subjectRefinementValue": {
+                  "typeName": "subjectRefinementValue",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Classical, Roman, Christian and Islamic Archaeology [111-04]"
+                },
+                "subjectRefinementVocab": {
+                  "typeName": "subjectRefinementVocab",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "dfgfo2024"
+                },
+                "subjectRefinementVocabURI": {
+                  "typeName": "subjectRefinementVocabURI",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "https://w3id.org/dfgfo/2024/111-04"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "keyword",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "keywordValue": {
+                  "typeName": "keywordValue",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Brick"
+                },
+                "keywordVocabulary": {
+                  "typeName": "keywordVocabulary",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "HECTOR"
+                },
+                "keywordVocabularyURI": {
+                  "typeName": "keywordVocabularyURI",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_ae24045d"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "freeKeyword",
+            "typeClass": "primitive",
+            "multiple": true,
+            "value": [
+              "Ostia Antica",
+              "3D Laser Scanning",
+              "Photogrammetry"
+            ]
+          },
+          {
+            "typeName": "topicClassification",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "topicClassValue": {
+                  "typeName": "topicClassValue",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Synagogue"
+                },
+                "topicClassVocab": {
+                  "typeName": "topicClassVocab",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "HECTOR"
+                },
+                "topicClassVocabURI": {
+                  "typeName": "topicClassVocabURI",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_c7b9525e"
+                }
+              },
+              {
+                "topicClassValue": {
+                  "typeName": "topicClassValue",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "laser scanning"
+                },
+                "topicClassVocab": {
+                  "typeName": "topicClassVocab",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "HECTOR"
+                },
+                "topicClassVocabURI": {
+                  "typeName": "topicClassVocabURI",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "http://vocabs.bcdh.uni-bonn.de/hector_3d_documentation/concept_0f86e6c8"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "publication",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "publicationCitation": {
+                  "typeName": "publicationCitation",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Pathé – Lang – Feist 2026"
+                },
+                "publicationRelationType": {
+                  "typeName": "publicationRelationType",
+                  "typeClass": "controlledVocabulary",
+                  "multiple": false,
+                  "value": "IsSupplementTo"
+                },
+                "publicationIDType": {
+                  "typeName": "publicationIDType",
+                  "typeClass": "controlledVocabulary",
+                  "multiple": false,
+                  "value": "doi"
+                },
+                "publicationIDNumber": {
+                  "typeName": "publicationIDNumber",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "10.14627/vdvmagazin-2026-5-3"
+                },
+                "publicationURL": {
+                  "typeName": "publicationURL",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "https://doi.org/10.14627/vdvmagazin-2026-5-3"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "otherReferences",
+            "typeClass": "primitive",
+            "multiple": true,
+            "value": [
+              "Floriani Squarciapino 1961, BdA 46, 326–337"
+            ]
+          },
+          {
+            "typeName": "language",
+            "typeClass": "controlledVocabulary",
+            "multiple": true,
+            "value": [
+              "English"
+            ]
+          },
+          {
+            "typeName": "producer",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "producerName": {
+                  "typeName": "producerName",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Bonn Center for Digital Humanities (BCDH), University of Bonn"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "contributor",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "contributorType": {
+                  "typeName": "contributorType",
+                  "typeClass": "controlledVocabulary",
+                  "multiple": false,
+                  "value": "Project Leader"
+                },
+                "contributorName": {
+                  "typeName": "contributorName",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Feist, Sabine"
+                }
+              },
+              {
+                "contributorType": {
+                  "typeName": "contributorType",
+                  "typeClass": "controlledVocabulary",
+                  "multiple": false,
+                  "value": "Project Leader"
+                },
+                "contributorName": {
+                  "typeName": "contributorName",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Rüggemeier, Jan"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "grantNumber",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "grantNumberAgency": {
+                  "typeName": "grantNumberAgency",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "DFG – NFDI4Objects"
+                },
+                "grantNumberValue": {
+                  "typeName": "grantNumberValue",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "441958489"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "depositor",
+            "typeClass": "primitive",
+            "multiple": false,
+            "value": "Lang, Matthias"
+          },
+          {
+            "typeName": "dateOfDeposit",
+            "typeClass": "primitive",
+            "multiple": false,
+            "value": "2026-11-26"
+          },
+          {
+            "typeName": "kindOfData",
+            "typeClass": "primitive",
+            "multiple": true,
+            "value": [
+              "3D Model"
+            ]
+          },
+          {
+            "typeName": "software",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "softwareName": {
+                  "typeName": "softwareName",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "FARO SCENE"
+                },
+                "softwareVersion": {
+                  "typeName": "softwareVersion",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "2023"
+                }
+              },
+              {
+                "softwareName": {
+                  "typeName": "softwareName",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Agisoft Metashape"
+                },
+                "softwareVersion": {
+                  "typeName": "softwareVersion",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "2.1"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "series",
+            "typeClass": "compound",
+            "multiple": false,
+            "value": {
+              "seriesName": {
+                "typeName": "seriesName",
+                "typeClass": "primitive",
+                "multiple": false,
+                "value": "3D Documentation of the Synagogue of Ostia Antica"
+              },
+              "seriesInformation": {
+                "typeName": "seriesInformation",
+                "typeClass": "primitive",
+                "multiple": false,
+                "value": "Ostia_Synagogue_2023"
+              }
+            }
+          }
+        ]
+      },
+      "geospatial": {
+        "displayName": "Geospatial Metadata",
+        "fields": [
+          {
+            "typeName": "geographicCoverage",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "country": {
+                  "typeName": "country",
+                  "typeClass": "controlledVocabulary",
+                  "multiple": false,
+                  "value": "Italy"
+                },
+                "state": {
+                  "typeName": "state",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Lazio"
+                },
+                "city": {
+                  "typeName": "city",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "Ostia Antica"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "geographicBoundingBox",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "westLongitude": {
+                  "typeName": "westLongitude",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "12.2886"
+                },
+                "eastLongitude": {
+                  "typeName": "eastLongitude",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "12.2886"
+                },
+                "northLatitude": {
+                  "typeName": "northLatitude",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "41.7519"
+                },
+                "southLatitude": {
+                  "typeName": "southLatitude",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "41.7519"
+                }
+              }
+            ]
+          },
+          {
+            "typeName": "CoordinateReferenceSystem",
+            "typeClass": "compound",
+            "multiple": true,
+            "value": [
+              {
+                "CoordinateReferenceSystemCodeSpace": {
+                  "typeName": "CoordinateReferenceSystemCodeSpace",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "EPSG"
+                },
+                "CoordinateReferenceSystemCode": {
+                  "typeName": "CoordinateReferenceSystemCode",
+                  "typeClass": "primitive",
+                  "multiple": false,
+                  "value": "32633"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
