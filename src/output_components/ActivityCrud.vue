@@ -2917,8 +2917,8 @@
                           "
                         />
                         <a
-                          href="https://vocabs.bcdh.uni-bonn.de/hector_3d_documentation/"
-                          @click.prevent="openExternalUrl('https://vocabs.bcdh.uni-bonn.de/hector_3d_documentation/')"
+                          href="https://vocabs.bcdh.uni-bonn.de/hector/de/"
+                          @click.prevent="openExternalUrl('https://vocabs.bcdh.uni-bonn.de/hector/de/')"
                           class="text-xs link link-hover text-primary opacity-80 hover:opacity-100"
                         >
                           HECTOR ↗

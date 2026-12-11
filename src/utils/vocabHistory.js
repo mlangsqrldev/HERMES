@@ -100,7 +100,7 @@ const defaultSeeds = {
       facet: "Behälter",
     },
     {
-      label: "Steleon",
+      label: "Stele",
       uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_8f9c358b",
       facet: "Architekturtyp",
     },
@@ -194,7 +194,7 @@ const defaultSeeds = {
       source: "HECTOR",
     },
     {
-      label: "Steleon",
+      label: "Stele",
       uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_8f9c358b",
       source: "HECTOR",
     },

@@ -733,6 +733,7 @@
 
 <script setup>
 import { computed, reactive, ref } from "vue";
+import { HECTOR_FACETS, buildHectorSearchUrl } from "../utils/hectorFacets.js";
 import PersonPickerModal from "./PersonPickerModal.vue";
 import OrganizationPickerModal from "./OrganizationPickerModal.vue";
 import { addOrUpdatePerson } from "../utils/sharedState.js";
@@ -864,10 +865,10 @@ const onRoleVocabSearch = (rawQuery, target = "multi") => {
     try {
       const [h3dRes, hhaRes, gndRes] = await Promise.allSettled([
         fetch(
-          `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_3d_documentation/search?query=${encodeURIComponent(q)}*&lang=${lang}&maxhits=5`,
+          buildHectorSearchUrl(q, lang, { parent: HECTOR_FACETS.TECH_DOC, maxhits: 5 }),
         ).then((r) => (r.ok ? r.json() : null)),
         fetch(
-          `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_heritage_assets/search?query=${encodeURIComponent(q)}*&lang=${lang}&maxhits=5`,
+          buildHectorSearchUrl(q, lang, { parent: HECTOR_FACETS.AGENTS, maxhits: 5 }),
         ).then((r) => (r.ok ? r.json() : null)),
         fetch(
           `https://lobid.org/gnd/search?q=${encodeURIComponent(q)}&filter=type:ProfessionOrOccupation&format=json&size=6`,
@@ -1277,7 +1278,7 @@ const runHistSearch = async () => {
     const lang = props.currentLocale === "de" ? "de" : "en";
     tasks.push(
       fetch(
-        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_heritage_assets/search?query=${encodeURIComponent(q)}*&lang=${lang}`,
+        buildHectorSearchUrl(q, lang, { parent: HECTOR_FACETS.AGENTS }),
       )
         .then((r) => (r.ok ? r.json() : null))
         .then((data) => {

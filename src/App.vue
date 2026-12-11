@@ -7966,6 +7966,11 @@ const liveCarareXml = computed(() => {
   return rawLiveCarareXml.value || "";
 });
 
+const heritageAssetsCount = computed(() => {
+  const items = getChildComp(heritageRef)?.items;
+  return Array.isArray(items) ? items.length : 0;
+});
+
 const exportSingleCarareXmlsZip = async () => {
   isExporting.value = true;
   exportStatus.value = null;

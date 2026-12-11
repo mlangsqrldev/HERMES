@@ -138,7 +138,7 @@
             currentLocale === "de" ? "1 Klick zum Hinzufügen" : "1 Click to add"
           }}</span>
           <a
-            href="https://vocabs.bcdh.uni-bonn.de/hector/de/page/architecture_and_urbanism"
+            href="https://vocabs.bcdh.uni-bonn.de/hector/de/"
             target="_blank"
             rel="noopener"
             class="text-xs link link-hover text-primary flex items-center gap-1 opacity-80 hover:opacity-100"
@@ -195,6 +195,7 @@
 
 <script setup>
 import { ref, computed } from "vue";
+import { buildHectorSearchUrl } from "../utils/hectorFacets.js";
 import {
   getRecentVocabList,
   recordRecentVocabTerm,
@@ -353,57 +354,40 @@ const onSearchInput = () => {
       isSearching.value = true;
       const lang = props.currentLocale === "de" ? "de" : "en";
 
-      const [resAssets, res3d, resEpochs] = await Promise.allSettled([
-        fetch(
-          `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_heritage_assets/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
-        ),
-        fetch(
-          `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_3d_documentation/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
-        ),
-        fetch(
-          `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_epochs/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
-        ),
-      ]);
+      const resAll = await fetch(buildHectorSearchUrl(query, lang));
 
       const found = [...localMatches];
       const seen = new Set(
         localMatches.map((m) => (m.prefLabel || "").toLowerCase()),
       );
 
-      const processResults = (res, label) => {
-        if (res.status === "fulfilled" && res.value.ok) {
-          return res.value
-            .json()
-            .then((data) => {
-              if (data && Array.isArray(data.results)) {
-                data.results.forEach((r) => {
-                  const pLabel = r.prefLabel || r.altLabel || "";
-                  const uri = String(r.uri || "");
-                  if (
-                    pLabel &&
-                    uri &&
-                    !/hector\.bcdh\.uni-bonn\.de/i.test(uri) &&
-                    !seen.has(pLabel.toLowerCase())
-                  ) {
-                    seen.add(pLabel.toLowerCase());
-                    found.push({
-                      prefLabel: pLabel,
-                      uri,
-                      vocabLabel: label,
-                    });
-                  }
-                });
-              }
-            })
-            .catch(() => {});
+      if (resAll.ok) {
+        const data = await resAll.json().catch(() => null);
+        if (data && Array.isArray(data.results)) {
+          data.results.forEach((r) => {
+            const pLabel = r.prefLabel || r.altLabel || "";
+            const uri = String(r.uri || "");
+            if (
+              pLabel &&
+              uri &&
+              !/hector\.bcdh\.uni-bonn\.de/i.test(uri) &&
+              !seen.has(pLabel.toLowerCase())
+            ) {
+              seen.add(pLabel.toLowerCase());
+              const vocabLabel = uri.includes("hector_3d_documentation")
+                ? "HECTOR 3D"
+                : uri.includes("hector_epochs")
+                  ? "HECTOR Epochen"
+                  : "HECTOR";
+              found.push({
+                prefLabel: pLabel,
+                uri,
+                vocabLabel,
+              });
+            }
+          });
         }
-      };
-
-      await Promise.all([
-        processResults(resAssets, "HECTOR Kulturgut"),
-        processResults(res3d, "HECTOR 3D"),
-        processResults(resEpochs, "HECTOR Epochen"),
-      ]);
+      }
 
       suggestions.value = found.slice(0, 15);
     } catch (e) {

@@ -46,13 +46,18 @@ export function cleanLatex(raw) {
 }
 
 function formatAuthors(rawAuthor) {
-  const clean = cleanLatex(rawAuthor);
-  if (!clean) return "";
-  const authors = clean
+  const raw = String(rawAuthor || "").trim();
+  if (!raw) return "";
+  const authors = raw
     .split(/\s+and\s+/i)
     .map((a) => {
-      const t = a.trim();
-      if (!t) return "";
+      const trimmed = a.trim();
+      if (!trimmed) return "";
+      // Atomic braced name (e.g. "{Lang-Auinger Claudia}" or "{BCDH}") -> preserve without inverting
+      if (trimmed.startsWith("{") && trimmed.endsWith("}") && !trimmed.slice(1, -1).includes("}")) {
+        return cleanLatex(trimmed);
+      }
+      const t = cleanLatex(trimmed);
       if (t.includes(",")) {
         const [family, given] = t.split(",").map((p) => p.trim());
         const initials = (given || "")
@@ -127,7 +132,7 @@ function parseBibtexFields(body) {
       val = body.slice(valStart, i).trim();
     }
 
-    fields[key] = cleanLatex(val);
+    fields[key] = key === "author" || key === "editor" ? val.trim() : cleanLatex(val);
   }
   return fields;
 }
@@ -163,7 +168,8 @@ export function parseBibtexToHermesReferences(bibtexText) {
 
     const f = parseBibtexFields(body);
     const authors = formatAuthors(f.author || f.editor || "");
-    const year = f.year || (f.date ? f.date.slice(0, 4) : "");
+    const yearMatch = String(f.year || f.date || "").match(/\b(1[5-9]\d{2}|20\d{2})\b/);
+    const year = yearMatch ? yearMatch[1] : String(f.year || "").trim();
     const title = f.title || "";
     const venue = f.journal || f.journaltitle || f.booktitle || "";
     const volIssue = [f.volume, f.number ? `(${f.number})` : ""].filter(Boolean).join("");

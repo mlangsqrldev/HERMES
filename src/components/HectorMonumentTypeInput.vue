@@ -30,7 +30,7 @@
           }}
         </span>
         <a
-          href="https://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/de/"
+          href="https://vocabs.bcdh.uni-bonn.de/hector/de/"
           target="_blank"
           rel="noopener"
           class="text-xs link link-hover text-primary flex items-center gap-1 opacity-80 hover:opacity-100"
@@ -187,6 +187,7 @@
 
 <script setup>
 import { ref, computed } from "vue";
+import { HECTOR_FACETS, buildHectorSearchUrl } from "../utils/hectorFacets.js";
 import {
   getRecentVocabList,
   recordRecentVocabTerm,
@@ -339,7 +340,7 @@ const onSearchInput = () => {
       const lang = props.currentLocale === "de" ? "de" : "en";
 
       const resAssets = await fetch(
-        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_heritage_assets/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
+        buildHectorSearchUrl(query, lang, { parent: HECTOR_FACETS.OBJECT_TYPES }),
       );
 
       const found = [];

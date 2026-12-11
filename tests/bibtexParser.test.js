@@ -44,4 +44,27 @@ describe("HERMES BibTeX Reference Importer (bibtexParser.js)", () => {
     expect(refs[1]["appellation.id"]).toBe("Squarciapino1961");
     expect(refs[1].link).toBe("");
   });
+
+  it("handles Citavi German DD.MM.YYYY dates and atomic braced author names cleanly", () => {
+    const citaviBib = `
+@misc{Lang.1.4.2026,
+ author = {Lang, Matthias and {Salcedo Paparoni}, Valentina},
+ date = {1.4.2026},
+ title = {We have already digitized them},
+ address = {Wien},
+ doi = {10.5281/zenodo.21786047}
+}
+
+@book{LangAuingerClaudia.2019,
+ author = {{Lang-Auinger Claudia} and Karl, Stephan},
+ year = {2019},
+ title = {Corpus Vasorum Antiquorum},
+ doi = {10.1553/0x003a9c94}
+}
+`;
+    const refs = parseBibtexToHermesReferences(citaviBib);
+    expect(refs).toHaveLength(2);
+    expect(refs[0]["appellation.name"]).toContain("Lang, M. – Salcedo Paparoni, V. (2026):");
+    expect(refs[1]["appellation.name"]).toContain("Lang-Auinger Claudia – Karl, S. (2019):");
+  });
 });

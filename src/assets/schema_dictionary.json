@@ -737,7 +737,7 @@
       "nameDE": "Epochenname",
       "documentationEN": "the name given to the period in history when something occurred. The element may be repeated using the XML:lang attribute if the element value is available in alternate languages. A preferred/alternate attribute may be used to indicate which value is preferred.",
       "documentationDE": "der Name der Epoche in der Geschichte, in der etwas passiert ist. Das Element kann unter Verwendung des XML:lang-Attributs wiederholt werden.",
-      "vocab": "https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_epochs/narrower?uri=http://vocabs.bcdh.uni-bonn.de/hector_epochs/c_4a572b1e"
+      "vocab": "https://vocabs.bcdh.uni-bonn.de/rest/v1/hector/narrower?uri=http://vocabs.bcdh.uni-bonn.de/hector_epochs/c_4a572b1e"
     },
     {
       "fieldPath": "coverage.temporal.displayDate",
@@ -3322,7 +3322,7 @@
       "placeholderDE": "z.B. Spätklassische Periode",
       "placeholderEN": "e.g. Late Classical period",
       "status": "optional",
-      "vocab": "https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_epochs/narrower?uri=http://vocabs.bcdh.uni-bonn.de/hector_epochs/c_4a572b1e"
+      "vocab": "https://vocabs.bcdh.uni-bonn.de/rest/v1/hector/narrower?uri=http://vocabs.bcdh.uni-bonn.de/hector_epochs/c_4a572b1e"
     },
     {
       "fieldPath": "characters.temporal.displayDate",

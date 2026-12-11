@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import tooltipsData from "../src/assets/tooltips_translations.json";
 import { getTooltipText } from "../src/utils/tooltips.js";
 import { IPTC_AI_TERMS, CURATED_HECTOR_3D_TERMS } from "../src/utils/hector3dVocab.js";
+import { HECTOR_SKOSMOS_API, HECTOR_FACETS, buildHectorSearchUrl } from "../src/utils/hectorFacets.js";
 import { buildBonnDataJson } from "../src/utils/bonndataExporter.js";
 
 describe("Central Tooltips Dictionary", () => {
@@ -34,6 +35,29 @@ describe("HECTOR 3D & IPTC AI Vocabulary", () => {
       expect(item.iptcUri).toMatch(/^http:\/\/cv\.iptc\.org\/newscodes\/digitalsourcetype\//);
     }
     expect(CURATED_HECTOR_3D_TERMS.length).toBeGreaterThanOrEqual(15);
+  });
+
+  it("exposes all 9 HECTOR v2.0 facets and builds valid Skosmos search URLs", () => {
+    expect(HECTOR_SKOSMOS_API).toBe("https://vocabs.bcdh.uni-bonn.de/rest/v1/hector");
+    expect(HECTOR_FACETS.OBJECT_TYPES).toContain("concept_aeb4b812");
+    expect(HECTOR_FACETS.TECHNIQUES_STYLES_WARES).toContain("facet_techniques_styles_wares");
+    expect(HECTOR_FACETS.MATERIALS).toContain("concept_b2501d30");
+    expect(HECTOR_FACETS.AGENTS).toContain("facet_agents");
+    expect(HECTOR_FACETS.ICONOGRAPHY).toContain("facet_iconography");
+    expect(HECTOR_FACETS.CULTURES).toContain("concept_7e6fc993");
+    expect(HECTOR_FACETS.MEASUREMENTS).toContain("concept_3e5ba4d9");
+    expect(HECTOR_FACETS.EPOCHS).toContain("c_4a572b1e");
+    expect(HECTOR_FACETS.TECH_DOC).toContain("concept_f680c28a");
+
+    const facetUrl = buildHectorSearchUrl("Marmor", "de", { parent: HECTOR_FACETS.MATERIALS, maxhits: 15 });
+    expect(facetUrl).toContain("rest/v1/hector/search?");
+    expect(facetUrl).toContain("query=Marmor*");
+    expect(facetUrl).toContain("lang=de");
+    expect(facetUrl).toContain("maxhits=15");
+    expect(facetUrl).toContain(encodeURIComponent(HECTOR_FACETS.MATERIALS));
+
+    const globalUrl = buildHectorSearchUrl("Stele", "en");
+    expect(globalUrl).not.toContain("parent=");
   });
 });
 

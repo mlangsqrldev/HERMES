@@ -1901,6 +1901,7 @@
 <script setup>
 import { getTooltipText } from "../utils/tooltips.js";
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
+import { HECTOR_FACETS, buildHectorSearchUrl } from "../utils/hectorFacets.js";
 import {
   recentOpticalSensors,
   recordRecentOpticalSensor,
@@ -2106,7 +2107,7 @@ const onCameraInput = () => {
     try {
       const lang = props.currentLocale === "de" ? "de" : "en";
       const res = await fetch(
-        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_3d_documentation/search?query=${encodeURIComponent(q)}*&lang=${lang}`,
+        buildHectorSearchUrl(q, lang, { parent: HECTOR_FACETS.CAMERA }),
       );
       if (res.ok) {
         const data = await res.json();
@@ -2198,7 +2199,7 @@ const onSlsInput = () => {
     try {
       const lang = props.currentLocale === "de" ? "de" : "en";
       const res = await fetch(
-        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_3d_documentation/search?query=${encodeURIComponent(q)}*&lang=${lang}`,
+        buildHectorSearchUrl(q, lang, { parent: HECTOR_FACETS.SLS_SCANNER }),
       );
       if (res.ok) {
         const data = await res.json();
@@ -2276,7 +2277,7 @@ const onTlsInput = () => {
     try {
       const lang = props.currentLocale === "de" ? "de" : "en";
       const res = await fetch(
-        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_3d_documentation/search?query=${encodeURIComponent(q)}*&lang=${lang}`,
+        buildHectorSearchUrl(q, lang, { parent: HECTOR_FACETS.TLS_SCANNER }),
       );
       if (res.ok) {
         const data = await res.json();
@@ -2511,7 +2512,7 @@ const onFormatSearchInput = () => {
     try {
       const lang = props.currentLocale === "de" ? "de" : "en";
       const res = await fetch(
-        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_3d_documentation/search?query=${encodeURIComponent(q)}*&lang=${lang}`,
+        buildHectorSearchUrl(q, lang, { parent: HECTOR_FACETS.FILE_FORMAT }),
       );
       if (res.ok) {
         const data = await res.json();
@@ -2968,7 +2969,7 @@ const onSoftwareInput = () => {
     try {
       const lang = props.currentLocale === "de" ? "de" : "en";
       const res = await fetch(
-        `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_3d_documentation/search?query=${encodeURIComponent(q)}*&lang=${lang}`,
+        buildHectorSearchUrl(q, lang, { parent: HECTOR_FACETS.TECH_DOC }),
       );
       if (res.ok) {
         const data = await res.json();

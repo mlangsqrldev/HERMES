@@ -2797,7 +2797,7 @@
                               : "Bibliographic Reference"
                           }}
                         </th>
-                        <th>DOI</th>
+                        <th>DOI / ISBN / ID</th>
                         <th class="w-24">{{ t("actions") }}</th>
                       </tr>
                     </thead>
@@ -5571,13 +5571,13 @@
 
                 <div class="form-control w-full">
                   <label class="label">
-                    <span class="label-text font-bold">DOI</span>
+                    <span class="label-text font-bold">DOI / ISBN / ID</span>
                   </label>
                   <input
                     type="text"
                     v-model="drawerForm['appellation.id']"
                     class="input input-bordered w-full font-mono text-sm"
-                    placeholder="e.g. 10.11588/diglit.3456 or https://doi.org/..."
+                    placeholder="e.g. 10.11588/diglit.3456, ISBN:978-3-... or https://doi.org/..."
                   />
                 </div>
               </div>

@@ -239,7 +239,7 @@ const props = defineProps({
     required: true,
   },
   description: {
-    type: String,
+    type: [String, Array],
     default: "",
   },
   currentLocale: {

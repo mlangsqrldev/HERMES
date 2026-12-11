@@ -67,7 +67,7 @@
         v-if="providerMode === 'hector'"
         class="text-[10px] text-base-content/50 font-mono hidden sm:inline"
       >
-        vocabs.bcdh.uni-bonn.de/hector_epochs
+        vocabs.bcdh.uni-bonn.de/hector
       </span>
       <span
         v-else-if="providerMode === 'periodo'"
@@ -372,6 +372,7 @@ let livePeriodoPromise = null;
 
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
+import { HECTOR_FACETS, buildHectorSearchUrl } from "../utils/hectorFacets.js";
 
 const props = defineProps({
   currentLocale: {
@@ -1347,7 +1348,7 @@ const onSearchInput = () => {
         const lang = props.currentLocale === "de" ? "de" : "en";
         tasks.push(
           fetch(
-            `https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_epochs/search?query=${encodeURIComponent(query)}*&lang=${lang}`,
+            buildHectorSearchUrl(query, lang, { parent: HECTOR_FACETS.EPOCHS }),
           )
             .then((res) => (res.ok ? res.json() : null))
             .then((data) => {

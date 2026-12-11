@@ -227,7 +227,7 @@ export const HECTOR_VOCABULARY_INDEX = {
   stele: {
     uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_8f9c358b",
     namespace: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/",
-    label: "Steleon",
+    label: "Stele",
   },
   synagoge: {
     uri: "http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_afff848b",

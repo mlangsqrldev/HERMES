@@ -1,7 +1,7 @@
 import { ref } from "vue";
+import { HECTOR_FACETS, buildHectorSearchUrl } from "./hectorFacets.js";
 
 const HECTOR_3D_BASE = "http://vocabs.bcdh.uni-bonn.de/hector_3d_documentation/";
-const SKOSMOS_3D_API = "https://vocabs.bcdh.uni-bonn.de/rest/v1/hector_3d_documentation";
 
 export const IPTC_AI_TERMS = [
   {
@@ -151,7 +151,7 @@ export async function searchHector3dVocabulary(query, lang = "de") {
       return cachedRemoteTerms.value[cacheKey];
     }
     const res = await fetch(
-      `${SKOSMOS_3D_API}/search?query=${encodeURIComponent(q)}*&lang=${lang}&maxhits=20`,
+      buildHectorSearchUrl(q, lang, { parent: HECTOR_FACETS.TECH_DOC, maxhits: 20 }),
     );
     if (res.ok) {
       const data = await res.json();
