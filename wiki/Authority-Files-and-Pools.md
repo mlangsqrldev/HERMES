@@ -8,7 +8,7 @@ HERMES integrates live cultural-heritage authority services with resilient offli
 
 | Domain | Service / Vocabulary | Component / Utility | Offline Fallback |
 | :--- | :--- | :--- | :--- |
-| **Monument Types, Materials, Keywords, 3D Methods** | HECTOR SKOSMOS (BCDH / NFDI4Objects) & Getty AAT | `HectorMonumentTypeInput.vue`, `HectorMaterialInput.vue`, `HectorKeywordInput.vue`, `SkosmosAutocomplete.vue`, `src/utils/hector3dVocab.js`, `src/utils/termResolver.js` | Bundled curated bilingual dictionaries |
+| **Monument Types, Materials, Keywords, Agents, 3D Methods** | Unified HECTOR v2.2 SKOSMOS (`hector`, 9+1 facets) & Getty AAT | `src/utils/hectorFacets.js`, `HectorMonumentTypeInput.vue`, `HectorMaterialInput.vue`, `HectorKeywordInput.vue`, `PersonAssignmentList.vue`, `DigitalResource3DMetadata.vue`, `src/utils/hector3dVocab.js`, `src/utils/termResolver.js` | Bundled curated bilingual dictionaries |
 | **Organizations & Institutions** | GND (lobid.org) | `InstitutionAutocomplete.vue`, `OrganizationPickerModal.vue` | Local Organization Pool |
 | **Persons & Historical Creators** | GND (lobid.org) & ORCID | `PersonPickerModal.vue`, `PersonAssignmentList.vue` | Local Person Pool |
 | **Epochs & Dating** | HECTOR Epochs & PeriodO | `PeriodoAutocomplete.vue` | Curated regional/historical epochs (incl. Egyptian, Classical, Medieval, etc.) |
@@ -40,7 +40,7 @@ If you would like to use **HECTOR** / **HECTOR 3D Documentation** for your own c
 
 ### Adapting HERMES to Your Own SKOS / Skosmos Vocabularies
 Institutions can point HERMES to their own Skosmos servers (e.g., **iDAI.vocab**, **DANTE**, **Getty AAT**, or domain-specific SKOS endpoints):
-1. **Skosmos REST endpoints:** `SkosmosAutocomplete.vue`, `HectorMonumentTypeInput.vue`, `HectorMaterialInput.vue`, and `HectorKeywordInput.vue` consume standard Skosmos REST endpoints (`/rest/v1/<vocab>/search`, `topConcepts`).
+1. **Skosmos REST endpoints & Facet Registry:** `src/utils/hectorFacets.js` (`HECTOR_SKOSMOS_API`, `HECTOR_FACETS`, `buildHectorSearchUrl()`) targets the unified `hector` vocabulary (`https://vocabs.bcdh.uni-bonn.de/rest/v1/hector/search`) and scopes each HERMES field via `parent=` to its exact top-level facet (separating *Epochs* with iDAI.chronontology timespans from the *Chronological Grid*). `SkosmosAutocomplete.vue`, `HectorMonumentTypeInput.vue`, `HectorMaterialInput.vue`, and `HectorKeywordInput.vue` consume standard Skosmos REST endpoints.
 2. **Offline / 3D dictionaries:** Update or extend `src/utils/hector3dVocab.js` and `src/utils/termResolver.js` for domain-specific offline terms.
 3. **Repository exporter recognition:** Add your vocabulary URI prefix to `inferVocabName()` in `src/utils/bonndataExporter.js` so repository exports label your authority automatically.
 

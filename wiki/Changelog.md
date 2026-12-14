@@ -4,6 +4,20 @@ Consolidated release history for **HERMES (Heritage Metadata Entry System)**.
 
 ---
 
+## `v1.38.0` (2026-12-14) — Unified HECTOR v2.2 Facets, BibTeX Importer, Zenodo Mapping & Sequential Template Reset
+- **Unified HECTOR v2.0–v2.2 Integration (`src/utils/hectorFacets.js`)**:
+  - Migrated all vocabulary inputs (`HectorMonumentTypeInput`, `HectorMaterialInput`, `HectorKeywordInput`, `PeriodoAutocomplete`, `PersonAssignmentList`, `DigitalResource3DMetadata`, `ActivityCrud`, `hector3dVocab.js`) to the unified `hector` Skosmos endpoint (`https://vocabs.bcdh.uni-bonn.de/rest/v1/hector/search`) with `parent=` facet scoping.
+  - Aligned with HECTOR v2.2: LVR Rhineland catch-all branches (`Geologie`, `Werkzeug und Gerät`, `Siedlung und Architektur`) cleaned up, `Chronologisches Raster` separated from `Epoche`, and 144 epochs enriched with iDAI.chronontology timespans.
+- **Sequential Template Reset (`src/utils/templateHydration.js`)**:
+  - Fixed stale-state bleed when loading multiple templates sequentially: `applyTemplate` now runs a full `resetForm(true)` and clears `isEditing`/`editIndex`, 3D metadata refs (`DigitalResource3DMetadata.vue`), and DAP dimension texts (`ActivityParadata.vue`) before hydrating the next template.
+- **BibTeX Importer & Zenodo InvenioRDM Export**:
+  - Added `.bib` BibTeX importer (`src/utils/bibtexParser.js`) in Heritage Asset references (supporting Citavi `DD.MM.YYYY` dates and braced author names) and expanded `DOI` column/label to `DOI / ISBN / ID`.
+  - Upgraded `src/utils/zenodoExporter.js` with 19 live-verified InvenioRDM metadata fields, `Family, Given` creator formatting, dual `related_identifiers` + `references`, and documented mappings (`wiki/Zenodo-Mapping-Ostia-Synagogue.md`, `wiki/BonnData-Mapping-Ostia-Synagogue.md`).
+- **QA & Console Fixes**:
+  - Fixed `Steleon` → `Stele` typo (`termResolver.js`, `vocabHistory.js`), added missing `heritageAssetsCount` computed in `App.vue`, and widened `ActivityParadata.vue` `description` prop to `[String, Array]`.
+
+---
+
 ## `v0.1.37` (2026-11-30) — Optional BonnData Extension Template, Security & Triple-Agent Audit Polish
 - **Optional Repository Extension (`BonnData / Dataverse`)**:
   - Made the BonnData / Dataverse integration opt-in (`apiCredentials.bonnDataExportEnabled: false` by default, toggleable under **🔑 APIs**), keeping the export sidebar clean and repository-agnostic for external users.
