@@ -3248,14 +3248,33 @@ const loadFromForm = () => {
   lastGeneratedFormatDetails.value = "";
 };
 
+let isHydratingFromForm = false;
+
 watch(
   () =>
     props.form &&
-    `${props.form["recordInformation.id"] || ""}|${props.form["appellation.id"] || ""}`,
-  (newVal) => {
-    loadFromForm();
-    if (newVal && newVal !== "|") {
-      syncStructuredFormFields();
+    [
+      props.form["recordInformation.id"] || "",
+      props.form["appellation.id"] || "",
+      JSON.stringify(props.form["accuracy"] || null),
+      JSON.stringify(props.form["resolution"] || null),
+      JSON.stringify(props.form["softwareList"] || []),
+      JSON.stringify(props.form["extentList"] || []),
+      String(props.formatDetails || ""),
+    ].join("|"),
+  () => {
+    if (isHydratingFromForm) return;
+    isHydratingFromForm = true;
+    try {
+      loadFromForm();
+      const hasId =
+        Boolean(props.form?.["recordInformation.id"]) ||
+        Boolean(props.form?.["appellation.id"]);
+      if (hasId) {
+        syncStructuredFormFields();
+      }
+    } finally {
+      isHydratingFromForm = false;
     }
   },
 );

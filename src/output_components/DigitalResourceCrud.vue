@@ -6048,7 +6048,7 @@ const remove = (index) => {
   }
 };
 
-const resetForm = () => {
+const resetForm = (force = false) => {
   const defLang = defaultMetadataLanguage.value || "de";
   Object.keys(form).forEach((key) => {
     if (Array.isArray(form[key])) {

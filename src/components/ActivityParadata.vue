@@ -471,10 +471,12 @@ const syncToConsistsOf = () => {
 };
 
 const initFromConsistsOf = () => {
-  if (isSyncing || !props.form || !Array.isArray(props.form["consistsOf"])) {
+  if (isSyncing || !props.form) {
     return;
   }
-  const list = props.form["consistsOf"];
+  const list = Array.isArray(props.form["consistsOf"])
+    ? props.form["consistsOf"]
+    : [];
 
   DAP_DIMENSIONS.forEach((dim) => {
     const matches = list.filter((item) => {

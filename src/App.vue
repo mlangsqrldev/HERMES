@@ -1512,6 +1512,7 @@ import defaultTemplates from "./assets/default_templates.json";
 
 import { parseCarareXml } from "./utils/carareXmlParser.js";
 import { buildBonnDataJson } from "./utils/bonndataExporter.js";
+import { hydrateFormFromTemplate } from "./utils/templateHydration.js";
 import { parseExternalHermesConfig } from "./utils/repositoryPlugins.js";
 
 import {
@@ -2186,54 +2187,7 @@ const applyTemplate = (stepId, templateData) => {
   const targetComp = getChildComp(targetRef);
 
   if (targetComp?.form) {
-    const cleanData = JSON.parse(JSON.stringify(templateData));
-
-    // Strip obsolete global fields so loading templates never reverts the form to old state
-
-    delete cleanData["recordInformation.country"];
-
-    delete cleanData["recordInformation.country#lang"];
-
-    delete cleanData["recordInformation.country#authority"];
-
-    delete cleanData["recordInformation.language"];
-
-    delete cleanData["recordInformation.language#lang"];
-
-    delete cleanData["recordInformation.metadataRights"];
-
-    delete cleanData["recordInformation.metadataRights#lang"];
-
-    delete cleanData["coverage.spatial.locationSet.geopoliticalArea"];
-
-    delete cleanData["coverage.spatial.locationSet.geopoliticalArea#lang"];
-
-    delete cleanData["spatial.locationSet.geopoliticalArea"];
-
-    delete cleanData["spatial.locationSet.geopoliticalArea#lang"];
-
-    if (stepId === "digitalResource") {
-      delete cleanData["language"];
-
-      delete cleanData["language#lang"];
-    }
-
-    if (
-      stepId === "collectionInformation" &&
-      Array.isArray(cleanData["contacts"])
-    ) {
-      cleanData["contacts"] = cleanData["contacts"].map((c) => ({
-        name: c.name || "",
-
-        role: c.role || "",
-
-        organization: c.organization || "",
-
-        email: c.email || "",
-      }));
-    }
-
-    Object.assign(targetComp.form, cleanData);
+    hydrateFormFromTemplate(targetComp, templateData, stepId);
   }
 
   templateModal.value?.close();
