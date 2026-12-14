@@ -858,3 +858,60 @@ export function countFormRelations(form, kind) {
   }
   return total;
 }
+
+const RELATION_TARGET_MAP = {
+  heritageAsset: {
+    hasRepresentation: "drIds",
+    wasDigitizedBy: "actIds",
+    hasPart: "haIds",
+    isPartOf: "haIds",
+    isReplicaOf: "haIds",
+    isSuccessorOf: "haIds",
+  },
+  digitalResource: {
+    isRepresentationOf: "haIds",
+    isDerivativeOf: "drIds",
+    hasDerivative: "drIds",
+    createdDerivative: "drIds",
+    hasPart: "drIds",
+    isPartOf: "drIds",
+    nextInSequence: "drIds",
+    isPreviousInSequence: "drIds",
+  },
+  activity: {
+    wasPresentAt: "haIds",
+    hasCreated: "drIds",
+    hasPart: "actIds",
+    isPartOf: "actIds",
+  },
+};
+
+const isExternalUri = (val) => {
+  const s = String(val || "").trim().toLowerCase();
+  return s.startsWith("http://") || s.startsWith("https://") || s.startsWith("doi:");
+};
+
+/**
+ * Removes orphaned internal relation IDs (e.g. leftover wasPresentAt / hasPart
+ * from deleted records or imported campaign templates) that do not exist in
+ * the current project's HeritageAsset / DigitalResource / Activity ID sets.
+ */
+export function pruneOrphanedRelationsForRecord(
+  record,
+  entityType,
+  idSets = {},
+) {
+  if (!record || typeof record !== "object") return record;
+  const fieldMap = RELATION_TARGET_MAP[entityType];
+  if (!fieldMap) return record;
+
+  for (const [field, setKey] of Object.entries(fieldMap)) {
+    if (!(field in record)) continue;
+    const validSet = idSets[setKey];
+    if (!(validSet instanceof Set)) continue;
+    const vals = getLinkValues(record, field);
+    const filtered = vals.filter((id) => isExternalUri(id) || validSet.has(id));
+    record[field] = filtered;
+  }
+  return record;
+}

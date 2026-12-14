@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   getRecordId,
+  pruneOrphanedRelationsForRecord,
   getRecordTitle,
   toggleAssetResourceLink,
   toggleMasterDerivativeLink,
@@ -161,5 +162,33 @@ describe("relationsHelper (Graphical Relations Editor & Auto-Match)", () => {
     expect(col.hasPart).toBeUndefined();
     expect(col.wasDigitizedBy).toBeUndefined();
     expect(countFormRelations(col, "collection")).toBe(2);
+  });
+
+  it("prunes orphaned wasPresentAt / hasPart / hasCreated IDs not present in the current project", () => {
+    const idSets = {
+      haIds: new Set(["obj-ha:1897437", "obj-ha:779317", "obj-ha:756601"]),
+      drIds: new Set(),
+      actIds: new Set(["obj-ac:4352764"]),
+    };
+    const act = {
+      "recordInformation.id": "obj-ac:4352764",
+      wasPresentAt: [
+        "obj-ha:1897437",
+        "obj-ha:779317",
+        "obj-ha:756601",
+        "obj-ha:1898642",
+        "obj-ha:779867",
+      ],
+      hasPart: ["obj-ac:4352764", "obj-ac:4352772"],
+      hasCreated: ["obj-dr:999999"],
+    };
+    pruneOrphanedRelationsForRecord(act, "activity", idSets);
+    expect(act.wasPresentAt).toEqual([
+      "obj-ha:1897437",
+      "obj-ha:779317",
+      "obj-ha:756601",
+    ]);
+    expect(act.hasPart).toEqual(["obj-ac:4352764"]);
+    expect(act.hasCreated).toEqual([]);
   });
 });

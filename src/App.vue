@@ -99,7 +99,7 @@
             </h1>
             <span
               class="badge badge-xs badge-outline border-base-300 text-base-content/65 font-mono font-semibold"
-              >v1.38.0 · 2026-12-09</span
+              >v1.38.0 · 2026-12-14</span
             >
           </div>
           <p class="text-[11px] text-base-content/70 font-medium truncate">
@@ -1505,6 +1505,7 @@ import RelationsGraphEditor from "./components/RelationsGraphEditor.vue";
 import {
   analyzeRelationsHealth,
   getRecordId,
+  pruneOrphanedRelationsForRecord,
 } from "./utils/relationsHelper.js";
 import { buildDigitalResourceDoiPlan } from "./utils/bagitMultiPackage.js";
 
@@ -2157,6 +2158,13 @@ const addTemplate = async (stepId) => {
 
   if (currentForm) {
     const dataToSave = JSON.parse(JSON.stringify(currentForm));
+    if (stepId !== "collectionInformation") {
+      for (const relKey of RELATION_SYNC_KEYS) {
+        if (relKey !== "dcRelation") {
+          delete dataToSave[relKey];
+        }
+      }
+    }
 
     if (!templates.value[stepId]) templates.value[stepId] = [];
 
@@ -7288,6 +7296,12 @@ const buildXmlString = (
       });
   };
 
+  const projectRelationIds = {
+    haIds: new Set((heritageAssets || []).map(getRecordId).filter(Boolean)),
+    drIds: new Set((digitalResources || []).map(getRecordId).filter(Boolean)),
+    actIds: new Set((activities || []).map(getRecordId).filter(Boolean)),
+  };
+
   const enrichHeritageAssetRecord = (haRecord) => {
     const rec = { ...haRecord };
 
@@ -7334,7 +7348,11 @@ const buildXmlString = (
       rec["wasDigitizedBy"] = [actId];
     }
 
-    return rec;
+    return pruneOrphanedRelationsForRecord(
+      rec,
+      "heritageAsset",
+      projectRelationIds,
+    );
   };
 
   // Enrich DigitalResource: map accuracy, resolution, softwareList & extentList into repeated <extent> and <note> elements!
@@ -7460,7 +7478,11 @@ const buildXmlString = (
 
     delete rec["assessmentsList"];
 
-    return rec;
+    return pruneOrphanedRelationsForRecord(
+      rec,
+      "digitalResource",
+      projectRelationIds,
+    );
   };
 
   // Enrich Activity: map DAP into repeated <consistsOf> and repeated <assessments> elements
@@ -7619,7 +7641,11 @@ const buildXmlString = (
 
     delete rec["assessmentsList"];
 
-    return rec;
+    return pruneOrphanedRelationsForRecord(
+      rec,
+      "activity",
+      projectRelationIds,
+    );
   };
 
   if (heritageAssets.length > 0) {
