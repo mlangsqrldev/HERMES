@@ -6231,29 +6231,44 @@ const getActivityValidationStatus = (item) => {
         : "Missing Activity Type",
     );
 
-  // Mandatory validation for DAP 5 Dimensions
+  // Mandatory validation for DAP 5 Dimensions (relaxed for parent/campaign activities that have hasPart children)
+  const isParentCampaign =
+    Array.isArray(item["hasPart"]) && item["hasPart"].length > 0;
+  const extractCoText = (val) => {
+    if (Array.isArray(val)) {
+      return val
+        .map((v) => (v && typeof v === "object" ? v._value || "" : String(v || "")))
+        .filter(Boolean)
+        .join("; ");
+    }
+    if (val && typeof val === "object") return String(val._value || "");
+    return String(val || "");
+  };
   const consistsOfList = Array.isArray(item["consistsOf"])
     ? item["consistsOf"]
     : [];
   const missingDapDims = [];
-  for (let d = 1; d <= 5; d++) {
-    const found = consistsOfList.some((co) => {
-      if (!co) return false;
-      const m = String(co.methods || "");
-      const p = String(co.hadSpecificPurpose || "");
-      const uid = String(co["methods#termUID"] || "");
-      const t = String(co.techniques || "");
-      const matchesDim =
-        co.dapId === "DAP-" + d ||
-        uid.endsWith("/DAP-" + d) ||
-        p.includes("Dimension " + d + " von 5") ||
-        p.includes("DAP-" + d) ||
-        m.includes("DAP-" + d);
-      const hasContent = m.trim().length > 0 || t.trim().length > 0;
-      return matchesDim && hasContent;
-    });
-    if (!found) {
-      missingDapDims.push("DAP-" + d);
+  if (!isParentCampaign) {
+    for (let d = 1; d <= 5; d++) {
+      const found = consistsOfList.some((co) => {
+        if (!co) return false;
+        const m = extractCoText(co.methods);
+        const p = extractCoText(co.hadSpecificPurpose);
+        const uid = String(co["methods#termUID"] || "");
+        const t = extractCoText(co.techniques);
+        const matchesDim =
+          co.dapId === "DAP-" + d ||
+          uid.endsWith("/DAP-" + d) ||
+          p.includes("Dimension " + d + " von 5") ||
+          p.includes("Dimension " + d + " of 5") ||
+          p.includes("DAP-" + d) ||
+          m.includes("DAP-" + d);
+        const hasContent = m.trim().length > 0 || t.trim().length > 0;
+        return matchesDim && hasContent;
+      });
+      if (!found) {
+        missingDapDims.push("DAP-" + d);
+      }
     }
   }
   if (missingDapDims.length > 0) {

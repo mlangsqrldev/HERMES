@@ -87,6 +87,77 @@ export function parseCarareXml(xmlString) {
     return val === "true" || val === "1";
   };
 
+  const parseSpatialElements = (parentEl) => {
+    return getDirectChildren(parentEl, "spatial").map((s) => {
+      const ls = getDirectChild(s, "locationSet");
+      const addr = ls ? getDirectChild(ls, "address") : null;
+      const geom = getDirectChild(s, "geometry");
+      const qp = geom
+        ? getDirectChild(geom, "quickpoint") || getDirectChild(geom, "point")
+        : null;
+      let qpX = qp ? getText(qp, "x") : "";
+      let qpY = qp ? getText(qp, "y") : "";
+      if (!qpX && geom) {
+        const coords = getDirectChild(geom, "coordinates");
+        if (coords) {
+          qpX = getText(coords, "x") || getText(coords, "longitude");
+          qpY = getText(coords, "y") || getText(coords, "latitude");
+        }
+      }
+
+      const entry = {
+        "locationSet.namedLocation": ls ? getText(ls, "namedLocation") : "",
+        "locationSet.namedLocation#lang": ls
+          ? getLang(getDirectChild(ls, "namedLocation"), "de")
+          : "de",
+        "locationSet.namedLocation#preferred": ls
+          ? getPreferred(getDirectChild(ls, "namedLocation"))
+          : true,
+        "locationSet.namedLocation#namespace": ls
+          ? getAttr(getDirectChild(ls, "namedLocation"), "namespace")
+          : "",
+        "locationSet.namedLocation#term": ls
+          ? getAttr(getDirectChild(ls, "namedLocation"), "term")
+          : "",
+        "locationSet.namedLocation#termUID": ls
+          ? getAttr(getDirectChild(ls, "namedLocation"), "termUID")
+          : "",
+        "locationSet.geopoliticalArea": ls
+          ? getText(ls, "geopoliticalArea")
+          : "",
+        "locationSet.geopoliticalArea#lang": ls
+          ? getLang(getDirectChild(ls, "geopoliticalArea"), "de")
+          : "de",
+        "locationSet.geopoliticalAreaType": ls
+          ? getText(ls, "geopoliticalAreaType")
+          : "",
+        "locationSet.historicalName": ls
+          ? getDirectChildren(ls, "historicalName").map((hn) => ({
+              _value: hn.textContent.trim(),
+              "historicalName#lang": getLang(hn, "de"),
+              "historicalName#preferred": getPreferred(hn),
+            }))
+          : [],
+        "geometry.quickpoint.x": qpX,
+        "geometry.quickpoint.y": qpY,
+      };
+      if (addr) {
+        for (const af of [
+          "buildingName",
+          "roadName",
+          "numberInRoad",
+          "postcodeOrZipcode",
+          "townOrCity",
+          "country",
+        ]) {
+          const val = getText(addr, af);
+          if (val) entry[`locationSet.address.${af}`] = val;
+        }
+      }
+      return entry;
+    });
+  };
+
   // Helper to reliably find closest ancestor <carare> element without CSS selector limitations on XML DOM
   const getParentCarare = (node) => {
     let p = node ? node.parentElement : null;
@@ -547,59 +618,7 @@ export function parseCarareXml(xmlString) {
         };
       }),
 
-      spatial: getDirectChildren(ha, "spatial").map((s) => {
-        const ls = getDirectChild(s, "locationSet");
-        const geom = getDirectChild(s, "geometry");
-        const qp = geom
-          ? getDirectChild(geom, "quickpoint") || getDirectChild(geom, "point")
-          : null;
-        let qpX = qp ? getText(qp, "x") : "";
-        let qpY = qp ? getText(qp, "y") : "";
-        if (!qpX && geom) {
-          const coords = getDirectChild(geom, "coordinates");
-          if (coords) {
-            qpX = getText(coords, "x") || getText(coords, "longitude");
-            qpY = getText(coords, "y") || getText(coords, "latitude");
-          }
-        }
-
-        return {
-          "locationSet.namedLocation": ls ? getText(ls, "namedLocation") : "",
-          "locationSet.namedLocation#lang": ls
-            ? getLang(getDirectChild(ls, "namedLocation"), "de")
-            : "de",
-          "locationSet.namedLocation#preferred": ls
-            ? getPreferred(getDirectChild(ls, "namedLocation"))
-            : true,
-          "locationSet.namedLocation#namespace": ls
-            ? getAttr(getDirectChild(ls, "namedLocation"), "namespace")
-            : "",
-          "locationSet.namedLocation#term": ls
-            ? getAttr(getDirectChild(ls, "namedLocation"), "term")
-            : "",
-          "locationSet.namedLocation#termUID": ls
-            ? getAttr(getDirectChild(ls, "namedLocation"), "termUID")
-            : "",
-          "locationSet.geopoliticalArea": ls
-            ? getText(ls, "geopoliticalArea")
-            : "",
-          "locationSet.geopoliticalArea#lang": ls
-            ? getLang(getDirectChild(ls, "geopoliticalArea"), "de")
-            : "de",
-          "locationSet.geopoliticalAreaType": ls
-            ? getText(ls, "geopoliticalAreaType")
-            : "",
-          "locationSet.historicalName": ls
-            ? getDirectChildren(ls, "historicalName").map((hn) => ({
-                _value: hn.textContent.trim(),
-                "historicalName#lang": getLang(hn, "de"),
-                "historicalName#preferred": getPreferred(hn),
-              }))
-            : [],
-          "geometry.quickpoint.x": qpX,
-          "geometry.quickpoint.y": qpY,
-        };
-      }),
+      spatial: parseSpatialElements(ha),
 
       references: getDirectChildren(ha, "references").map((r) => {
         const app = getDirectChild(r, "appellation");
@@ -1118,6 +1137,7 @@ export function parseCarareXml(xmlString) {
         };
       }),
 
+      spatial: parseSpatialElements(act),
       "spatial.locationSet.namedLocation": getText(
         getDirectChild(getDirectChild(act, "spatial"), "locationSet"),
         "namedLocation",

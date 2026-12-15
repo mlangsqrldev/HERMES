@@ -470,6 +470,19 @@ const syncToConsistsOf = () => {
   }, 0);
 };
 
+const extractTextValue = (val) => {
+  if (Array.isArray(val)) {
+    return val
+      .map((v) => (v && typeof v === "object" ? v._value || "" : String(v || "")))
+      .filter(Boolean)
+      .join("; ");
+  }
+  if (val && typeof val === "object") {
+    return String(val._value || "");
+  }
+  return String(val || "");
+};
+
 const initFromConsistsOf = () => {
   if (isSyncing || !props.form) {
     return;
@@ -480,11 +493,9 @@ const initFromConsistsOf = () => {
 
   DAP_DIMENSIONS.forEach((dim) => {
     const matches = list.filter((item) => {
-      const p = String(item.hadSpecificPurpose || "");
+      const p = extractTextValue(item.hadSpecificPurpose);
       const uid = String(item["methods#termUID"] || "");
-      const m = Array.isArray(item.methods)
-        ? item.methods.join(" ")
-        : String(item.methods || "");
+      const m = extractTextValue(item.methods);
       return (
         item.dapId === dim.id ||
         uid.endsWith(`/${dim.id}`) ||
@@ -497,12 +508,8 @@ const initFromConsistsOf = () => {
 
     if (matches.length > 0) {
       dimTexts[dim.id] = matches.map((found, idx) => {
-        const methodText = Array.isArray(found.methods)
-          ? found.methods.join("; ")
-          : String(found.methods || "");
-        const techText = Array.isArray(found.techniques)
-          ? found.techniques.join("; ")
-          : String(found.techniques || "");
+        const methodText = extractTextValue(found.methods);
+        const techText = extractTextValue(found.techniques);
         return {
           _value: (methodText || techText || "").trim(),
           lang: found["methods#lang"] || defaultLang(),
