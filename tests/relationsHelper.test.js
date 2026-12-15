@@ -2,6 +2,9 @@ import { describe, it, expect } from "vitest";
 import {
   getRecordId,
   pruneOrphanedRelationsForRecord,
+  toggleAssetPresentAtLink,
+  toggleActivityPartLink,
+  toggleRecordDcRelation,
   getRecordTitle,
   toggleAssetResourceLink,
   toggleMasterDerivativeLink,
@@ -190,5 +193,35 @@ describe("relationsHelper (Graphical Relations Editor & Auto-Match)", () => {
     ]);
     expect(act.hasPart).toEqual(["obj-ac:4352764"]);
     expect(act.hasCreated).toEqual([]);
+  });
+
+  it("supports wasPresentAt-only links (lost/non-digitized HA), Activity part-of hierarchy, and dcRelation", () => {
+    const haLost = { "recordInformation.id": "obj-ha:756646" };
+    const haInner = { "recordInformation.id": "obj-ha:1898642" };
+    const mainAct = { "recordInformation.id": "obj-ac:4352757" };
+    const subAct = { "recordInformation.id": "obj-ac:4352764" };
+    const refDr = { "recordInformation.id": "obj-dr:4352763" };
+
+    // Lost object documented in main activity WITHOUT wasDigitizedBy
+    toggleAssetPresentAtLink(haLost, mainAct, true);
+    expect(haLost.wasPresentAt).toEqual(["obj-ac:4352757"]);
+    expect(haLost.wasDigitizedBy).toBeUndefined();
+    expect(mainAct.wasPresentAt).toEqual(["obj-ha:756646"]);
+
+    // Sub-activity part of main activity
+    toggleActivityPartLink(mainAct, subAct, true);
+    expect(mainAct.hasPart).toEqual(["obj-ac:4352764"]);
+    expect(subAct.isPartOf).toEqual(["obj-ac:4352757"]);
+
+    // Inner coffin lies inside outer coffin; reference data linked via dcRelation
+    toggleRecordDcRelation(haInner, "obj-ha:1897437", true);
+    toggleRecordDcRelation(refDr, "obj-ha:779317", true);
+    expect(haInner.dcRelation).toEqual(["obj-ha:1897437"]);
+    expect(refDr.dcRelation).toEqual(["obj-ha:779317"]);
+
+    const health = analyzeRelationsHealth([haLost, haInner], [refDr], [mainAct, subAct]);
+    expect(health.unlinkedAssets.has("obj-ha:756646")).toBe(false);
+    expect(health.unlinkedAssets.has("obj-ha:1898642")).toBe(false);
+    expect(health.unlinkedResources.has("obj-dr:4352763")).toBe(false);
   });
 });

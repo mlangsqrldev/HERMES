@@ -169,6 +169,91 @@ export function toggleMasterDerivativeLink(masterDr, derivDr, forceState = null)
 }
 
 /**
+ * Bidirectional: Heritage Asset <-> Activity (documentation/presence ONLY, without wasDigitizedBy)
+ * Useful for lost, missing, or non-digitized objects documented in an activity.
+ * Writes HA.wasPresentAt and Activity.wasPresentAt.
+ */
+export function toggleAssetPresentAtLink(ha, act, forceState = null) {
+  const haId = getRecordId(ha);
+  const actId = getRecordId(act);
+  if (!haId || !actId) return { changed: false, action: "none" };
+
+  const alreadyLinked =
+    hasLinkValue(ha, "wasPresentAt", actId) &&
+    hasLinkValue(act, "wasPresentAt", haId);
+  const partialLinked =
+    hasLinkValue(ha, "wasPresentAt", actId) ||
+    hasLinkValue(act, "wasPresentAt", haId);
+
+  const shouldLink =
+    forceState !== null ? Boolean(forceState) : !partialLinked;
+
+  if (shouldLink) {
+    if (alreadyLinked) return { changed: false, action: "linked" };
+    const c1 = addLinkValue(ha, "wasPresentAt", actId);
+    const c2 = addLinkValue(act, "wasPresentAt", haId);
+    return { changed: c1 || c2, action: "linked" };
+  } else {
+    const c1 = removeLinkValue(ha, "wasPresentAt", actId);
+    const c2 = removeLinkValue(act, "wasPresentAt", haId);
+    return { changed: c1 || c2, action: "unlinked" };
+  }
+}
+
+/**
+ * Bidirectional: Parent Activity <-> Child Activity (Part-Whole)
+ * Writes Parent.hasPart and Child.isPartOf
+ */
+export function toggleActivityPartLink(parentAct, childAct, forceState = null) {
+  const parentId = getRecordId(parentAct);
+  const childId = getRecordId(childAct);
+  if (!parentId || !childId || parentId === childId) {
+    return { changed: false, action: "none" };
+  }
+
+  const alreadyLinked =
+    hasLinkValue(parentAct, "hasPart", childId) &&
+    hasLinkValue(childAct, "isPartOf", parentId);
+  const partialLinked =
+    hasLinkValue(parentAct, "hasPart", childId) ||
+    hasLinkValue(childAct, "isPartOf", parentId);
+
+  const shouldLink =
+    forceState !== null ? Boolean(forceState) : !partialLinked;
+
+  if (shouldLink) {
+    if (alreadyLinked) return { changed: false, action: "linked" };
+    const c1 = addLinkValue(parentAct, "hasPart", childId);
+    const c2 = addLinkValue(childAct, "isPartOf", parentId);
+    return { changed: c1 || c2, action: "linked" };
+  } else {
+    const c1 = removeLinkValue(parentAct, "hasPart", childId);
+    const c2 = removeLinkValue(childAct, "isPartOf", parentId);
+    return { changed: c1 || c2, action: "unlinked" };
+  }
+}
+
+/**
+ * Adds or removes a dcRelation target ID/URI on any record (e.g. "lies inside" HA -> HA,
+ * or non-visual reference data DR -> HA).
+ */
+export function toggleRecordDcRelation(record, targetId, forceState = null) {
+  const tid = String(targetId || "").trim();
+  if (!record || typeof record !== "object" || !tid) {
+    return { changed: false, action: "none" };
+  }
+  const isLinked = hasLinkValue(record, "dcRelation", tid);
+  const shouldLink = forceState !== null ? Boolean(forceState) : !isLinked;
+  if (shouldLink) {
+    const c = addLinkValue(record, "dcRelation", tid);
+    return { changed: c, action: "linked" };
+  } else {
+    const c = removeLinkValue(record, "dcRelation", tid);
+    return { changed: c, action: "unlinked" };
+  }
+}
+
+/**
  * Bidirectional: Heritage Asset <-> Activity
  * Writes HA.wasDigitizedBy and Activity.wasPresentAt
  */
@@ -548,7 +633,10 @@ export function analyzeRelationsHealth(
     const id = getRecordId(ha);
     if (!id) continue;
     // Also consider external/manual hasRepresentation values
-    const hasManualRep = getLinkValues(ha, "hasRepresentation").length > 0;
+    const hasManualRep =
+      getLinkValues(ha, "hasRepresentation").length > 0 ||
+      getLinkValues(ha, "wasPresentAt").length > 0 ||
+      getLinkValues(ha, "dcRelation").length > 0;
     if (!linkedHa.has(id) && !hasManualRep) {
       unlinkedAssets.add(id);
     }
@@ -558,8 +646,10 @@ export function analyzeRelationsHealth(
   for (const dr of digitalItems || []) {
     const id = getRecordId(dr);
     if (!id) continue;
-    // Mandatory CARARE field: isRepresentationOf (internal or external URI/ID)
-    const hasAnyRep = getLinkValues(dr, "isRepresentationOf").length > 0;
+    // Mandatory CARARE link: isRepresentationOf or non-visual dcRelation (e.g. reference data)
+    const hasAnyRep =
+      getLinkValues(dr, "isRepresentationOf").length > 0 ||
+      getLinkValues(dr, "dcRelation").length > 0;
     if (!linkedDrToHa.has(id) && !hasAnyRep) {
       unlinkedResources.add(id);
     }

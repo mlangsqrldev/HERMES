@@ -173,6 +173,81 @@
                 </option>
               </select>
             </div>
+
+            <!-- Context & Documentation Links (dcRelation "lies in" + wasPresentAt for non-digitized/lost objects) -->
+            <div class="sm:col-span-12 flex flex-wrap items-center gap-1.5 pt-1 pl-4 text-[11px]">
+              <!-- dcRelation chips (e.g. inner coffin lies inside outer coffin) -->
+              <span
+                v-for="relId in row.node.dcRelationIds"
+                :key="'dcr-' + relId"
+                class="badge badge-xs badge-outline badge-info gap-1 py-2"
+                :title="currentLocale === 'de' ? 'Kontext / liegt in (dcRelation)' : 'Context / located in (dcRelation)'"
+              >
+                <span>📦 {{ currentLocale === "de" ? "liegt in:" : "in:" }} {{ getHaTitle(relId) }}</span>
+                <button
+                  type="button"
+                  class="hover:text-error font-bold ml-0.5"
+                  @click="removeHaDcRelation(row.node, relId)"
+                >
+                  ×
+                </button>
+              </span>
+
+              <!-- wasPresentAt chips (documented in activity without digitization) -->
+              <span
+                v-for="actId in row.node.presentAtIds"
+                :key="'wpa-' + actId"
+                class="badge badge-xs badge-outline badge-warning gap-1 py-2"
+                :title="currentLocale === 'de' ? 'Dokumentiert in Aktivität (wasPresentAt)' : 'Documented in Activity (wasPresentAt)'"
+              >
+                <span>📋 {{ getActivityTitle(actId) }}</span>
+                <button
+                  type="button"
+                  class="hover:text-error font-bold ml-0.5"
+                  @click="removeHaPresentAt(row.node, actId)"
+                >
+                  ×
+                </button>
+              </span>
+
+              <!-- Quick add dcRelation -->
+              <select
+                v-if="getParentCandidates(row.node).length > 0"
+                class="select select-xs select-bordered bg-base-100 text-[11px] max-w-[185px]"
+                value=""
+                @change="addHaDcRelation(row.node, $event.target.value); $event.target.value = ''"
+              >
+                <option value="">
+                  + {{ currentLocale === "de" ? "liegt in (dcRelation)..." : "located in (dcRelation)..." }}
+                </option>
+                <option
+                  v-for="cand in getParentCandidates(row.node).filter((c) => !row.node.dcRelationIds.includes(c.id))"
+                  :key="cand.id"
+                  :value="cand.id"
+                >
+                  {{ cand.title }} ({{ cand.id }})
+                </option>
+              </select>
+
+              <!-- Quick add wasPresentAt -->
+              <select
+                v-if="activityNodes.length > 0"
+                class="select select-xs select-bordered bg-base-100 text-[11px] max-w-[205px]"
+                value=""
+                @change="addHaPresentAt(row.node, $event.target.value); $event.target.value = ''"
+              >
+                <option value="">
+                  + {{ currentLocale === "de" ? "Dokumentiert in (wasPresentAt)..." : "Documented in (wasPresentAt)..." }}
+                </option>
+                <option
+                  v-for="act in activityNodes.filter((a) => !row.node.presentAtIds.includes(a.id))"
+                  :key="act.id"
+                  :value="act.id"
+                >
+                  {{ act.title }} ({{ act.id }})
+                </option>
+              </select>
+            </div>
           </div>
         </div>
       </div>
@@ -268,28 +343,87 @@
                 </select>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] items-center gap-2">
-                <label class="text-xs font-bold tracking-wide text-base-content/75">
-                  🔗 {{ currentLocale === "de" ? "Ableitung von (Master)" : "Derivative of (Master)" }}
+              <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] items-start gap-2">
+                <label class="text-xs font-bold tracking-wide text-base-content/75 pt-1.5">
+                  🔗 {{ currentLocale === "de" ? "Abgeleitet von (isDerivativeOf)" : "Derived from (isDerivativeOf)" }}
                 </label>
-                <select
-                  class="select select-sm select-bordered w-full pr-8 text-[13px] border-base-300 transition-colors"
-                  :class="dr.masterId ? 'bg-violet-100 text-violet-950 font-semibold dark:bg-violet-900/50 dark:text-violet-100' : 'bg-base-100'"
-                  :value="dr.masterId"
-                  @change="setDrMaster(dr, $event.target.value)"
-                >
-                  <option value="" class="bg-base-100 text-base-content font-normal">
-                    {{ currentLocale === "de" ? "— Ist Master (kein Derivat) —" : "— Master (no parent) —" }}
-                  </option>
-                  <option
-                    v-for="m in getMasterCandidates(dr)"
-                    :key="m.id"
-                    :value="m.id"
-                    class="bg-base-100 text-base-content font-normal"
+                <div class="space-y-1.5">
+                  <div v-if="dr.masterIds.length > 0" class="flex flex-wrap gap-1.5">
+                    <span
+                      v-for="mId in dr.masterIds"
+                      :key="mId"
+                      class="badge badge-sm bg-violet-100 text-violet-950 border-violet-300 dark:bg-violet-900/50 dark:text-violet-100 gap-1 font-medium"
+                    >
+                      <span>{{ getDrTitle(mId) }} ({{ mId }})</span>
+                      <button
+                        type="button"
+                        class="hover:text-error font-bold"
+                        @click="removeDrMaster(dr, mId)"
+                      >
+                        ×
+                      </button>
+                    </span>
+                  </div>
+                  <select
+                    class="select select-sm select-bordered w-full pr-8 text-[13px] border-base-300 bg-base-100"
+                    value=""
+                    @change="addDrMaster(dr, $event.target.value); $event.target.value = ''"
                   >
-                    {{ m.title }} ({{ m.id }})
-                  </option>
-                </select>
+                    <option value="">
+                      {{
+                        dr.masterIds.length === 0
+                          ? (currentLocale === "de" ? "— Master / Rohdaten (kein Derivat) —" : "— Master / Raw data (no parent) —")
+                          : (currentLocale === "de" ? "+ Weitere Quelle hinzufügen (z. B. Referenzdaten)..." : "+ Add another source (e.g. reference data)...")
+                      }}
+                    </option>
+                    <option
+                      v-for="m in getMasterCandidates(dr).filter((c) => !dr.masterIds.includes(c.id))"
+                      :key="m.id"
+                      :value="m.id"
+                    >
+                      {{ m.title }} ({{ m.id }})
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Optional dcRelation to HA for non-visual resources (e.g. reference/scaling data) -->
+              <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] items-start gap-2">
+                <label class="text-xs font-bold tracking-wide text-base-content/75 pt-1">
+                  📎 {{ currentLocale === "de" ? "Bezug ohne Abbildung (dcRelation)" : "Non-visual relation (dcRelation)" }}
+                </label>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span
+                    v-for="relId in dr.dcRelationIds"
+                    :key="relId"
+                    class="badge badge-xs badge-outline badge-info gap-1 py-2"
+                  >
+                    <span>{{ getHaTitle(relId) }} ({{ relId }})</span>
+                    <button
+                      type="button"
+                      class="hover:text-error font-bold"
+                      @click="removeDrDcRelation(dr, relId)"
+                    >
+                      ×
+                    </button>
+                  </span>
+                  <select
+                    class="select select-xs select-bordered bg-base-100 text-[11px]"
+                    value=""
+                    @change="addDrDcRelation(dr, $event.target.value); $event.target.value = ''"
+                  >
+                    <option value="">
+                      + {{ currentLocale === "de" ? "Kulturgut verknüpfen (z. B. Referenzdaten)..." : "Link Asset (e.g. reference data)..." }}
+                    </option>
+                    <option
+                      v-for="ha in heritageNodes.filter((h) => !dr.dcRelationIds.includes(h.id))"
+                      :key="ha.id"
+                      :value="ha.id"
+                    >
+                      {{ ha.title }} ({{ ha.id }})
+                    </option>
+                  </select>
+                </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-[200px_1fr] items-center gap-2">
@@ -315,7 +449,70 @@
         </div>
       </div>
 
-      <!-- PANEL 3: COLLECTION DC-RELATIONS (CARARE 2.0.6 strictly dcRelation only) -->
+      <!-- PANEL 3: ACTIVITY HIERARCHY (Haupt-Activity <-> Digitalisierungs-Activities) -->
+      <div
+        v-if="activityNodes.length > 1"
+        class="rounded-xl border border-base-300 bg-base-100 overflow-hidden shadow-2xs"
+      >
+        <div class="px-4 py-3 bg-base-200/40 border-b border-base-200 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-base">📷</span>
+            <div>
+              <h4 class="font-bold text-xs uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                {{ currentLocale === "de" ? "3. Aktivitäten-Hierarchie (isPartOf / hasPart)" : "3. Activity Hierarchy (isPartOf / hasPart)" }}
+              </h4>
+              <p class="text-[11px] text-base-content/60">
+                {{
+                  currentLocale === "de"
+                    ? "Unteraktivitäten (z. B. Einzel-Scans) einer übergeordneten Kampagnen-Aktivität zuordnen"
+                    : "Assign sub-activities (e.g. individual scans) to a parent campaign activity"
+                }}
+              </p>
+            </div>
+          </div>
+          <span class="badge badge-sm badge-ghost font-mono">{{ activityNodes.length }}</span>
+        </div>
+
+        <div class="divide-y divide-base-200/80">
+          <div
+            v-for="act in activityNodes"
+            :key="act.id"
+            class="px-4 py-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center hover:bg-amber-500/4 transition-colors"
+          >
+            <div class="sm:col-span-7 min-w-0 flex flex-wrap items-center gap-1.5">
+              <span class="font-semibold text-xs text-base-content truncate" :title="act.title">
+                {{ act.title }}
+              </span>
+              <span class="badge badge-xs badge-ghost font-mono">{{ act.id }}</span>
+              <span class="text-[10px] text-base-content/60">
+                ({{ act.presentAtIds.length }} HA · {{ act.createdIds.length }} DR)
+              </span>
+            </div>
+            <div class="sm:col-span-5">
+              <select
+                class="select select-sm select-bordered w-full pr-8 text-[13px] border-base-300 transition-colors"
+                :class="act.parentId ? 'bg-amber-100 text-amber-950 font-semibold dark:bg-amber-900/50 dark:text-amber-100' : 'bg-base-100'"
+                :value="act.parentId"
+                @change="setActivityParent(act, $event.target.value)"
+              >
+                <option value="" class="bg-base-100 text-base-content font-normal">
+                  {{ currentLocale === "de" ? "— Haupt-Aktivität / Eigenständig —" : "— Top-level Activity —" }}
+                </option>
+                <option
+                  v-for="cand in activityNodes.filter((a) => a.id !== act.id)"
+                  :key="cand.id"
+                  :value="cand.id"
+                  class="bg-base-100 text-base-content font-normal"
+                >
+                  ↳ {{ cand.title }} ({{ cand.id }})
+                </option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: COLLECTION DC-RELATIONS (CARARE 2.0.6 strictly dcRelation only) -->
       <div
         v-if="collectionForm"
         class="rounded-xl border border-base-300 bg-base-100 overflow-hidden shadow-2xs"
@@ -409,6 +606,9 @@ import {
   toggleAssetResourceLink,
   toggleMasterDerivativeLink,
   toggleAssetActivityLink,
+  toggleAssetPresentAtLink,
+  toggleActivityPartLink,
+  toggleRecordDcRelation,
   toggleResourceActivityLink,
   toggleAssetPartLink,
   autoMatchRelations,
@@ -498,6 +698,8 @@ const heritageNodes = computed(() => {
         title: getRecordTitle(item, id),
         parentIds: getLinkValues(item, "isPartOf"),
         childIds: getLinkValues(item, "hasPart"),
+        dcRelationIds: getLinkValues(item, "dcRelation"),
+        presentAtIds: getLinkValues(item, "wasPresentAt"),
       };
     })
     .filter(Boolean);
@@ -515,6 +717,8 @@ const activityNodes = computed(() => {
         item,
         title: getRecordTitle(item, id),
         createdIds: getLinkValues(item, "hasCreated"),
+        presentAtIds: getLinkValues(item, "wasPresentAt"),
+        parentId: getLinkValues(item, "isPartOf")[0] || "",
       };
     })
     .filter(Boolean);
@@ -533,7 +737,9 @@ const digitalNodes = computed(() => {
           getLinkValues(h.item, "hasRepresentation").includes(id),
         )?.id ||
         "";
-      const masterId = getLinkValues(item, "isDerivativeOf")[0] || "";
+      const masterIds = getLinkValues(item, "isDerivativeOf");
+      const masterId = masterIds[0] || "";
+      const dcRelationIds = getLinkValues(item, "dcRelation");
       const activityId =
         activityNodes.value.find((a) => a.createdIds.includes(id))?.id || "";
       const isDerivativeHint =
@@ -546,6 +752,8 @@ const digitalNodes = computed(() => {
         title,
         linkedHaId,
         masterId,
+        masterIds,
+        dcRelationIds,
         activityId,
         isDerivativeHint,
       };
@@ -634,6 +842,94 @@ const setDrAsset = (dr, newHaId) => {
   if (newHaId) {
     const ha = heritageNodes.value.find((h) => h.id === newHaId);
     if (ha) toggleAssetResourceLink(ha.item, dr.item, true);
+  }
+  revision.value++;
+  emit("relations-changed");
+};
+
+const getHaTitle = (id) =>
+  heritageNodes.value.find((h) => h.id === id)?.title || id;
+
+const getDrTitle = (id) =>
+  digitalNodes.value.find((d) => d.id === id)?.title || id;
+
+const getActivityTitle = (id) =>
+  activityNodes.value.find((a) => a.id === id)?.title || id;
+
+const addHaDcRelation = (node, targetId) => {
+  if (!targetId) return;
+  toggleRecordDcRelation(node.item, targetId, true);
+  revision.value++;
+  emit("relations-changed");
+};
+
+const removeHaDcRelation = (node, targetId) => {
+  toggleRecordDcRelation(node.item, targetId, false);
+  revision.value++;
+  emit("relations-changed");
+};
+
+const addHaPresentAt = (node, actId) => {
+  if (!actId) return;
+  const act = activityNodes.value.find((a) => a.id === actId);
+  if (act) {
+    toggleAssetPresentAtLink(node.item, act.item, true);
+    revision.value++;
+    emit("relations-changed");
+  }
+};
+
+const removeHaPresentAt = (node, actId) => {
+  const act = activityNodes.value.find((a) => a.id === actId);
+  if (act) {
+    toggleAssetPresentAtLink(node.item, act.item, false);
+    revision.value++;
+    emit("relations-changed");
+  }
+};
+
+const addDrMaster = (dr, masterId) => {
+  if (!masterId) return;
+  const master = digitalNodes.value.find((m) => m.id === masterId);
+  if (master) {
+    toggleMasterDerivativeLink(master.item, dr.item, true);
+    revision.value++;
+    emit("relations-changed");
+  }
+};
+
+const removeDrMaster = (dr, masterId) => {
+  const master = digitalNodes.value.find((m) => m.id === masterId);
+  if (master) {
+    toggleMasterDerivativeLink(master.item, dr.item, false);
+    revision.value++;
+    emit("relations-changed");
+  }
+};
+
+const addDrDcRelation = (dr, haId) => {
+  if (!haId) return;
+  toggleRecordDcRelation(dr.item, haId, true);
+  revision.value++;
+  emit("relations-changed");
+};
+
+const removeDrDcRelation = (dr, haId) => {
+  toggleRecordDcRelation(dr.item, haId, false);
+  revision.value++;
+  emit("relations-changed");
+};
+
+const setActivityParent = (act, newParentId) => {
+  for (const oldPid of getLinkValues(act.item, "isPartOf")) {
+    if (oldPid !== newParentId) {
+      const oldParent = activityNodes.value.find((a) => a.id === oldPid);
+      if (oldParent) toggleActivityPartLink(oldParent.item, act.item, false);
+    }
+  }
+  if (newParentId) {
+    const newParent = activityNodes.value.find((a) => a.id === newParentId);
+    if (newParent) toggleActivityPartLink(newParent.item, act.item, true);
   }
   revision.value++;
   emit("relations-changed");

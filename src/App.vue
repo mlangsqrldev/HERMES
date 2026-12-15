@@ -7334,13 +7334,23 @@ const buildXmlString = (
       globalRights.licence ||
       "";
 
-    // Automatically link to digitisation activity via wasDigitizedBy if not explicitly set
+    // Automatically link to digitisation activity via wasDigitizedBy only if neither wasDigitizedBy nor wasPresentAt is set
     const existingWdb = Array.isArray(rec["wasDigitizedBy"])
       ? rec["wasDigitizedBy"].filter(Boolean)
       : rec["wasDigitizedBy"]
         ? [rec["wasDigitizedBy"]]
         : [];
-    if (existingWdb.length === 0 && activities && activities.length > 0) {
+    const existingWpa = Array.isArray(rec["wasPresentAt"])
+      ? rec["wasPresentAt"].filter(Boolean)
+      : rec["wasPresentAt"]
+        ? [rec["wasPresentAt"]]
+        : [];
+    if (
+      existingWdb.length === 0 &&
+      existingWpa.length === 0 &&
+      activities &&
+      activities.length === 1
+    ) {
       const actId =
         activities[0]["recordInformation.id"] ||
         activities[0]["appellation.id"] ||
