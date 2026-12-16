@@ -1,0 +1,46 @@
+name: NFDI4Objects Knowledge Graph Auto-Harvest (BonnData -> CIDOC CRM / CRMdig)
+
+on:
+  schedule:
+    # Run automatically every day at 03:15 UTC
+    - cron: "15 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  harvest-n4o-rdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout HERMES repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install rdflib
+        run: pip install --no-cache-dir rdflib
+
+      - name: Harvest public BonnData BCDH collections to CIDOC CRM + CRMdig RDF
+        run: |
+          python scripts/n4o/bonndata_to_n4o_rdf.py \
+            --subtrees bcdh \
+            --out-dir n4o \
+            --feed-base-url "https://raw.githubusercontent.com/${{ github.repository }}/main/n4o"
+
+      - name: Commit & push updated N4O RDF feed if changed
+        run: |
+          git config user.name "hermes-n4o-bot"
+          git config user.email "actions@users.noreply.github.com"
+          # Only commit if actual graph data (Turtle/JSON-LD) changed, ignoring pure timestamp churn in void.ttl
+          if ! git diff --quiet -- n4o/bcdh-n4o-graph.ttl n4o/bcdh-n4o-graph.jsonld; then
+            git add n4o/bcdh-n4o-graph.ttl n4o/bcdh-n4o-graph.jsonld n4o/void.ttl n4o/harvest_stats.json
+            COUNT=$(python -c "import json; d=json.load(open('n4o/harvest_stats.json')); print(f\"{d['datasets_harvested']} datasets, {d['triples_total']} triples\")")
+            git commit -m "n4o: auto-harvest BonnData BCDH RDF feed (${COUNT})"
+            git push
+          else
+            echo "No changes in BonnData RDF graph since last harvest."
+          fi
