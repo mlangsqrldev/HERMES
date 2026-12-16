@@ -11,6 +11,7 @@
 
 #### Outputs & Integration
 - **[Exports & BonnData](Exports-and-BonnData.md)**
+- **[BonnData & BagIt SOP](BonnData-CARARE-BagIt-SOP.md)**
 
 #### Engineering
 - **[Building from Source (Linux / macOS / Windows)](Building-from-Source.md)**
