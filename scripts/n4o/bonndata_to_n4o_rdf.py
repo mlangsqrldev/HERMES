@@ -224,7 +224,7 @@ def add_dataset_to_graph(g, item_meta, ds_json, collection_uri):
     for tc in cit.get("topicClassification", []):
         val = tc.get("topicClassValue", {}).get("value", "").strip()
         vocab = tc.get("topicClassVocab", {}).get("value", "").strip()
-        vurl = tc.get("topicClassVocabURL", {}).get("value", "").strip()
+        vurl = (tc.get("topicClassVocabURI") or tc.get("topicClassVocabURL") or {}).get("value", "").strip()
         if not val:
             continue
         if vurl.startswith("http"):
