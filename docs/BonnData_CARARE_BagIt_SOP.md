@@ -120,3 +120,16 @@ Always verify spelling, identifier, and **current institutional affiliation** ac
 | **Hussein, Ramadan B.** | Project Leader (SSTP Saqqara) | — | `Eberhard Karls Universität Tübingen` |
 | **Beck, Susanne** | Project Manager (SSTP Saqqara) | — | `Eberhard Karls Universität Tübingen` |
 | **Glissmann, Benjamin** | Researcher (SSTP Saqqara) | — | `Eberhard Karls Universität Tübingen` |
+
+---
+
+## 5. Controlled Vocabularies: HECTOR, Kerameikos.org & iDAI.chronontology
+
+To maximize Linked Open Data interoperability with **NFDI4Objects (`graph.nfdi4objects.net`)**:
+- **Greek Vases & Pottery (`akm`, `mut`, `SOLN50`, `YC2GVR`, etc.):** Always map object shapes, styles, wares, and painters to BOTH **HECTOR** (`http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/...`, queried via SKOSMOS `vocab=hector`) AND **Kerameikos.org** (`http://kerameikos.org/id/...`, e.g. `amphora`, `neck_amphora`, `kyathos`, `attic`, `black-figure`, `red-figure`, `tyrrhenian_group`, `kyllenios_painter`, `skyphos`, `lekythos`, `krater`, `aryballos`, `oinochoe`, `hydria`, `kantharos`, `kylix`, `pelike`, `pyxis`, `olpe`).
+- **All Historical Epochs:** Always link every epoch to BOTH **HECTOR Epochs** (`http://vocabs.bcdh.uni-bonn.de/hector_epochs/...`) AND **iDAI.chronontology** (`https://chronontology.dainst.org/period/...`, e.g. `N9TrJTPm4rMS` Ptolemaic Period, `EfFq8qCFODK8` Archaic Greece, `18ez6pGxXomr` 26th Dynasty Saite, `TJTXR5s3rLXa` Late Period Egypt, `KPy3nmGk1Ssk` Mittelalter, `F0bpsv2VdI42` Neuzeit, `zEGYthNmg2OY` Mongol Empire).
+- **Where to encode:**
+  1. **BonnData `topicClassification`:** Populate `topicClassValue`, `topicClassVocab` (`HECTOR` / `Kerameikos.org` / `iDAI.chronontology`), and `topicClassVocabURL` (exact URI).
+  2. **CARARE 2.0.6 XML:** Put the HECTOR URI in `<heritageAssetType termUID="...">`, the iDAI.chronontology URI in `<timeSpan>/<dateRangeQualifier>`, and additional Kerameikos/HECTOR/Chronontology URIs in `<heritageAssetIdentification>/<dcRelation>`.
+  3. **N4O RDF Harvester:** Automatically converts `topicClassVocabURL` into `crm:P2_has_type` (HECTOR/Kerameikos) and `crm:P10_falls_within` + `crm:E4_Period` (Chronontology/HECTOR Epochs).
+

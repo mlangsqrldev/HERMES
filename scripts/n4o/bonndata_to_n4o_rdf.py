@@ -220,22 +220,38 @@ def add_dataset_to_graph(g, item_meta, ds_json, collection_uri):
             g.add((obj_uri, OWL.sameAs, smb_uri))
             g.add((obj_uri, RDFS.seeAlso, smb_uri))
 
-    # Topics, Keywords & AAT Type Alignment
+    # Topics, Keywords & Authority Alignment (HECTOR, Kerameikos.org, iDAI.chronontology, Getty AAT)
     for tc in cit.get("topicClassification", []):
         val = tc.get("topicClassValue", {}).get("value", "").strip()
+        vocab = tc.get("topicClassVocab", {}).get("value", "").strip()
+        vurl = tc.get("topicClassVocabURL", {}).get("value", "").strip()
         if not val:
             continue
-        aat = AAT_MAP.get(val.lower())
-        if aat:
-            t_uri = URIRef(aat)
-            g.add((t_uri, RDF.type, CRM.E55_Type))
-            g.add((t_uri, RDFS.label, Literal(val, lang="en")))
-            g.add((obj_uri, CRM.P2_has_type, t_uri))
+        if vurl.startswith("http"):
+            t_uri = URIRef(vurl)
+            if "chronontology.dainst.org" in vurl or "hector_epochs" in vurl:
+                g.add((t_uri, RDF.type, CRM.E4_Period))
+                g.add((t_uri, RDFS.label, Literal(val, lang="en")))
+                g.add((obj_uri, CRM.P10_falls_within, t_uri))
+                g.add((ds_uri, DCTERMS.temporal, t_uri))
+            else:
+                g.add((t_uri, RDF.type, CRM.E55_Type))
+                g.add((t_uri, RDFS.label, Literal(val, lang="en")))
+                g.add((obj_uri, CRM.P2_has_type, t_uri))
+            if vocab:
+                g.add((t_uri, SKOS.inScheme, Literal(vocab)))
         else:
-            t_uri = slug_uri("type", val)
-            g.add((t_uri, RDF.type, CRM.E55_Type))
-            g.add((t_uri, RDFS.label, Literal(val)))
-            g.add((obj_uri, CRM.P2_has_type, t_uri))
+            aat = AAT_MAP.get(val.lower())
+            if aat:
+                t_uri = URIRef(aat)
+                g.add((t_uri, RDF.type, CRM.E55_Type))
+                g.add((t_uri, RDFS.label, Literal(val, lang="en")))
+                g.add((obj_uri, CRM.P2_has_type, t_uri))
+            else:
+                t_uri = slug_uri("type", val)
+                g.add((t_uri, RDF.type, CRM.E55_Type))
+                g.add((t_uri, RDFS.label, Literal(val)))
+                g.add((obj_uri, CRM.P2_has_type, t_uri))
         g.add((ds_uri, DCAT.keyword, Literal(val)))
 
     for fk in cit.get("freeKeyword", []):
