@@ -1,17 +1,17 @@
 {
-  "harvested_at": "2026-12-17T09:45:57Z",
+  "harvested_at": "2026-12-18T10:18:54Z",
   "subtrees": [
     "bcdh"
   ],
   "datasets_harvested": 144,
   "datasets_failed": 0,
-  "triples_total": 16346,
+  "triples_total": 23362,
   "by_subdataverse": {
     "akm": 74,
     "mut": 32,
     "altes_museum_berlin": 9,
-    "tairkap": 7,
     "pestjenfi": 7,
+    "tairkap": 7,
     "3D": 4,
     "bcdh": 3,
     "aem_bonn": 3,
