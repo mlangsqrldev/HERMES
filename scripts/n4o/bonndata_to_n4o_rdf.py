@@ -228,8 +228,15 @@ def add_dataset_to_graph(g, item_meta, ds_json, collection_uri):
         if not val:
             continue
         if vurl.startswith("http"):
-            t_uri = URIRef(vurl)
-            if "chronontology.dainst.org" in vurl or "hector_epochs" in vurl:
+            page_url = None
+            rdf_url = vurl
+            if "vocabs.bcdh.uni-bonn.de/hector/" in vurl and "uri=" in vurl:
+                qs = urllib.parse.parse_qs(urllib.parse.urlparse(vurl).query)
+                if qs.get("uri"):
+                    rdf_url = qs["uri"][0]
+                    page_url = vurl
+            t_uri = URIRef(rdf_url)
+            if "chronontology.dainst.org" in rdf_url or "hector_epochs" in rdf_url:
                 g.add((t_uri, RDF.type, CRM.E4_Period))
                 g.add((t_uri, RDFS.label, Literal(val, lang="en")))
                 g.add((obj_uri, CRM.P10_falls_within, t_uri))
@@ -238,6 +245,8 @@ def add_dataset_to_graph(g, item_meta, ds_json, collection_uri):
                 g.add((t_uri, RDF.type, CRM.E55_Type))
                 g.add((t_uri, RDFS.label, Literal(val, lang="en")))
                 g.add((obj_uri, CRM.P2_has_type, t_uri))
+            if page_url:
+                g.add((t_uri, FOAF.page, URIRef(page_url)))
             if vocab:
                 g.add((t_uri, SKOS.inScheme, Literal(vocab)))
         else:
