@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: n4o-graph-harvest
+  cancel-in-progress: false
+
 jobs:
   harvest-n4o-rdf:
     runs-on: ubuntu-latest
@@ -40,6 +44,7 @@ jobs:
             git add n4o/bcdh-n4o-graph.ttl n4o/bcdh-n4o-graph.jsonld n4o/void.ttl n4o/harvest_stats.json
             COUNT=$(python -c "import json; d=json.load(open('n4o/harvest_stats.json')); print(f\"{d['datasets_harvested']} datasets, {d['triples_total']} triples\")")
             git commit -m "n4o: auto-harvest BonnData BCDH RDF feed (${COUNT})"
+            git pull --rebase origin main
             git push
           else
             echo "No changes in BonnData RDF graph since last harvest."
