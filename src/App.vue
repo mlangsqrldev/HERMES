@@ -1529,6 +1529,7 @@ import {
   addOrUpdateOrganization,
   normalizeYearDate,
   resolveLicenceUri,
+  isPublicDomainMark,
   apiCredentials,
   saveApiCredentials,
   isApiSettingsOpen,
@@ -1818,6 +1819,9 @@ watch(currentLocale, (newLocale) => {
   if (globalRights.licence) {
     globalRights.licence = resolveLicenceUri(globalRights.licence, newLocale);
   }
+  if (globalRights.haLicence) {
+    globalRights.haLicence = resolveLicenceUri(globalRights.haLicence, newLocale);
+  }
 });
 
 const applyGlobalRightsToAll = (rightsObj) => {
@@ -1825,10 +1829,10 @@ const applyGlobalRightsToAll = (rightsObj) => {
     rightsObj.licence,
     currentLocale.value,
   );
-  const targetHaLicence = resolveLicenceUri(
-    rightsObj.haLicence || rightsObj.licence,
-    currentLocale.value,
-  );
+  // NEVER fall back from Heritage Asset license to 3D digital data license!
+  const targetHaLicence = rightsObj.haLicence
+    ? resolveLicenceUri(rightsObj.haLicence, currentLocale.value)
+    : "";
 
   const applyTargets = [
     {
@@ -1836,6 +1840,7 @@ const applyGlobalRightsToAll = (rightsObj) => {
       // CARARE 2.0.6: collectionInformation has <rights>, NO <recordInformation>
       allowMetadataRights: false,
       allowRights: true,
+      isHeritageAsset: false,
       copyrightCreditLine: rightsObj.copyrightCreditLine,
       accessRights: rightsObj.accessRights,
       reproductionRights: rightsObj.reproductionRights,
@@ -1845,17 +1850,17 @@ const applyGlobalRightsToAll = (rightsObj) => {
       comp: getChildComp(heritageRef),
       allowMetadataRights: true,
       allowRights: true,
-      copyrightCreditLine:
-        rightsObj.haCopyrightCreditLine || rightsObj.copyrightCreditLine,
-      accessRights: rightsObj.haAccessRights || rightsObj.accessRights,
-      reproductionRights:
-        rightsObj.haReproductionRights || rightsObj.reproductionRights,
+      isHeritageAsset: true,
+      copyrightCreditLine: rightsObj.haCopyrightCreditLine || "",
+      accessRights: rightsObj.haAccessRights || "",
+      reproductionRights: rightsObj.haReproductionRights || "",
       licence: targetHaLicence,
     },
     {
       comp: getChildComp(digitalRef),
       allowMetadataRights: true,
       allowRights: true,
+      isHeritageAsset: false,
       copyrightCreditLine: rightsObj.copyrightCreditLine,
       accessRights: rightsObj.accessRights,
       reproductionRights: rightsObj.reproductionRights,
@@ -1866,6 +1871,7 @@ const applyGlobalRightsToAll = (rightsObj) => {
       // CARARE 2.0.6: activity has <recordInformation><metadataRights>, NO <rights>
       allowMetadataRights: true,
       allowRights: false,
+      isHeritageAsset: false,
     },
   ];
 
@@ -1877,10 +1883,28 @@ const applyGlobalRightsToAll = (rightsObj) => {
       delete obj["recordInformation.metadataRights"];
     }
     if (cfg.allowRights) {
-      obj["rights.copyrightCreditLine"] = cfg.copyrightCreditLine;
-      obj["rights.accessRights"] = cfg.accessRights;
-      obj["rights.licence"] = cfg.licence;
-      obj["rights.reproductionRights"] = cfg.reproductionRights;
+      if (cfg.isHeritageAsset) {
+        // Protect existing Public Domain Mark / specific Heritage Asset rights (e.g. from template import)!
+        if (cfg.copyrightCreditLine) {
+          obj["rights.copyrightCreditLine"] = cfg.copyrightCreditLine;
+        }
+        if (cfg.accessRights) {
+          obj["rights.accessRights"] = cfg.accessRights;
+        }
+        if (cfg.licence) {
+          if (!isPublicDomainMark(obj["rights.licence"]) || isPublicDomainMark(cfg.licence)) {
+            obj["rights.licence"] = cfg.licence;
+          }
+        }
+        if (cfg.reproductionRights) {
+          obj["rights.reproductionRights"] = cfg.reproductionRights;
+        }
+      } else {
+        obj["rights.copyrightCreditLine"] = cfg.copyrightCreditLine;
+        obj["rights.accessRights"] = cfg.accessRights;
+        obj["rights.licence"] = cfg.licence;
+        obj["rights.reproductionRights"] = cfg.reproductionRights;
+      }
     } else {
       delete obj["rights.copyrightCreditLine"];
       delete obj["rights.accessRights"];
@@ -7325,13 +7349,11 @@ const buildXmlString = (
     rec["rights.reproductionRights"] =
       rec["rights.reproductionRights"] ||
       globalRights.haReproductionRights ||
-      globalRights.reproductionRights ||
       "";
 
     rec["rights.licence"] =
       rec["rights.licence"] ||
       globalRights.haLicence ||
-      globalRights.licence ||
       "";
 
     // Automatically link to digitisation activity via wasDigitizedBy only if neither wasDigitizedBy nor wasPresentAt is set

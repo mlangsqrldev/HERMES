@@ -17,8 +17,8 @@ import {
 } from "../src/utils/zenodoExporter.js";
 
 describe("HERMES v1.38.0 Modular Repository Plugin Architecture (Dataverse/BonnData + Zenodo + Standalone)", () => {
-  it("sets HERMES_VERSION to 1.38.0 and defaults all repository plugins to OFF (100% neutral core)", () => {
-    expect(HERMES_VERSION).toBe("1.38.0");
+  it("sets HERMES_VERSION to 1.38.x and defaults all repository plugins to OFF (100% neutral core)", () => {
+    expect(HERMES_VERSION).toMatch(/^1\.38\.\d+$/);
     expect(apiCredentials.bonnDataExportEnabled).toBe(false);
     expect(apiCredentials.zenodoExportEnabled).toBe(false);
     expect(getEnabledRepositoryPlugins(apiCredentials)).toEqual([]);

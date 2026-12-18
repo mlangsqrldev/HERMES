@@ -6009,6 +6009,7 @@ import {
   isFutureDate,
   CC_LICENCES,
   resolveLicenceUri,
+  isPublicDomainMark,
   collectionInstitution,
   updateProjectHeritageAssets,
   projectDigitalResources,
@@ -9770,7 +9771,7 @@ const form = reactive({
   "rights.reproductionRights#lang": "",
 
   "rights.licence":
-    resolveLicenceUri(globalRights?.licence, currentLocale?.value || "de") ||
+    resolveLicenceUri(globalRights?.haLicence, currentLocale?.value || "de") ||
     "",
 
   "rights.licence#lang": "",
@@ -10594,10 +10595,10 @@ const save = () => {
       globalRights.metadataRights ||
       "https://creativecommons.org/publicdomain/zero/1.0/deed.de";
   }
-  if (!form["rights.licence"] && globalRights?.licence) {
+  if (!form["rights.licence"] && globalRights?.haLicence) {
     form["rights.licence"] =
-      resolveLicenceUri(globalRights.licence, currentLocale?.value || "de") ||
-      globalRights.licence;
+      resolveLicenceUri(globalRights.haLicence, currentLocale?.value || "de") ||
+      globalRights.haLicence;
   }
   if (!form["rights.accessRights"] && globalRights?.accessRights) {
     form["rights.accessRights"] = globalRights.accessRights;
@@ -10818,8 +10819,7 @@ const getAssetValidationStatus = (item) => {
 
   const hasLicence = !!(
     item["rights.licence"] ||
-    globalRights?.haLicence ||
-    globalRights?.licence
+    globalRights?.haLicence
   );
 
   if (!hasLicence)
@@ -11565,19 +11565,24 @@ watch(currentLocale, (newLocale) => {
 const applyGlobalRightsToForm = () => {
   if (!globalRights) return;
   form["recordInformation.metadataRights"] = globalRights.metadataRights || "";
-  form["rights.copyrightCreditLine"] =
-    globalRights.haCopyrightCreditLine ||
-    globalRights.copyrightCreditLine ||
-    "";
-  form["rights.accessRights"] =
-    globalRights.haAccessRights || globalRights.accessRights || "";
-  form["rights.licence"] =
-    resolveLicenceUri(
-      globalRights.haLicence || globalRights.licence,
-      currentLocale.value,
-    ) || "";
-  form["rights.reproductionRights"] =
-    globalRights.haReproductionRights || globalRights.reproductionRights || "";
+  if (globalRights.haCopyrightCreditLine) {
+    form["rights.copyrightCreditLine"] = globalRights.haCopyrightCreditLine;
+  }
+  if (globalRights.haAccessRights) {
+    form["rights.accessRights"] = globalRights.haAccessRights;
+  }
+  if (globalRights.haLicence) {
+    if (
+      !isPublicDomainMark(form["rights.licence"]) ||
+      isPublicDomainMark(globalRights.haLicence)
+    ) {
+      form["rights.licence"] =
+        resolveLicenceUri(globalRights.haLicence, currentLocale.value) || "";
+    }
+  }
+  if (globalRights.haReproductionRights) {
+    form["rights.reproductionRights"] = globalRights.haReproductionRights;
+  }
 };
 
 const cancelCurrentAsset = () => {
@@ -11616,23 +11621,19 @@ const resetForm = (force = false) => {
       globalRights.metadataRights || "";
 
     form["rights.copyrightCreditLine"] =
-      globalRights.haCopyrightCreditLine ||
-      globalRights.copyrightCreditLine ||
-      "";
+      globalRights.haCopyrightCreditLine || "";
 
     form["rights.accessRights"] =
-      globalRights.haAccessRights || globalRights.accessRights || "";
+      globalRights.haAccessRights || "";
 
     form["rights.licence"] =
       resolveLicenceUri(
-        globalRights.haLicence || globalRights.licence,
+        globalRights.haLicence,
         currentLocale.value,
       ) || "";
 
     form["rights.reproductionRights"] =
-      globalRights.haReproductionRights ||
-      globalRights.reproductionRights ||
-      "";
+      globalRights.haReproductionRights || "";
   }
 
   isEditing.value = false;

@@ -152,6 +152,32 @@ export const CC_LICENCES = [
     ],
   },
   {
+    code: "PDM 1.0",
+    short: "Public Domain Mark 1.0",
+    canonicalUri: "https://creativecommons.org/publicdomain/mark/1.0/",
+    uriDe: "https://creativecommons.org/publicdomain/mark/1.0/deed.de",
+    uriEn: "https://creativecommons.org/publicdomain/mark/1.0/deed.en",
+    labelDe: "Public Domain Mark 1.0 (Gemeinfreies Kulturgut / Kein Urheberrecht)",
+    labelEn: "Public Domain Mark 1.0 (No Known Copyright)",
+    fullName: "Public Domain Mark 1.0 Universal",
+    aliases: [
+      "pdm",
+      "pdm 1.0",
+      "public domain mark",
+      "public domain mark 1.0",
+      "public domain mark 1.0 universal",
+      "public domain",
+      "gemeinfrei",
+      "no known copyright",
+      "https://creativecommons.org/publicdomain/mark/1.0/",
+      "https://creativecommons.org/publicdomain/mark/1.0/deed.de",
+      "https://creativecommons.org/publicdomain/mark/1.0/deed.en",
+      "http://creativecommons.org/publicdomain/mark/1.0/",
+      "http://creativecommons.org/publicdomain/mark/1.0/deed.de",
+      "http://creativecommons.org/publicdomain/mark/1.0/deed.en",
+    ],
+  },
+  {
     code: "CC BY-NC-ND 4.0",
     short: "CC BY-NC-ND 4.0",
     canonicalUri: "https://creativecommons.org/licenses/by-nc-nd/4.0/",
@@ -174,6 +200,58 @@ export const CC_LICENCES = [
     ],
   },
 ];
+
+export const isPublicDomainMark = (val) => {
+  if (!val) return false;
+  const s = String(val).trim().toLowerCase();
+  return (
+    s.includes("publicdomain/mark") ||
+    s.includes("public domain mark") ||
+    s === "pdm" ||
+    s === "pdm 1.0"
+  );
+};
+
+export const getMatchingReproductionRights = (licenceVal, locale = "de") => {
+  const code = getLicenceShortCode(licenceVal);
+  const isEn = locale === "en";
+  switch (code) {
+    case "CC BY 4.0":
+      return isEn
+        ? "Free to share and adapt for any purpose with attribution (CC BY 4.0)"
+        : "Freie Nutzung, Verbreitung und Bearbeitung zu jedem Zweck unter Namensnennung (CC BY 4.0)";
+    case "CC BY-SA 4.0":
+      return isEn
+        ? "Free to share and adapt with attribution and ShareAlike under the same license (CC BY-SA 4.0)"
+        : "Freie Nutzung, Verbreitung und Bearbeitung unter Namensnennung und Weitergabe unter gleichen Bedingungen (CC BY-SA 4.0)";
+    case "CC BY-NC 4.0":
+      return isEn
+        ? "Free to share and adapt for non-commercial purposes with attribution (CC BY-NC 4.0)"
+        : "Nicht-kommerzielle Nutzung, Verbreitung und Bearbeitung unter Namensnennung (CC BY-NC 4.0)";
+    case "CC BY-NC-SA 4.0":
+      return isEn
+        ? "Non-commercial sharing and adaptation with attribution and ShareAlike under the same license (CC BY-NC-SA 4.0)"
+        : "Nicht-kommerzielle Nutzung, Verbreitung und Bearbeitung unter Namensnennung und Weitergabe unter gleichen Bedingungen (CC BY-NC-SA 4.0)";
+    case "CC BY-ND 4.0":
+      return isEn
+        ? "Free to share unchanged with attribution (CC BY-ND 4.0)"
+        : "Freie Weitergabe ohne Bearbeitung unter Namensnennung (CC BY-ND 4.0)";
+    case "CC BY-NC-ND 4.0":
+      return isEn
+        ? "Non-commercial sharing without adaptation with attribution (CC BY-NC-ND 4.0)"
+        : "Nicht-kommerzielle Weitergabe ohne Bearbeitung unter Namensnennung (CC BY-NC-ND 4.0)";
+    case "CC0 1.0":
+      return isEn
+        ? "Public Domain Dedication – no copyright restrictions (CC0 1.0)"
+        : "Gemeinfrei – Verzicht auf Urheberrechte (CC0 1.0)";
+    case "Public Domain Mark 1.0":
+      return isEn
+        ? "Public Domain – no known copyright restrictions on the physical heritage asset (Public Domain Mark 1.0)"
+        : "Gemeinfrei – keine bekannten urheberrechtlichen Beschränkungen am Originalobjekt (Public Domain Mark 1.0)";
+    default:
+      return "";
+  }
+};
 
 /**
  * Resolves any licence input (code, alias, short name, or URL) into a canonical deed URI.

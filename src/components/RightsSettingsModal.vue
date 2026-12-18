@@ -132,6 +132,13 @@
           >
             CC-BY-SA 4.0
           </button>
+          <button
+            type="button"
+            class="btn btn-xs btn-outline normal-case font-normal"
+            @click="applyPreset('ccbyncsa')"
+          >
+            CC-BY-NC-SA 4.0
+          </button>
         </div>
       </div>
 
@@ -160,6 +167,7 @@
                 </label>
                 <select
                   v-model="globalRights.licence"
+                  @change="onGlobalLicenceChange"
                   class="select select-sm select-bordered w-full text-xs"
                 >
                   <option
@@ -222,6 +230,75 @@
                       ? 'z.B. Staatliche Museen zu Berlin, Antikensammlung / BCDH Uni Bonn'
                       : 'e.g. Antikensammlung Berlin / BCDH University of Bonn'
                   "
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Dedicated Physical Heritage Asset Rights Card (NEVER overwritten by 3D data license!) -->
+          <div class="p-4 bg-amber-500/5 rounded-xl border border-amber-500/25 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-amber-500/15 pb-1.5">
+              <span class="font-bold text-xs uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                🏛️
+                {{
+                  locale === "de"
+                    ? "Rechtsstatus physisches Kulturgut (Heritage Asset)"
+                    : "Physical Heritage Asset Rights"
+                }}
+              </span>
+              <button
+                type="button"
+                class="btn btn-xs btn-outline border-amber-500/40 text-amber-700 dark:text-amber-300 normal-case font-normal"
+                @click="setHaPublicDomainMark"
+              >
+                PDM 1.0 ({{ locale === "de" ? "Gemeinfrei" : "Public Domain" }})
+              </button>
+            </div>
+            <p class="text-[11px] text-base-content/70 leading-snug">
+              {{
+                locale === "de"
+                  ? "Historische/antike Objekte selbst sind gemeinfrei (Public Domain Mark 1.0) – unabhängig von der CC-Lizenz der 3D-Digitalisate. Bestehende Public-Domain-Einträge auf Kulturgütern werden durch die globale Datenlizenz nicht überschrieben."
+                  : "Historical/ancient physical objects are in the public domain (Public Domain Mark 1.0), independent of the 3D digital resource license. Existing Public Domain Marks on heritage assets are never overwritten by the digital data license."
+              }}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="label py-0.5">
+                  <span class="label-text text-xs font-semibold">
+                    {{ locale === "de" ? "Lizenz / Rechtsstatus (Originalobjekt):" : "License / Status (Physical Asset):" }}
+                  </span>
+                </label>
+                <select
+                  v-model="globalRights.haLicence"
+                  @change="onGlobalHaLicenceChange"
+                  class="select select-sm select-bordered w-full text-xs"
+                >
+                  <option value="">
+                    — {{ locale === "de" ? "Bestehende HA-Lizenz beibehalten" : "Keep existing asset license" }} —
+                  </option>
+                  <option
+                    v-for="lic in CC_LICENCES"
+                    :key="'ha-' + lic.code"
+                    :value="locale === 'en' ? lic.uriEn : lic.uriDe"
+                  >
+                    {{ lic.code }} — {{ locale === "de" ? lic.labelDe : lic.labelEn }}
+                  </option>
+                  <option v-if="isCustomHaLicence" :value="globalRights.haLicence">
+                    {{ globalRights.haLicence }}
+                  </option>
+                </select>
+              </div>
+              <div>
+                <label class="label py-0.5">
+                  <span class="label-text text-xs font-semibold">
+                    {{ locale === "de" ? "Eigentümer / Aufbewahrungsort:" : "Owner / Holding Institution:" }}
+                  </span>
+                </label>
+                <input
+                  type="text"
+                  v-model="globalRights.haCopyrightCreditLine"
+                  class="input input-sm input-bordered w-full text-xs"
+                  :placeholder="locale === 'de' ? 'z.B. Staatliche Museen zu Berlin, ÄMP' : 'e.g. Staatliche Museen zu Berlin, ÄMP'"
                 />
               </div>
             </div>
@@ -663,6 +740,8 @@ import {
   saveGlobalRights,
   CC_LICENCES,
   resolveLicenceUri,
+  isPublicDomainMark,
+  getMatchingReproductionRights,
 } from "../utils/sharedState.js";
 
 const props = defineProps({
@@ -696,6 +775,32 @@ const isCustomLicence = computed(() => {
     (l) => l.uriDe === globalRights.licence || l.uriEn === globalRights.licence,
   );
 });
+
+const isCustomHaLicence = computed(() => {
+  if (!globalRights.haLicence) return false;
+  return !CC_LICENCES.some(
+    (l) => l.uriDe === globalRights.haLicence || l.uriEn === globalRights.haLicence,
+  );
+});
+
+const onGlobalLicenceChange = () => {
+  const matched = getMatchingReproductionRights(globalRights.licence, props.locale);
+  if (matched) {
+    globalRights.reproductionRights = matched;
+  }
+};
+
+const onGlobalHaLicenceChange = () => {
+  const matched = getMatchingReproductionRights(globalRights.haLicence, props.locale);
+  if (matched) {
+    globalRights.haReproductionRights = matched;
+  }
+};
+
+const setHaPublicDomainMark = () => {
+  globalRights.haLicence = resolveLicenceUri("PDM 1.0", props.locale);
+  globalRights.haReproductionRights = getMatchingReproductionRights("PDM 1.0", props.locale);
+};
 
 const emitClose = () => {
   try {
@@ -742,47 +847,49 @@ const copyGlobalHaToTarget = (target) => {
   if (!target) return;
   target["recordInformation.metadataRights"] =
     globalRights.metadataRights || "";
-  target["rights.licence"] =
-    resolveLicenceUri(globalRights.licence, props.locale) || "";
-  target["rights.copyrightCreditLine"] =
-    globalRights.haCopyrightCreditLine ||
-    globalRights.copyrightCreditLine ||
-    "";
-  target["rights.accessRights"] =
-    globalRights.haAccessRights || globalRights.accessRights || "";
-  target["rights.reproductionRights"] =
-    globalRights.haReproductionRights || globalRights.reproductionRights || "";
+  // NEVER overwrite an existing Public Domain Mark on a Heritage Asset with the digital data license!
+  if (globalRights.haLicence) {
+    target["rights.licence"] =
+      resolveLicenceUri(globalRights.haLicence, props.locale) || "";
+  } else if (!isPublicDomainMark(target["rights.licence"])) {
+    target["rights.licence"] =
+      target["rights.licence"] || resolveLicenceUri("PDM 1.0", props.locale);
+  }
+  if (globalRights.haCopyrightCreditLine) {
+    target["rights.copyrightCreditLine"] = globalRights.haCopyrightCreditLine;
+  }
+  if (globalRights.haAccessRights) {
+    target["rights.accessRights"] = globalRights.haAccessRights;
+  }
+  if (globalRights.haReproductionRights) {
+    target["rights.reproductionRights"] = globalRights.haReproductionRights;
+  }
 };
 
 const applyPreset = (type) => {
   const isEn = props.locale === "en";
+  globalRights.metadataRights = "CC0 1.0 Universal";
+  globalRights.accessRights = "Open access";
   if (type === "ccby") {
-    globalRights.metadataRights = "CC0 1.0 Universal";
-    globalRights.licence = isEn
-      ? "https://creativecommons.org/licenses/by/4.0/deed.en"
-      : "https://creativecommons.org/licenses/by/4.0/deed.de";
-    globalRights.accessRights = "Open access";
-    globalRights.reproductionRights = isEn
-      ? "Free use for science and research citing the source"
-      : "Freie Nutzung für Wissenschaft und Forschung unter Nennung der Quelle";
+    globalRights.licence = resolveLicenceUri("CC BY 4.0", props.locale);
   } else if (type === "cc0") {
-    globalRights.metadataRights = "CC0 1.0 Universal";
-    globalRights.licence = isEn
-      ? "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
-      : "https://creativecommons.org/publicdomain/zero/1.0/deed.de";
-    globalRights.accessRights = "Open access";
-    globalRights.reproductionRights = isEn
-      ? "Public Domain"
-      : "Gemeinfrei / Public Domain";
+    globalRights.licence = resolveLicenceUri("CC0 1.0", props.locale);
   } else if (type === "ccbysa") {
-    globalRights.metadataRights = "CC0 1.0 Universal";
-    globalRights.licence = isEn
-      ? "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
-      : "https://creativecommons.org/licenses/by-sa/4.0/deed.de";
-    globalRights.accessRights = "Open access";
-    globalRights.reproductionRights = isEn
-      ? "ShareAlike under same conditions"
-      : "Weitergabe unter gleichen Bedingungen";
+    globalRights.licence = resolveLicenceUri("CC BY-SA 4.0", props.locale);
+  } else if (type === "ccbyncsa") {
+    globalRights.licence = resolveLicenceUri("CC BY-NC-SA 4.0", props.locale);
+  }
+  globalRights.reproductionRights = getMatchingReproductionRights(
+    globalRights.licence,
+    props.locale,
+  );
+  // Keep physical heritage assets in Public Domain Mark 1.0 by default unless explicitly overridden
+  if (!globalRights.haLicence) {
+    globalRights.haLicence = resolveLicenceUri("PDM 1.0", props.locale);
+    globalRights.haReproductionRights = getMatchingReproductionRights(
+      "PDM 1.0",
+      props.locale,
+    );
   }
 };
 
