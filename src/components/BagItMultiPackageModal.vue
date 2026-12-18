@@ -499,12 +499,19 @@
                 <select
                   v-model="selectedLicense"
                   class="select select-bordered select-sm w-full text-xs"
+                  :class="{ 'select-warning': !selectedLicense }"
                 >
+                  <option value="" disabled>
+                    {{ isDe ? "— Bitte Lizenz wählen —" : "— Select license —" }}
+                  </option>
                   <option v-for="lic in BONNDATA_LICENSES" :key="lic.name" :value="lic.name">
                     {{ lic.name }}
                   </option>
                 </select>
-                <div class="text-[11px] text-base-content/60 font-mono truncate">
+                <div v-if="!selectedLicense" class="text-[11px] text-warning font-semibold">
+                  ⚠️ {{ isDe ? "Keine Lizenz im Projekt gesetzt!" : "No license set in project!" }}
+                </div>
+                <div v-else class="text-[11px] text-base-content/60 font-mono truncate">
                   {{ zenodoConfig.baseUrl.replace(/^https?:\/\//, "") }} · ≤ 50 GB
                 </div>
               </div>
@@ -758,7 +765,11 @@
                 <select
                   v-model="selectedLicense"
                   class="select select-bordered select-sm w-full text-xs"
+                  :class="{ 'select-warning': !selectedLicense }"
                 >
+                  <option value="" disabled>
+                    {{ isDe ? "— Bitte Lizenz wählen —" : "— Select license —" }}
+                  </option>
                   <option
                     v-for="lic in BONNDATA_LICENSES"
                     :key="lic.name"
@@ -767,7 +778,10 @@
                     {{ lic.name }}
                   </option>
                 </select>
-                <div class="text-[11px] text-base-content/60 font-mono truncate">
+                <div v-if="!selectedLicense" class="text-[11px] text-warning font-semibold">
+                  ⚠️ {{ isDe ? "Keine Lizenz im Projekt gesetzt!" : "No license set in project!" }}
+                </div>
+                <div v-else class="text-[11px] text-base-content/60 font-mono truncate">
                   v{{ groupMeta.datasetVersion || "1" }} · {{ bonnDataBaseUrl.replace(/^https?:\/\//, "") }}
                 </div>
               </div>
@@ -1538,7 +1552,7 @@ const allowedLanguages = ref([
   { locale: "de-DE", title: "German (Germany)" },
 ]);
 const selectedLanguage = ref("en");
-const selectedLicense = ref("CC BY-SA 4.0");
+const selectedLicense = ref("");
 const selectedDfgSubject = ref("111-04");
 const authorCandidates = computed(() =>
   extractBonnDataAuthorCandidates(props.exportData || {}),
@@ -1571,8 +1585,11 @@ watch(
 );
 watch(selectedLicense, (newLicName) => {
   const found = BONNDATA_LICENSES.find((l) => l.name === newLicName);
-  if (found?.uri && groupMeta.value) {
-    groupMeta.value.licence = found.uri.replace(/^http:\/\//i, "https://");
+  if (groupMeta.value) {
+    groupMeta.value.licence = found?.uri
+      ? found.uri.replace(/^http:\/\//i, "https://")
+      : "";
+    groupMeta.value.missingLicence = !groupMeta.value.licence;
   }
 });
 const draftRemoteSummary = ref("");
@@ -1750,7 +1767,7 @@ const reinitializeFromRecord = () => {
     props.exportData?.globalRights?.licence ||
     "";
   const mapped = mapLicence(rawLic, { strict: true });
-  selectedLicense.value = mapped ? mapped.name : "CC BY-SA 4.0";
+  selectedLicense.value = mapped ? mapped.name : "";
   resetStepStatuses();
 };
 

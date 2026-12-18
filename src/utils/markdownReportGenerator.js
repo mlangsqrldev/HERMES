@@ -1,5 +1,6 @@
 import { jsPDF } from "jspdf";
 import { resolveTermUri, resolveTermList } from "./termResolver.js";
+import { DAP_DIMENSIONS } from "./dapDimensions.js";
 
 // Rock-solid helper to safely extract clean string from strings, arrays, or multilingual CARARE objects
 function extractCleanText(val, fallback = "—") {
@@ -672,76 +673,13 @@ export function generateMarkdownReport(allData = {}, locale = "de") {
       : "The Digital Authenticity Profile systematically documents the translation from material evidence to digital representation."
   }\n\n`;
 
-  const dapDefs = [
-    {
-      id: "DAP-1",
-      phase: isDe
-        ? "Reference (vor der Digitalisierung)"
-        : "Reference (Pre-Capture)",
-      name: isDe
-        ? "DAP-1: Materielle Spuren & Merkmale"
-        : "DAP-1: Material Traces & Features",
-      question: isDe
-        ? "Welche materielle Evidenz seiner Geschichte trägt das Objekt (Beschädigungen, Bearbeitungs- und Gebrauchsspuren, Restaurierungen)?"
-        : "What material evidence of its history does the asset carry?",
-    },
-    {
-      id: "DAP-2",
-      phase: isDe
-        ? "Capture (während der Digitalisierung)"
-        : "Capture (During Digitisation)",
-      name: isDe
-        ? "DAP-2: Aufnahmeprozess & Erfassungsumfang"
-        : "DAP-2: Acquisition Process & Scope of Capture",
-      question: isDe
-        ? "Was wurde erfasst, was nicht, und warum? (Standflächen, Hohlräume, Sensorauflösung, optische Grenzen)."
-        : "What physical areas were captured, what was omitted, and why?",
-    },
-    {
-      id: "DAP-3",
-      phase: isDe
-        ? "Representation (nach der Digitalisierung)"
-        : "Representation (Post-Capture)",
-      name: isDe
-        ? "DAP-3: Geometrie-Bearbeitung"
-        : "DAP-3: Geometry Processing & Interventions",
-      question: isDe
-        ? "Welche Eingriffe gab es an der Form (Rauschfilterung, Löcherschließung, Dezimierung, Glättung)?"
-        : "What interventions altered the 3D geometry?",
-    },
-    {
-      id: "DAP-4",
-      phase: isDe
-        ? "Representation (nach der Digitalisierung)"
-        : "Representation (Post-Capture)",
-      name: isDe
-        ? "DAP-4: Textur, Shader & Material"
-        : "DAP-4: Texture, Shader & Material Processing",
-      question: isDe
-        ? "Welche Eingriffe gab es an der Oberfläche (Delighting, ColorChecker-Kalibrierung, PBR-Shader, Normal-Maps)?"
-        : "What interventions were performed on texture, lighting and color?",
-    },
-    {
-      id: "DAP-5",
-      phase: isDe ? "Übergreifend" : "Overarching Principles",
-      name: isDe
-        ? "DAP-5: Wissenschaftliche Begründung"
-        : "DAP-5: Scholarly Rationale & Ethical Framework",
-      question: isDe
-        ? "Warum wurde so entschieden (London Charter Prinzip 4, Sevilla-Prinzipien, minimale Intervention)?"
-        : "What methodological principles justified the interventions?",
-    },
-    {
-      id: "DAP-6",
-      phase: isDe ? "Ergebnis" : "Final Balance",
-      name: isDe
-        ? "DAP-6: Abbildungsbilanz & Transformationsgrenzen"
-        : "DAP-6: Balance of Evidence & Transformation Boundaries",
-      question: isDe
-        ? "Was ist aus den Spuren und Merkmalen aus DAP-1 im Endprodukt geworden: erhalten, verändert, verloren oder nicht erfasst?"
-        : "What became of the material traces from DAP-1 in the final 3D asset?",
-    },
-  ];
+  // Canonical 5-Dimension Digital Authenticity Profile (single source of truth shared with ActivityParadata.vue)
+  const dapDefs = DAP_DIMENSIONS.map((d) => ({
+    id: d.id,
+    phase: isDe ? d.phaseDe : d.phaseEn,
+    name: isDe ? d.shortDe : d.shortEn,
+    question: isDe ? d.hintDe : d.hintEn,
+  }));
 
   let totalDapFound = 0;
 

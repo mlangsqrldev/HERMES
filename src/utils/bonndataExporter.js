@@ -317,7 +317,7 @@ export const DFG_SUBJECT_REFINEMENTS = [
   },
 ];
 
-export const mapLicence = (licenceStr, { strict = false } = {}) => {
+export const mapLicence = (licenceStr, { strict = true } = {}) => {
   const s = String(licenceStr || "").trim();
   if (!s) {
     return strict
@@ -333,6 +333,48 @@ export const mapLicence = (licenceStr, { strict = false } = {}) => {
   return {
     name: "CC BY 4.0",
     uri: "http://creativecommons.org/licenses/by/4.0",
+  };
+};
+
+/**
+ * Resolves the single-source dataset license from project/template rights without silent CC fallbacks.
+ * Template/project license (`collectionForm` / `globalRights` / `digitalItems`) is primary;
+ * an explicit `licenseOverride` only applies if provided and emits a mismatch warning if it differs.
+ */
+export const resolveSingleSourceDataLicence = ({
+  collectionForm = {},
+  digitalItems = [],
+  globalRights = {},
+  licenseOverride = "",
+} = {}) => {
+  const templateRaw = String(
+    collectionForm?.["rights.licence"] ||
+      globalRights?.licence ||
+      digitalItems?.[0]?.["rights.licence"] ||
+      "",
+  ).trim();
+  const templateMapped = mapLicence(templateRaw, { strict: true });
+  const overrideMapped = mapLicence(licenseOverride, { strict: true });
+
+  const overrideDiffersFromTemplate = Boolean(
+    templateMapped && overrideMapped && templateMapped.name !== overrideMapped.name,
+  );
+  // Single source: prefer template license when set unless an explicit override is passed
+  const effective = overrideMapped || templateMapped || null;
+  const missingLicence = !effective;
+  let warning = "";
+  if (missingLicence) {
+    warning =
+      "No dataset license configured in template/project rights. Please set a license explicitly (no silent CC default is injected).";
+  } else if (overrideDiffersFromTemplate) {
+    warning = `Export license (${overrideMapped.name}) differs from template/project license (${templateMapped.name}). Synchronize Rights & Licenses so XML, README, bag-info, and dataset match.`;
+  }
+  return {
+    licenseObj: effective,
+    templateLicenseObj: templateMapped,
+    missingLicence,
+    overrideDiffersFromTemplate,
+    warning,
   };
 };
 
@@ -492,9 +534,15 @@ export function buildBonnDataJson({
   fallbackMeta = {},
 }) {
   const citationFields = [];
-  const licenseObj = mapLicence(
-    licenseOverride || collectionForm?.["rights.licence"] || globalRights?.licence,
-  );
+  const { licenseObj, warning: licenceWarning } = resolveSingleSourceDataLicence({
+    collectionForm,
+    digitalItems,
+    globalRights,
+    licenseOverride,
+  });
+  if (licenceWarning && typeof console !== "undefined") {
+    console.warn("[HERMES BonnData Export]", licenceWarning);
+  }
   // Explicit metadata language (e.g. "en" or "de-DE") drives strict localized selection across all fields
   const preferredLang = String(metadataLanguage || "").trim().toLowerCase().slice(0, 2);
   const isGermanExport = preferredLang === "de";
@@ -1739,11 +1787,15 @@ export function buildBonnDataJson({
       ? "de-DE"
       : "en");
 
+  const datasetVersion = {
+    metadataBlocks,
+  };
+  if (licenseObj) {
+    datasetVersion.license = licenseObj;
+  }
+
   return {
     metadataLanguage: resolvedMetadataLanguage,
-    datasetVersion: {
-      license: licenseObj,
-      metadataBlocks,
-    },
+    datasetVersion,
   };
 }

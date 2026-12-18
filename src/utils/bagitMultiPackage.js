@@ -16,7 +16,7 @@
 
 import { BONNDATA_TEMPLATE_CONFIG } from "./bonndataExporter.js";
 
-export const HERMES_VERSION = "1.38.0";
+export const HERMES_VERSION = "1.38.2";
 
 export const PACKAGE_ROLE_PRESETS = [
   {
@@ -350,11 +350,12 @@ export function inferDefaultPackagePlan({
   const primaryContact =
     allContacts.find((c) => c && (c.email || c.name)) || {};
 
+  // Single source of truth: NEVER silently inject CC BY-SA 4.0 when license is missing!
   const licenceRaw = String(
     collectionForm["rights.licence"] ||
       globalRights?.licence ||
       digitalItems[0]?.["rights.licence"] ||
-      "https://creativecommons.org/licenses/by-sa/4.0/",
+      "",
   ).trim();
 
   const simGeom = detectSimulatedGeometryFromActivities(activityItems);
@@ -403,6 +404,7 @@ export function inferDefaultPackagePlan({
       datasetVersion: "1",
       dapDimensionCount: dapCount,
       licence: licenceRaw,
+      missingLicence: !licenceRaw,
       embedProvenance: true,
       containsSimulatedGeometry: simGeom.found,
       simulatedGeometryNote: simGeom.note,
@@ -880,9 +882,7 @@ export function buildFallbackCarareXml(
     groupMeta?.sourceOrganization ||
       "Bonn Center for Digital Humanities (BCDH), University of Bonn",
   );
-  const licence = escapeXml(
-    groupMeta?.licence || "https://creativecommons.org/licenses/by-sa/4.0/",
-  );
+  const licence = escapeXml(String(groupMeta?.licence || "").trim());
   const extUrl = normalizeDoiToUrl(groupMeta?.externalIdentifier || "");
 
   const drBlocks = activeDataPackages.map((pkg, idx) => {
@@ -913,9 +913,13 @@ export function buildFallbackCarareXml(
       "      <format>application/gzip</format>",
       `      <link>${linkVal}</link>`,
       `      <object>${objVal}</object>`,
-      "      <rights>",
-      `        <licence lang="en">${licence}</licence>`,
-      "      </rights>",
+      ...(licence
+        ? [
+            "      <rights>",
+            `        <licence lang="en">${licence}</licence>`,
+            "      </rights>",
+          ]
+        : []),
       ...(groupMeta?.objectUri
         ? [`      <isRepresentationOf>${escapeXml(groupMeta.objectUri)}</isRepresentationOf>`]
         : []),
@@ -946,9 +950,13 @@ export function buildFallbackCarareXml(
     `      <title lang="en" preferred="true">${title}</title>`,
     `      <source lang="en">${source}</source>`,
     ...(contactsBlock ? [contactsBlock] : []),
-    "      <rights>",
-    `        <licence lang="en">${licence}</licence>`,
-    "      </rights>",
+    ...(licence
+      ? [
+          "      <rights>",
+          `        <licence lang="en">${licence}</licence>`,
+          "      </rights>",
+        ]
+      : []),
     '      <language lang="en">en</language>',
     "      <creation>",
     `        <createdOn>${escapeXml(baggingDate)}</createdOn>`,
