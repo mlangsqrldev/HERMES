@@ -1,0 +1,44 @@
+{
+  "title": "HERMES – Heritage Metadata Entry System",
+  "version": "1.38.2",
+  "upload_type": "software",
+  "license": "mit-license",
+  "description": "HERMES (Heritage Metadata Entry System) is a desktop/web metadata authoring and packaging application for 3D cultural heritage documentation developed at the Bonn Center for Digital Humanities (BCDH, University of Bonn) in collaboration with the Staatliche Museen zu Berlin (SMB). Version 1.38.2 includes CARARE 2.0.6 XML validation, RFC 8493 multi-package BagIt export, bilingual Digital Authenticity Profile (DAP 1–5) support, single-source licence handling with Public Domain Mark 1.0 for heritage assets, controlled vocabulary integration (HECTOR, Kerameikos.org, iDAI.chronontology, Getty AAT), BonnData/Dataverse API tooling & SOPs, and an automated NFDI4Objects CIDOC-CRM/CRMdig RDF harvester.",
+  "creators": [
+    {
+      "name": "Lang, Matthias",
+      "affiliation": "Bonn Center for Digital Humanities (BCDH), University of Bonn",
+      "orcid": "0000-0003-3047-2722"
+    },
+    {
+      "name": "Salcedo Paparoni, Ana Valentina",
+      "affiliation": "Staatliche Museen zu Berlin, SMB",
+      "orcid": "0009-0007-3831-0986"
+    },
+    {
+      "name": "Pathé, Philippe",
+      "affiliation": "Bonn Center for Digital Humanities (BCDH), University of Bonn",
+      "orcid": "0009-0007-2582-964X"
+    },
+    {
+      "name": "Grigowski, Edouard",
+      "affiliation": "Bonn Center for Digital Humanities (BCDH), University of Bonn",
+      "orcid": "0000-0001-8640-3123"
+    }
+  ],
+  "keywords": [
+    "cultural heritage",
+    "3D digitization",
+    "CARARE 2.0.6",
+    "BagIt",
+    "RFC 8493",
+    "Digital Authenticity Profile",
+    "CIDOC CRM",
+    "CRMdig",
+    "NFDI4Objects",
+    "BonnData",
+    "Dataverse",
+    "SKOS",
+    "HECTOR"
+  ]
+}

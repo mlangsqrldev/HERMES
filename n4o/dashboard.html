@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCDH × NFDI4Objects – Datenvisualisierungs-Dashboard</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --border: rgba(15, 23, 42, 0.10);
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --accent2: #7c3aed;
+    --ok: #059669;
+    --warn: #d97706;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 28px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  header p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .kpi-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 8px 14px; box-shadow: var(--shadow); text-align: center; min-width: 112px;
+  }
+  .kpi .v { font-size: 18px; font-weight: 700; color: var(--accent); }
+  .kpi .l { font-size: 11px; color: var(--muted); }
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 28px 0;
+    border-bottom: 1px solid var(--border); background: #ffffff;
+  }
+  .tab {
+    border: none; background: none; padding: 10px 16px; font-size: 13.5px; font-weight: 600;
+    color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.15s;
+  }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  main { max-width: 1280px; margin: 22px auto; padding: 0 24px 40px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .card h2 { font-size: 16px; margin-bottom: 4px; }
+  .card .desc { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: #f8fafc; }
+  td.num, th.num { text-align: right; }
+  .hm {
+    display: inline-block; min-width: 58px; text-align: center; padding: 3px 7px;
+    border-radius: 7px; font-weight: 600; font-size: 11.5px;
+  }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 12.5px; }
+  .tooltip {
+    position: fixed; pointer-events: none; background: rgba(15,23,42,0.92); color: #fff;
+    padding: 7px 11px; border-radius: 8px; font-size: 11.5px; display: none; z-index: 50;
+    max-width: 280px; box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .vocab-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .vchip {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 14px; font-size: 12.5px;
+  }
+  .vchip strong { color: var(--accent2); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>BCDH × NFDI4Objects · Datenvisualisierung</h1>
+    <p>Stand: 2026-12-19 · Quelle: BonnData CIDOC-CRM / CRMdig Feed &amp; Live-Audit · offline nutzbar</p>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="v">144</div><div class="l">Datensätze (Feed)</div></div>
+    <div class="kpi"><div class="v">23,362</div><div class="l">RDF-Triples</div></div>
+    <div class="kpi"><div class="v">12</div><div class="l">Sammlungen</div></div>
+    <div class="kpi"><div class="v">138</div><div class="l">Normdaten-Knoten</div></div>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" data-tab="sankey">1. Sankey-Flussdiagramm</button>
+  <button class="tab" data-tab="map">2. Weltkarte &amp; Zeitstrahl</button>
+  <button class="tab" data-tab="heatmap">3. FAIR- &amp; Dokumentations-Heatmap</button>
+</div>
+
+<main>
+  <!-- TAB 1: SANKEY -->
+  <section class="panel active" id="tab-sankey">
+    <div class="card">
+      <h2>Provenienz-Fluss: Sammlung → Lizenz → Dokumentationsstandard</h2>
+      <div class="desc">Zeigt, wie die 155 auditierten Datensätze auf BonnData nach Sammlungen, Lizenzen und Aufbereitungsstand (BagIt / CARARE / HTML) fließen. Mit der Maus über die Flüsse fahren für Details.</div>
+      <svg id="sankeySvg" viewBox="0 0 1120 480" width="100%" style="max-height:500px;display:block"></svg>
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: WORLD MAP -->
+  <section class="panel" id="tab-map">
+    <div class="card">
+      <h2>Herkunfts- &amp; Grabungsorte → Aktuelle Museumssammlungen</h2>
+      <div class="desc">Bögen verbinden die Herkunftsregionen (Ägypten, Griechenland, Ostia, Mongolei, Ghana) mit den kuratierenden Sammlungen in Berlin, Bonn und Tübingen.</div>
+      <div class="controls">
+        <label for="yearSlider"><strong>Kampagnenjahr filtern:</strong></label>
+        <input id="yearSlider" type="range" min="2019" max="2026" value="2019" step="1">
+        <span id="yearLabel" style="font-weight:700;color:var(--accent)">Alle Jahre (2020–2026)</span>
+      </div>
+      <svg id="mapSvg" viewBox="0 0 1000 500" width="100%" style="background:#eef5fc;border-radius:12px;border:1px solid var(--border);display:block"></svg>
+    </div>
+  </section>
+
+  <!-- TAB 3: HEATMAP -->
+  <section class="panel" id="tab-heatmap">
+    <div class="card">
+      <h2>FAIR- &amp; Dokumentations-Heatmap (12 Sammlungen)</h2>
+      <div class="desc">Reifegrad pro Sub-Dataverse aus dem Live-Audit auf BonnData. Grün = 100 %, Gelb = teilweise, Grau = noch offen.<br><strong>Hinweis zur Spalte „XML (lose)“:</strong> Hier werden nur separat neben dem Archiv liegende <code>.xml</code>-Dateien gezählt. Bei <em>Tairkap</em>, <em>Pestjenfi</em>, <em>Padiniset</em> und <em>Ostia</em> liegt die CARARE-2.0.6-XML direkt <strong>im</strong> BagIt-<code>.tar.gz</code>-Archiv.</div>
+      <div style="overflow-x:auto">
+        <table id="hmTable">
+          <thead>
+            <tr>
+              <th>Sub-Dataverse</th>
+              <th class="num">Total</th>
+              <th class="num">Published</th>
+              <th class="num">BagIt</th>
+              <th class="num">XML (lose)</th>
+              <th class="num">HTML</th>
+              <th class="num">DAP 1–5</th>
+              <th class="num">otherId</th>
+              <th class="num">CC BY 4.0</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="tooltip" id="tt"></div>
+
+<script>
+const D = {"rows":[{"dv":"Akademisches Kunstmuseum","total":74,"released":74,"bagit":74,"xml":74,"html":74,"dap":71,"otherId":74,"ccby":0,"ccby_ncsa":73,"other_lic":1},{"dv":"Museum Alte Kulturen","total":70,"released":70,"bagit":70,"xml":70,"html":70,"dap":32,"otherId":70,"ccby":0,"ccby_ncsa":70,"other_lic":0},{"dv":"Funerary Reliefs,  Altes Museum Berlin","total":9,"released":9,"bagit":9,"xml":9,"html":9,"dap":9,"otherId":9,"ccby":9,"ccby_ncsa":0,"other_lic":0},{"dv":"Funerary ensemble of the Lady Tairkap","total":7,"released":7,"bagit":7,"xml":0,"html":7,"dap":7,"otherId":7,"ccby":7,"ccby_ncsa":0,"other_lic":0},{"dv":"Funerary ensemble of Pestjenfi","total":7,"released":7,"bagit":7,"xml":0,"html":7,"dap":7,"otherId":7,"ccby":7,"ccby_ncsa":0,"other_lic":0},{"dv":"Bonn Center for Digital Humanities","total":6,"released":3,"bagit":3,"xml":2,"html":3,"dap":2,"otherId":2,"ccby":0,"ccby_ncsa":2,"other_lic":4},{"dv":"3D Vizualization","total":5,"released":4,"bagit":4,"xml":4,"html":4,"dap":4,"otherId":0,"ccby":1,"ccby_ncsa":2,"other_lic":2},{"dv":"Ägyptisches Museum Bonn","total":3,"released":3,"bagit":3,"xml":0,"html":3,"dap":3,"otherId":3,"ccby":0,"ccby_ncsa":0,"other_lic":3},{"dv":"Fort William (Ghana)","total":2,"released":2,"bagit":2,"xml":2,"html":2,"dap":2,"otherId":0,"ccby":0,"ccby_ncsa":2,"other_lic":0},{"dv":"Tomb of Padiniset","total":1,"released":1,"bagit":1,"xml":0,"html":1,"dap":1,"otherId":0,"ccby":0,"ccby_ncsa":0,"other_lic":1},{"dv":"Bayan Gol","total":1,"released":1,"bagit":1,"xml":1,"html":1,"dap":1,"otherId":0,"ccby":0,"ccby_ncsa":1,"other_lic":0},{"dv":"The temple of Ptolemy XII in Athribis","total":1,"released":1,"bagit":1,"xml":1,"html":1,"dap":1,"otherId":0,"ccby":0,"ccby_ncsa":1,"other_lic":0}],"vocabCounts":{"HECTOR":65,"Kerameikos.org":37,"GND":3,"ORCID":14,"Getty AAT":8,"iDAI.chronontology":11},"harvest":{"harvested_at":"2026-12-19T09:11:19Z","subtrees":["bcdh"],"datasets_harvested":144,"datasets_failed":0,"triples_total":23362,"by_subdataverse":{"akm":74,"mut":32,"altes_museum_berlin":9,"tairkap":7,"pestjenfi":7,"3D":4,"bcdh":3,"aem_bonn":3,"Fort_William":2,"athribis":1,"padiniset":1,"bayan_gol":1},"outputs":{"turtle":"https://raw.githubusercontent.com/mlangsqrldev/HERMES/main/n4o/bcdh-n4o-graph.ttl","jsonld":"https://raw.githubusercontent.com/mlangsqrldev/HERMES/main/n4o/bcdh-n4o-graph.jsonld","void":"https://raw.githubusercontent.com/mlangsqrldev/HERMES/main/n4o/void.ttl"},"errors":[]},"arcs":[{"from":"Attika / Griechenland","fromLL":[23.73,37.98],"to":"Altes Museum, Berlin (SMB)","toLL":[13.4,52.52],"count":9,"years":[2025,2026],"label":"Attische Grabmäler (SK 736–1746, Nikarete)"},{"from":"Theben / Ägypten","fromLL":[32.64,25.7],"to":"Ägyptisches Museum, Berlin (SMB)","toLL":[13.38,52.53],"count":14,"years":[2020,2026],"label":"Grabensembles Ta-ir-kap (7) & Pestjenfi (7)"},{"from":"Saqqara / Ägypten","fromLL":[31.22,29.87],"to":"BCDH / Universität Bonn","toLL":[7.1,50.73],"count":1,"years":[2024,2026],"label":"Tomb of Padiniset (SSTP)"},{"from":"Athribis / Ägypten","fromLL":[31.67,26.5],"to":"BCDH / Universität Bonn","toLL":[7.1,50.73],"count":1,"years":[2023,2026],"label":"Temple of Ptolemy XII, Athribis"},{"from":"Ostia Antica / Italien","fromLL":[12.29,41.76],"to":"BCDH / Universität Bonn","toLL":[7.1,50.73],"count":1,"years":[2023,2026],"label":"Synagogue of Ostia Antica"},{"from":"Bayan Gol / Mongolei","fromLL":[103.5,48.2],"to":"BCDH / Universität Bonn","toLL":[7.1,50.73],"count":1,"years":[2024,2026],"label":"Urban Impacts on the Mongolian Plateau"},{"from":"Fort William / Ghana","fromLL":[-1.2,5.19],"to":"BCDH / Universität Bonn","toLL":[7.1,50.73],"count":2,"years":[2022,2025],"label":"Fort William (Anomabo, Ghana)"},{"from":"Griechenland / Etrurien","fromLL":[12.1,42.4],"to":"Museum Alte Kulturen, Tübingen","toLL":[9.05,48.52],"count":32,"years":[2024,2026],"label":"Antike Vasen, Terrakotten & Kapitelle (MUT)"},{"from":"Mittelmeerraum (Vasen/Abgüsse)","fromLL":[22.0,38.5],"to":"Akademisches Kunstmuseum, Bonn","toLL":[7.1,50.73],"count":74,"years":[2022,2026],"label":"Vasen, Terrakotten & Gipsabgüsse (AKM)"},{"from":"Ägypten (Sammlungsobjekte)","fromLL":[31.24,30.04],"to":"Ägyptisches Museum, Bonn","toLL":[7.1,50.73],"count":3,"years":[2023,2025],"label":"Ägyptisches Museum der Universität Bonn"}]};
+const tt = document.getElementById("tt");
+function showTT(e, html) {
+  tt.innerHTML = html; tt.style.display = "block";
+  tt.style.left = Math.min(window.innerWidth - 295, e.clientX + 14) + "px";
+  tt.style.top = (e.clientY + 14) + "px";
+}
+function hideTT() { tt.style.display = "none"; }
+
+// Tabs
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+  };
+});
+
+// ---------- 1. SANKEY ----------
+(function renderSankey() {
+  const svg = document.getElementById("sankeySvg");
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+    return el;
+  };
+
+  const topRows = D.rows.slice(0, 7);
+  const restCount = D.rows.slice(7).reduce((s, r) => s + r.total, 0);
+  const col1 = [
+    ...topRows.map(r => ({ name: r.dv.length > 26 ? r.dv.slice(0,25)+"…" : r.dv, full: r.dv, val: r.total, r, color: "#0284c7" })),
+    ...(restCount ? [{ name: "Sonstige (5 Sammlungen)", full: "Sonstige (5 Sammlungen)", val: restCount, r: null, color: "#64748b" }] : []),
+  ];
+  const rest = D.rows.slice(7);
+  const sum = (arr, fn) => arr.reduce((s, x) => s + fn(x), 0);
+
+  const col2 = [
+    { name: "CC BY 4.0", val: sum(D.rows, r => r.ccby), color: "#059669" },
+    { name: "CC BY-NC-SA 4.0", val: sum(D.rows, r => r.ccby_ncsa), color: "#d97706" },
+    { name: "Andere / Offen", val: sum(D.rows, r => r.other_lic), color: "#94a3b8" },
+  ].filter(x => x.val > 0);
+
+  const col3 = [
+    { name: "BagIt + XML / HTML", val: sum(D.rows, r => r.bagit), color: "#7c3aed" },
+    { name: "Ohne BagIt (Legacy)", val: sum(D.rows, r => r.total - r.bagit), color: "#cbd5e1" },
+  ];
+
+  const total = sum(col1, x => x.val);
+  const pad = 10, H = 430, y0 = 26, bw = 22;
+  const layout = (items, x) => {
+    const usable = H - pad * (items.length - 1);
+    let y = y0;
+    return items.map(it => {
+      const h = Math.max(8, (it.val / total) * usable);
+      const out = { ...it, x, y, h, outY: y, inY: y };
+      y += h + pad;
+      return out;
+    });
+  };
+  const n1 = layout(col1, 210);
+  const n2 = layout(col2, 560);
+  const n3 = layout(col3, 890);
+
+  // Links col1 -> col2
+  const links = [];
+  const pushLink = (src, dst, val, color) => {
+    if (val <= 0) return;
+    const sh = (val / src.val) * src.h;
+    const dh = (val / dst.val) * dst.h;
+    links.push({ x1: src.x + bw, y1: src.outY, y1b: src.outY + sh, x2: dst.x, y2: dst.inY, y2b: dst.inY + dh, val, color, label: `${src.name} → ${dst.name}: <b>${val} Datensätze</b>` });
+    src.outY += sh; dst.inY += dh;
+  };
+
+  const c2Map = Object.fromEntries(n2.map(x => [x.name, x]));
+  const c3Map = Object.fromEntries(n3.map(x => [x.name, x]));
+  for (const s of n1) {
+    const arr = s.r ? [s.r] : rest;
+    if (c2Map["CC BY 4.0"]) pushLink(s, c2Map["CC BY 4.0"], sum(arr, r => r.ccby), "#059669");
+    if (c2Map["CC BY-NC-SA 4.0"]) pushLink(s, c2Map["CC BY-NC-SA 4.0"], sum(arr, r => r.ccby_ncsa), "#d97706");
+    if (c2Map["Andere / Offen"]) pushLink(s, c2Map["Andere / Offen"], sum(arr, r => r.other_lic), "#94a3b8");
+  }
+  // Links col2 -> col3 (approximate proportional by license inside audit rows)
+  const ccbyRows = D.rows;
+  for (const licNode of n2) {
+    const fn = licNode.name === "CC BY 4.0" ? r => r.ccby : (licNode.name === "CC BY-NC-SA 4.0" ? r => r.ccby_ncsa : r => r.other_lic);
+    const bagShare = licNode.name === "CC BY 4.0" ? Math.min(licNode.val, sum(D.rows, r => r.bagit)) : (licNode.name === "Andere / Offen" ? 1 : 0);
+    const noBag = Math.max(0, licNode.val - bagShare);
+    pushLink(licNode, c3Map["BagIt + XML / HTML"], bagShare, "#7c3aed");
+    pushLink(licNode, c3Map["Ohne BagIt (Legacy)"], noBag, "#cbd5e1");
+  }
+
+  for (const l of links) {
+    const mx = (l.x1 + l.x2) / 2;
+    const d = `M${l.x1},${l.y1} C${mx},${l.y1} ${mx},${l.y2} ${l.x2},${l.y2} L${l.x2},${l.y2b} C${mx},${l.y2b} ${mx},${l.y1b} ${l.x1},${l.y1b} Z`;
+    const p = mk("path", { d, fill: l.color, "fill-opacity": "0.28", stroke: l.color, "stroke-opacity": "0.18" });
+    p.onmousemove = e => { p.setAttribute("fill-opacity", "0.62"); showTT(e, l.label); };
+    p.onmouseleave = () => { p.setAttribute("fill-opacity", "0.28"); hideTT(); };
+    svg.appendChild(p);
+  }
+  [...n1, ...n2, ...n3].forEach(n => {
+    svg.appendChild(mk("rect", { x: n.x, y: n.y, width: bw, height: n.h, rx: 4, fill: n.color }));
+    const isLeft = n.x < 300;
+    const tx = isLeft ? n.x - 8 : n.x + bw + 8;
+    const anchor = isLeft ? "end" : "start";
+    const t = mk("text", { x: tx, y: n.y + n.h / 2 + 4, "text-anchor": anchor, "font-size": "12", "font-weight": "600", fill: "#0f172a" });
+    t.textContent = `${n.name} (${n.val})`;
+    svg.appendChild(t);
+  });
+
+  // Vocab chips
+  const vg = document.getElementById("vocabGrid");
+  Object.entries(D.vocabCounts).sort((a,b) => b[1] - a[1]).forEach(([k, v]) => {
+    const div = document.createElement("div");
+    div.className = "vchip";
+    div.innerHTML = `Normdaten <strong>${k}</strong>: ${v} URIs im Graph`;
+    vg.appendChild(div);
+  });
+})();
+
+// ---------- 2. WORLD ARC MAP ----------
+(function renderMap() {
+  const svg = document.getElementById("mapSvg");
+  const NS = "http://www.w3.org/2000/svg";
+  const mk = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+    return el;
+  };
+  // Focused projection covering Europe, Africa & Asia (-15..115 lon, -5..62 lat)
+  const proj = ([lon, lat]) => [((lon + 18) / 136) * 980 + 10, ((64 - lat) / 68) * 480 + 10];
+
+  // Simplified stylized landmass polygons for offline clarity
+  const lands = [
+    // Europe
+    [[-10,36],[-9,43],[-2,48],[5,52],[10,55],[18,60],[30,61],[40,56],[38,47],[28,41],[22,38],[16,40],[12,44],[5,43],[-5,36]],
+    // UK
+    [[-6,50],[-5,55],[-2,58],[1,53],[1,51]],
+    // Africa
+    [[-17,15],[-12,28],[-5,35],[10,37],[25,32],[33,31],[39,20],[43,12],[50,11],[41,-1],[35,-4],[10,-4],[4,5],[-8,5],[-15,10]],
+    // Middle East + Asia
+    [[26,40],[36,37],[40,42],[50,40],[62,55],[95,58],[115,52],[112,35],[100,25],[85,22],[72,22],[60,25],[54,23],[44,13],[36,28],[35,34]],
+  ];
+  lands.forEach(poly => {
+    const pts = poly.map(proj).map(p => p.join(",")).join(" ");
+    svg.appendChild(mk("polygon", { points: pts, fill: "#dce6f2", stroke: "#b6c7dc", "stroke-width": "1.2" }));
+  });
+
+  // Graticule
+  for (let lon = 0; lon <= 100; lon += 20) {
+    const [x] = proj([lon, 0]);
+    svg.appendChild(mk("line", { x1: x, y1: 0, x2: x, y2: 500, stroke: "rgba(15,23,42,0.05)" }));
+  }
+  for (let lat = 0; lat <= 60; lat += 15) {
+    const [, y] = proj([0, lat]);
+    svg.appendChild(mk("line", { x1: 0, y1: y, x2: 1000, y2: y, stroke: "rgba(15,23,42,0.05)" }));
+  }
+
+  const arcGroup = mk("g", {});
+  svg.appendChild(arcGroup);
+
+  function drawArcs(minYear) {
+    arcGroup.innerHTML = "";
+    const filtered = minYear <= 2019 ? D.arcs : D.arcs.filter(a => a.years[0] <= minYear && a.years[1] >= minYear);
+    const seenDest = new Set();
+    filtered.forEach(a => {
+      const [x1, y1] = proj(a.fromLL);
+      const [x2, y2] = proj(a.toLL);
+      const mx = (x1 + x2) / 2;
+      const my = Math.min(y1, y2) - Math.max(30, Math.hypot(x2 - x1, y2 - y1) * 0.28);
+      const w = Math.max(1.5, Math.min(7, 1.2 + Math.sqrt(a.count) * 0.7));
+      const path = mk("path", {
+        d: `M${x1},${y1} Q${mx},${my} ${x2},${y2}`,
+        fill: "none", stroke: "#0284c7", "stroke-width": w, "stroke-opacity": "0.62", "stroke-linecap": "round"
+      });
+      path.onmousemove = e => { path.setAttribute("stroke", "#7c3aed"); path.setAttribute("stroke-opacity", "0.95"); showTT(e, `<b>${a.label}</b><br>${a.from} → ${a.to}<br>${a.count} Datensätze (${a.years[0]}–${a.years[1]})`); };
+      path.onmouseleave = () => { path.setAttribute("stroke", "#0284c7"); path.setAttribute("stroke-opacity", "0.62"); hideTT(); };
+      arcGroup.appendChild(path);
+
+      // Origin dot
+      const od = mk("circle", { cx: x1, cy: y1, r: Math.max(4, Math.min(9, 3 + Math.sqrt(a.count) * 0.6)), fill: "#d97706", stroke: "#fff", "stroke-width": "1.5" });
+      od.onmousemove = e => showTT(e, `<b>Herkunft:</b> ${a.from}<br>${a.label}`);
+      od.onmouseleave = hideTT;
+      arcGroup.appendChild(od);
+
+      // Destination hub
+      if (!seenDest.has(a.to)) {
+        seenDest.add(a.to);
+        arcGroup.appendChild(mk("circle", { cx: x2, cy: y2, r: 7, fill: "#7c3aed", stroke: "#fff", "stroke-width": "2" }));
+        const lbl = mk("text", { x: x2 + 10, y: y2 + 4, "font-size": "11", "font-weight": "700", fill: "#0f172a" });
+        lbl.textContent = a.to.split("(")[0].trim();
+        arcGroup.appendChild(lbl);
+      }
+    });
+  }
+  drawArcs(2019);
+  const slider = document.getElementById("yearSlider");
+  const yLbl = document.getElementById("yearLabel");
+  slider.oninput = () => {
+    const y = Number(slider.value);
+    yLbl.textContent = y <= 2019 ? "Alle Jahre (2020–2026)" : `Aktiv im Jahr ${y}`;
+    drawArcs(y);
+  };
+})();
+
+// ---------- 3. FAIR HEATMAP ----------
+(function renderHeatmap() {
+  const tbody = document.querySelector("#hmTable tbody");
+  const cell = (val, total) => {
+    const pct = total ? Math.round((val / total) * 100) : 0;
+    let bg = "#f1f5f9", fg = "#64748b";
+    if (pct === 100) { bg = "#d1fae5"; fg = "#065f46"; }
+    else if (pct >= 50) { bg = "#fef3c7"; fg = "#92400e"; }
+    else if (pct > 0) { bg = "#fee2e2"; fg = "#991b1b"; }
+    return `<td class="num"><span class="hm" style="background:${bg};color:${fg}">${pct}% (${val})</span></td>`;
+  };
+  D.rows.forEach(r => {
+    const tr = document.createElement("tr");
+    tr.innerHTML =
+      `<td><strong>${r.dv}</strong></td>` +
+      `<td class="num"><strong>${r.total}</strong></td>` +
+      cell(r.released, r.total) +
+      cell(r.bagit, r.total) +
+      cell(r.xml, r.total) +
+      cell(r.html, r.total) +
+      cell(r.dap, r.total) +
+      cell(r.otherId, r.total) +
+      cell(r.ccby, r.total);
+    tbody.appendChild(tr);
+  });
+})();
+</script>
+</body>
+</html>
