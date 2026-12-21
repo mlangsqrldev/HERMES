@@ -1,14 +1,14 @@
 {
-  "harvested_at": "2026-12-19T09:11:19Z",
+  "harvested_at": "2026-12-21T10:32:19Z",
   "subtrees": [
     "bcdh"
   ],
-  "datasets_harvested": 144,
+  "datasets_harvested": 182,
   "datasets_failed": 0,
-  "triples_total": 23362,
+  "triples_total": 28178,
   "by_subdataverse": {
     "akm": 74,
-    "mut": 32,
+    "mut": 70,
     "altes_museum_berlin": 9,
     "tairkap": 7,
     "pestjenfi": 7,
@@ -16,9 +16,9 @@
     "bcdh": 3,
     "aem_bonn": 3,
     "Fort_William": 2,
-    "athribis": 1,
     "padiniset": 1,
-    "bayan_gol": 1
+    "bayan_gol": 1,
+    "athribis": 1
   },
   "outputs": {
     "turtle": "https://raw.githubusercontent.com/mlangsqrldev/HERMES/main/n4o/bcdh-n4o-graph.ttl",
