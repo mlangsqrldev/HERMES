@@ -3868,6 +3868,9 @@
 <https://bcdh.uni-bonn.de/n4o/place/e6084b4a75a2> a crm:E53_Place ;
     rdfs:label "Saqqara Necropolis, Tomb of Padiniset (approx. 29.8698 N, 31.2156 E; EPSG:32636), Saqqara, Giza Governorate, Egypt" .
 
+<https://bcdh.uni-bonn.de/n4o/place/e70598b3662d> a crm:E53_Place ;
+    rdfs:label "Kharkhorin, Övörkhangai Province, Mongolia" .
+
 <https://bcdh.uni-bonn.de/n4o/place/f29d1c69d9ee> a crm:E53_Place ;
     rdfs:label "Central Depot SMB (Friedrichshagen), Fürstenwalder Damm 388, Berlin, Berlin, Germany" .
 
@@ -4903,14 +4906,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/19CJEQ#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary relief of a man"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: SK 736" ;
-            crm:P190_has_symbolic_content "SK 736" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:699198" ;
             crm:P190_has_symbolic_content "obj-ha:699198" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347881" ;
-            crm:P190_has_symbolic_content "obj-ac:4347881" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4347881" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: SK 736" ;
+            crm:P190_has_symbolic_content "SK 736" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/323c039b0990>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
@@ -5407,14 +5410,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/2IZ4WS#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary Stele of the Girl Silenis"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: SK 1492" ;
-            crm:P190_has_symbolic_content "SK 1492" ],
+            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4337364" ;
+            crm:P190_has_symbolic_content "obj-ac:4337364" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698284" ;
             crm:P190_has_symbolic_content "obj-ha:698284" ],
         [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4337364" ;
-            crm:P190_has_symbolic_content "obj-ac:4337364" ] ;
+            rdfs:label "SMB Inventory No.: SK 1492" ;
+            crm:P190_has_symbolic_content "SK 1492" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/323c039b0990>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
@@ -6475,14 +6478,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/5MQ2QT#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary relief of a boy"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: SK 1746" ;
+            crm:P190_has_symbolic_content "SK 1746" ],
+        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347887" ;
             crm:P190_has_symbolic_content "obj-ac:4347887" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698485" ;
-            crm:P190_has_symbolic_content "obj-ha:698485" ],
-        [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: SK 1746" ;
-            crm:P190_has_symbolic_content "SK 1746" ] ;
+            crm:P190_has_symbolic_content "obj-ha:698485" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
         <https://bcdh.uni-bonn.de/n4o/type/72765bcca212>,
@@ -6648,14 +6651,14 @@ Scaling Reference Data: TXT: marker pairs and measured distances in meters; PNG:
 <https://doi.org/10.60507/FK2/5Q848X#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Anthropoid Outer Coffin of a Woman Named Ta-ir-kap (Lid) (ÄM_03_01)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: ÄM 3/01" ;
-            crm:P190_has_symbolic_content "ÄM 3/01" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:779317" ;
             crm:P190_has_symbolic_content "obj-ha:779317" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352764" ;
-            crm:P190_has_symbolic_content "obj-ac:4352764" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4352764" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: ÄM 3/01" ;
+            crm:P190_has_symbolic_content "ÄM 3/01" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -6936,11 +6939,11 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
             rdfs:label "SMB Inventory No.: SK 1708" ;
             crm:P190_has_symbolic_content "SK 1708" ],
         [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698460" ;
-            crm:P190_has_symbolic_content "obj-ha:698460" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4337365" ;
-            crm:P190_has_symbolic_content "obj-ac:4337365" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4337365" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698460" ;
+            crm:P190_has_symbolic_content "obj-ha:698460" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/323c039b0990>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
@@ -7723,11 +7726,11 @@ Dati 3D e rilievo: Matthias Lang, Philippe Pathé (Bonn Center for Digital Human
 <https://doi.org/10.60507/FK2/7BXA4G#object> a crm:E22_Human_Made_Object ;
     rdfs:label "3D Documentation of the Synagogue of Ostia Antica"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "BagIt Group Identifier: Ostia_Synagogue_2023" ;
-            crm:P190_has_symbolic_content "Ostia_Synagogue_2023" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "CARARE HeritageAsset ID: Ostia_Synagogue" ;
-            crm:P190_has_symbolic_content "Ostia_Synagogue" ] ;
+            crm:P190_has_symbolic_content "Ostia_Synagogue" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "BagIt Group Identifier: Ostia_Synagogue_2023" ;
+            crm:P190_has_symbolic_content "Ostia_Synagogue_2023" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300007590>,
         <http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_afff848b> ;
     crm:P46i_forms_part_of <https://bonndata.uni-bonn.de/dataverse/bcdh> ;
@@ -12321,14 +12324,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/DIN7OD#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary relief of Polyxena"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698295" ;
+            crm:P190_has_symbolic_content "obj-ha:698295" ],
+        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: SK 1504" ;
             crm:P190_has_symbolic_content "SK 1504" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4337954" ;
-            crm:P190_has_symbolic_content "obj-ac:4337954" ],
-        [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698295" ;
-            crm:P190_has_symbolic_content "obj-ha:698295" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4337954" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/323c039b0990>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
@@ -12815,14 +12818,14 @@ Central Documentation Package (Bag 1 of 6): 05_Documentation/CARARE_Pestjenfi_AE
 <https://doi.org/10.60507/FK2/DOCDFS#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Middle Coffin of Pestjenfi, Priest of Amun at Karnak (Base) (ÄM_51_02)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: ÄM 51/02" ;
+            crm:P190_has_symbolic_content "ÄM 51/02" ],
+        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898709" ;
             crm:P190_has_symbolic_content "obj-ha:1898709" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352825" ;
-            crm:P190_has_symbolic_content "obj-ac:4352825" ],
-        [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: ÄM 51/02" ;
-            crm:P190_has_symbolic_content "ÄM 51/02" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4352825" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -13709,11 +13712,11 @@ Central Documentation Package (Bag 1 of 6): 05_Documentation/CARARE_Pestjenfi_AE
 <https://doi.org/10.60507/FK2/ECDZND#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Middle Coffin of Pestjenfi, Priest of Amun at Karnak (Lid) (ÄM_51_01)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898708" ;
-            crm:P190_has_symbolic_content "obj-ha:1898708" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: ÄM 51/01" ;
             crm:P190_has_symbolic_content "ÄM 51/01" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898708" ;
+            crm:P190_has_symbolic_content "obj-ha:1898708" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352819" ;
             crm:P190_has_symbolic_content "obj-ac:4352819" ] ;
@@ -16683,14 +16686,14 @@ Scaling Reference Data: TXT: marker pairs and measured distances in meters; PNG:
 <https://doi.org/10.60507/FK2/I9MDEV#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Anthropoid Inner Coffin of a Woman Named Ta-ir-kap (Lid) (ÄM_04_01)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:779867" ;
-            crm:P190_has_symbolic_content "obj-ha:779867" ],
+            rdfs:label "SMB Inventory No.: ÄM 4/01" ;
+            crm:P190_has_symbolic_content "ÄM 4/01" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352781" ;
             crm:P190_has_symbolic_content "obj-ac:4352781" ],
         [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: ÄM 4/01" ;
-            crm:P190_has_symbolic_content "ÄM 4/01" ] ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:779867" ;
+            crm:P190_has_symbolic_content "obj-ha:779867" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -17544,14 +17547,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/IZ79XE#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Stele Giustiniani"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698276" ;
+            crm:P190_has_symbolic_content "obj-ha:698276" ],
+        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: SK 1482" ;
             crm:P190_has_symbolic_content "SK 1482" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347876" ;
-            crm:P190_has_symbolic_content "obj-ac:4347876" ],
-        [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698276" ;
-            crm:P190_has_symbolic_content "obj-ha:698276" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4347876" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/323c039b0990>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
@@ -20480,17 +20483,17 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/CARARE_SK740_Nik
     rdfs:label "Female fragment of the tomb of Nikarete"@en ;
     crm:P10_falls_within <http://vocabs.bcdh.uni-bonn.de/hector_epochs/c_acc34558> ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "Inventory Number: SK 740" ;
-            crm:P190_has_symbolic_content "SK 740" ],
+            rdfs:label "SPK Berlin: https://id.smb.museum/object/699203" ;
+            crm:P190_has_symbolic_content "https://id.smb.museum/object/699203" ],
         [ a crm:E42_Identifier ;
             rdfs:label "iDAI.objects Arachne: https://arachne.dainst.org/entity/1120897" ;
             crm:P190_has_symbolic_content "https://arachne.dainst.org/entity/1120897" ],
         [ a crm:E42_Identifier ;
-            rdfs:label "SPK Berlin: https://id.smb.museum/object/699203" ;
-            crm:P190_has_symbolic_content "https://id.smb.museum/object/699203" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "Heidelberg Accession Index (HAI): https://doi.org/10.11588/diglit.69318#0219" ;
-            crm:P190_has_symbolic_content "https://doi.org/10.11588/diglit.69318#0219" ] ;
+            crm:P190_has_symbolic_content "https://doi.org/10.11588/diglit.69318#0219" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "Inventory Number: SK 740" ;
+            crm:P190_has_symbolic_content "SK 740" ] ;
     crm:P2_has_type <http://n2t.net/ark:/99152/p0z5nvh5rr9>,
         <http://vocabs.bcdh.uni-bonn.de/hector_3d_documentation/concept_70501d55>,
         <http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_9b922858> ;
@@ -21212,77 +21215,36 @@ CARARE_MUT_724_NW1STW_BagIt.tar.gz: Central RFC 8493 BagIt preservation package 
         <https://orcid.org/0000-0002-4464-3310>,
         <https://orcid.org/0000-0003-3047-2722>,
         <https://orcid.org/0009-0007-5717-0173> ;
-    dcterms:description """Overview
-UAV-based digital elevation and multispectral data with vectorization of archaeological features in the Bayan Gol valley, Mongolia.
-
-Digital Authenticity Profile (DAP 1–5)DAP-1: Archaeological landscape and earthwork features in the Bayan Gol valley near Kharkhorin (Övörkhangai Province, Mongolia; Mongol Empire context) exhibiting subtle micro-topography and vegetation anomalies.
-DAP-2: UAV-based aerial RGB and multispectral remote sensing survey conducted on 2022-05-22 to 2022-05-23 (DFG Grant 468897144, University of Bonn & Mongolian Academy of Sciences; MS_imagery_NDVI.zip, 13.27 GB).
-DAP-3: Photogrammetric orthomosaic generation (Bayan_Gol_Ortho.zip, 3.60 GB), digital surface modeling (DSM.zip, 3.13 GB), and GIS archaeological feature vectorization (Vectorization.zip, 305 KB) processed in Agisoft Metashape 2.0.2.
-DAP-4: Radiometrically processed RGB orthophotos and multispectral NDVI vegetation-index rasters preserving environmental reflectance patterns without artificial enhancement.
-DAP-5: Reproducible multi-sensor geospatial archaeological documentation enabling landscape prospection, spatial feature analysis, and longitudinal site monitoring (see LANG_Bayan_Gol_readme.txt).
-
-Associated Files & Preservation PackageBayan_Gol_Ortho.zip (3600.76 MB, MD5 178931b58167…): True-scale orthographic projection / geospatial raster archive.
-DSM.zip (3130.00 MB, MD5 c8ed05ad102b…): True-scale orthographic projection / geospatial raster archive.
-LANG_Bayan_Gol_readme.txt (0.00 MB, MD5 0058fe6b6cff…): Project documentation / README file.
-MS_imagery_NDVI.zip (13274.20 MB, MD5 e25fa5c3f8bd…): True-scale orthographic projection / geospatial raster archive.
-Vectorization.zip (0.31 MB, MD5 66cdf64b3799…): GIS vectorization of archaeological features.
-CARARE_BayanGol_UAV_Survey_BagIt.tar.gz: Central RFC 8493 BagIt preservation package containing XSD-validated CARARE 2.0.6 XML, README.txt, verified BonnData fetch.txt, and cryptographic manifests."""@en ;
+    dcterms:description "UAV-based digital elevation and multispectral data with vectorization of archaeological features in the Bayan Gol valley, Mongolia."@en ;
     dcterms:identifier "doi:10.60507/FK2/NW2NYN" ;
     dcterms:issued "2025-07-29"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by-nc-sa/4.0> ;
     dcterms:publisher <https://d-nb.info/gnd/36150-1> ;
+    dcterms:spatial <https://bcdh.uni-bonn.de/n4o/place/e70598b3662d> ;
     dcterms:subject "Ancient Cultures: Prehistory and World Archaeology [101-01]" ;
     dcterms:title "Bayan Gol Data"@en ;
     crm:P106_is_composed_of <https://doi.org/10.60507/FK2/NW2NYN/0VSHAX>,
-        <https://doi.org/10.60507/FK2/NW2NYN/DTAOYK>,
         <https://doi.org/10.60507/FK2/NW2NYN/ES4EBH>,
-        <https://doi.org/10.60507/FK2/NW2NYN/GOD9BU>,
         <https://doi.org/10.60507/FK2/NW2NYN/J3W2QW>,
         <https://doi.org/10.60507/FK2/NW2NYN/LZEXJK>,
-        <https://doi.org/10.60507/FK2/NW2NYN/PGJ52L>,
-        <https://doi.org/10.60507/FK2/NW2NYN/V26T1Y>,
         <https://doi.org/10.60507/FK2/NW2NYN/ZT17KP> ;
     crm:P138_represents <https://doi.org/10.60507/FK2/NW2NYN#object> ;
-    crm:P3_has_note """Overview
-UAV-based digital elevation and multispectral data with vectorization of archaeological features in the Bayan Gol valley, Mongolia.
-
-Digital Authenticity Profile (DAP 1–5)DAP-1: Archaeological landscape and earthwork features in the Bayan Gol valley near Kharkhorin (Övörkhangai Province, Mongolia; Mongol Empire context) exhibiting subtle micro-topography and vegetation anomalies.
-DAP-2: UAV-based aerial RGB and multispectral remote sensing survey conducted on 2022-05-22 to 2022-05-23 (DFG Grant 468897144, University of Bonn & Mongolian Academy of Sciences; MS_imagery_NDVI.zip, 13.27 GB).
-DAP-3: Photogrammetric orthomosaic generation (Bayan_Gol_Ortho.zip, 3.60 GB), digital surface modeling (DSM.zip, 3.13 GB), and GIS archaeological feature vectorization (Vectorization.zip, 305 KB) processed in Agisoft Metashape 2.0.2.
-DAP-4: Radiometrically processed RGB orthophotos and multispectral NDVI vegetation-index rasters preserving environmental reflectance patterns without artificial enhancement.
-DAP-5: Reproducible multi-sensor geospatial archaeological documentation enabling landscape prospection, spatial feature analysis, and longitudinal site monitoring (see LANG_Bayan_Gol_readme.txt).
-
-Associated Files & Preservation PackageBayan_Gol_Ortho.zip (3600.76 MB, MD5 178931b58167…): True-scale orthographic projection / geospatial raster archive.
-DSM.zip (3130.00 MB, MD5 c8ed05ad102b…): True-scale orthographic projection / geospatial raster archive.
-LANG_Bayan_Gol_readme.txt (0.00 MB, MD5 0058fe6b6cff…): Project documentation / README file.
-MS_imagery_NDVI.zip (13274.20 MB, MD5 e25fa5c3f8bd…): True-scale orthographic projection / geospatial raster archive.
-Vectorization.zip (0.31 MB, MD5 66cdf64b3799…): GIS vectorization of archaeological features.
-CARARE_BayanGol_UAV_Survey_BagIt.tar.gz: Central RFC 8493 BagIt preservation package containing XSD-validated CARARE 2.0.6 XML, README.txt, verified BonnData fetch.txt, and cryptographic manifests."""@en ;
+    crm:P3_has_note "UAV-based digital elevation and multispectral data with vectorization of archaeological features in the Bayan Gol valley, Mongolia."@en ;
     dcat:distribution <https://doi.org/10.60507/FK2/NW2NYN/0VSHAX>,
-        <https://doi.org/10.60507/FK2/NW2NYN/DTAOYK>,
         <https://doi.org/10.60507/FK2/NW2NYN/ES4EBH>,
-        <https://doi.org/10.60507/FK2/NW2NYN/GOD9BU>,
         <https://doi.org/10.60507/FK2/NW2NYN/J3W2QW>,
         <https://doi.org/10.60507/FK2/NW2NYN/LZEXJK>,
-        <https://doi.org/10.60507/FK2/NW2NYN/PGJ52L>,
-        <https://doi.org/10.60507/FK2/NW2NYN/V26T1Y>,
         <https://doi.org/10.60507/FK2/NW2NYN/ZT17KP> ;
-    dcat:keyword "Archaeology",
-        "Bayan Gol",
-        "Digital Surface Model",
-        "Mongol Empire",
+    dcat:keyword "Mongol Empire",
         "Mongolia",
-        "Multispectral Imaging",
-        "NDVI",
-        "Photogrammetry",
-        "Remote Sensing",
-        "UAV" ;
+        "Multispectral imaging",
+        "Remote Sensing" ;
     dcat:landingPage <https://bonndata.uni-bonn.de/dataset.xhtml?persistentId=doi:10.60507/FK2/NW2NYN> .
 
 <https://doi.org/10.60507/FK2/NW2NYN#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Bayan Gol Data"@en ;
-    crm:P2_has_type <http://vocab.getty.edu/aat/300053580> ;
-    crm:P46i_forms_part_of <https://bonndata.uni-bonn.de/dataverse/bayan_gol> .
+    crm:P46i_forms_part_of <https://bonndata.uni-bonn.de/dataverse/bayan_gol> ;
+    crm:P53_has_former_or_current_location <https://bcdh.uni-bonn.de/n4o/place/e70598b3662d> .
 
 <https://doi.org/10.60507/FK2/NW2NYN/0VSHAX> a crmdig:D9_Data_Object,
         dcat:Distribution ;
@@ -21296,18 +21258,6 @@ CARARE_BayanGol_UAV_Survey_BagIt.tar.gz: Central RFC 8493 BagIt preservation pac
     dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/NW2NYN/0VSHAX> ;
     dcat:mediaType "application/zip" .
 
-<https://doi.org/10.60507/FK2/NW2NYN/DTAOYK> a crmdig:D9_Data_Object,
-        dcat:Distribution ;
-    rdfs:label "README.txt" ;
-    dcterms:description "Overview, BonnData File-DOIs, and verified checksums for Bayan Gol Data." ;
-    dcterms:title "README.txt" ;
-    spdx:checksum [ a spdx:Checksum ;
-            spdx:algorithm spdx:checksumAlgorithm_md5 ;
-            spdx:checksumValue "d63349bd3d22387a40f4dfb198c70057"^^xsd:hexBinary ] ;
-    dcat:byteSize "914"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/NW2NYN/DTAOYK> ;
-    dcat:mediaType "text/plain" .
-
 <https://doi.org/10.60507/FK2/NW2NYN/ES4EBH> a crmdig:D9_Data_Object,
         dcat:Distribution ;
     rdfs:label "LANG_Bayan_Gol_readme.txt" ;
@@ -21319,18 +21269,6 @@ CARARE_BayanGol_UAV_Survey_BagIt.tar.gz: Central RFC 8493 BagIt preservation pac
     dcat:byteSize "1942"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/NW2NYN/ES4EBH> ;
     dcat:mediaType "text/plain" .
-
-<https://doi.org/10.60507/FK2/NW2NYN/GOD9BU> a crmdig:D9_Data_Object,
-        dcat:Distribution ;
-    rdfs:label "20261220_CARARE_Bayan_Gol_NW2NYN_v1.xml" ;
-    dcterms:description "CARARE 2.0.6 XML metadata for Bayan Gol Data." ;
-    dcterms:title "20261220_CARARE_Bayan_Gol_NW2NYN_v1.xml" ;
-    spdx:checksum [ a spdx:Checksum ;
-            spdx:algorithm spdx:checksumAlgorithm_md5 ;
-            spdx:checksumValue "69f419df642809ebcddd00e02e157129"^^xsd:hexBinary ] ;
-    dcat:byteSize "9292"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/NW2NYN/GOD9BU> ;
-    dcat:mediaType "application/xml" .
 
 <https://doi.org/10.60507/FK2/NW2NYN/J3W2QW> a crmdig:D9_Data_Object,
         dcat:Distribution ;
@@ -21355,29 +21293,6 @@ CARARE_BayanGol_UAV_Survey_BagIt.tar.gz: Central RFC 8493 BagIt preservation pac
     dcat:byteSize "3129995077"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/NW2NYN/LZEXJK> ;
     dcat:mediaType "application/zip" .
-
-<https://doi.org/10.60507/FK2/NW2NYN/PGJ52L> a crmdig:D9_Data_Object,
-        dcat:Distribution ;
-    rdfs:label "CARARE_BayanGol_UAV_Survey_BagIt.tar.gz" ;
-    dcterms:title "CARARE_BayanGol_UAV_Survey_BagIt.tar.gz" ;
-    spdx:checksum [ a spdx:Checksum ;
-            spdx:algorithm spdx:checksumAlgorithm_md5 ;
-            spdx:checksumValue "08e5ac604b2f26fa5229c5178d44b392"^^xsd:hexBinary ] ;
-    dcat:byteSize "6522"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/NW2NYN/PGJ52L> ;
-    dcat:mediaType "application/gzip" .
-
-<https://doi.org/10.60507/FK2/NW2NYN/V26T1Y> a crmdig:D9_Data_Object,
-        dcat:Distribution ;
-    rdfs:label "CARARE_Bayan_Gol_NW2NYN_BagIt.tar.gz" ;
-    dcterms:description "RFC 8493 BagIt documentation archive for Bayan Gol Data (CARARE 2.0.6 XML, README.txt, fetch.txt)." ;
-    dcterms:title "CARARE_Bayan_Gol_NW2NYN_BagIt.tar.gz" ;
-    spdx:checksum [ a spdx:Checksum ;
-            spdx:algorithm spdx:checksumAlgorithm_md5 ;
-            spdx:checksumValue "2cc3974d47b1b91f0aa573e42777a82a"^^xsd:hexBinary ] ;
-    dcat:byteSize "4326"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/NW2NYN/V26T1Y> ;
-    dcat:mediaType "application/gzip" .
 
 <https://doi.org/10.60507/FK2/NW2NYN/ZT17KP> a crmdig:D9_Data_Object,
         dcat:Distribution ;
@@ -24592,11 +24507,11 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/REPGPR#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary Relief of a Woman with Female Servant, So-called Siren Relief (K 755)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:699219" ;
-            crm:P190_has_symbolic_content "obj-ha:699219" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: SK 755" ;
             crm:P190_has_symbolic_content "SK 755" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:699219" ;
+            crm:P190_has_symbolic_content "obj-ha:699219" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347878" ;
             crm:P190_has_symbolic_content "obj-ac:4347878" ] ;
@@ -25691,55 +25606,26 @@ CARARE_AKM_52_RZOS1H_BagIt.tar.gz: Central RFC 8493 BagIt preservation package c
 <https://doi.org/10.60507/FK2/S6B1DF> a crmdig:D1_Digital_Object,
         dcat:Dataset ;
     dcterms:creator <https://orcid.org/0009-0007-2582-964X> ;
-    dcterms:description """Overview
-HERA is a hybrid virtual reality application developed specifically for use in academic research and teaching. It enables exploration and interaction with three-dimensional historical environments.
-
-Acquisition & Institutional Context
-3D digitization of an object from Bonn Center for Digital Humanities by the Bonn Center for Digital Humanities (BCDH, University of Bonn) using Close-range photogrammetry.
-
-Files & Preservation PackageHERA_EULA.txt (5,569 bytes, DOI: doi:10.60507/FK2/S6B1DF/ABKNY6)
-HERA_LinuxServer.zip (391,832,517 bytes, DOI: doi:10.60507/FK2/S6B1DF/WWIHZZ)
-HERA_SOFTWARE_README_v1.0.txt (7,000 bytes, DOI: doi:10.60507/FK2/S6B1DF/27ALPY)
-HERA_WindowsClient.zip (2,142,614,345 bytes, DOI: doi:10.60507/FK2/S6B1DF/XGDCSI)
-Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-validated CARARE 2.0.6 XML, SHA-256/SHA-512 manifests, and fetch.txt."""@en ;
+    dcterms:description "HERA is a hybrid virtual reality application developed specifically for use in academic research and teaching. It enables exploration and interaction with three-dimensional historical environments."@en ;
     dcterms:identifier "doi:10.60507/FK2/S6B1DF" ;
     dcterms:issued "2026-08-26"^^xsd:date ;
-    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0> ;
     dcterms:publisher <https://d-nb.info/gnd/36150-1> ;
     dcterms:title "HERA - Heritage Environments in Research and Academia"@en ;
     crm:P106_is_composed_of <https://doi.org/10.60507/FK2/S6B1DF/27ALPY>,
-        <https://doi.org/10.60507/FK2/S6B1DF/6JAC2L>,
         <https://doi.org/10.60507/FK2/S6B1DF/ABKNY6>,
-        <https://doi.org/10.60507/FK2/S6B1DF/CZM3I3>,
-        <https://doi.org/10.60507/FK2/S6B1DF/O12TXT>,
         <https://doi.org/10.60507/FK2/S6B1DF/WWIHZZ>,
         <https://doi.org/10.60507/FK2/S6B1DF/XGDCSI> ;
     crm:P138_represents <https://doi.org/10.60507/FK2/S6B1DF#object> ;
-    crm:P3_has_note """Overview
-HERA is a hybrid virtual reality application developed specifically for use in academic research and teaching. It enables exploration and interaction with three-dimensional historical environments.
-
-Acquisition & Institutional Context
-3D digitization of an object from Bonn Center for Digital Humanities by the Bonn Center for Digital Humanities (BCDH, University of Bonn) using Close-range photogrammetry.
-
-Files & Preservation PackageHERA_EULA.txt (5,569 bytes, DOI: doi:10.60507/FK2/S6B1DF/ABKNY6)
-HERA_LinuxServer.zip (391,832,517 bytes, DOI: doi:10.60507/FK2/S6B1DF/WWIHZZ)
-HERA_SOFTWARE_README_v1.0.txt (7,000 bytes, DOI: doi:10.60507/FK2/S6B1DF/27ALPY)
-HERA_WindowsClient.zip (2,142,614,345 bytes, DOI: doi:10.60507/FK2/S6B1DF/XGDCSI)
-Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-validated CARARE 2.0.6 XML, SHA-256/SHA-512 manifests, and fetch.txt."""@en ;
+    crm:P3_has_note "HERA is a hybrid virtual reality application developed specifically for use in academic research and teaching. It enables exploration and interaction with three-dimensional historical environments."@en ;
     dcat:distribution <https://doi.org/10.60507/FK2/S6B1DF/27ALPY>,
-        <https://doi.org/10.60507/FK2/S6B1DF/6JAC2L>,
         <https://doi.org/10.60507/FK2/S6B1DF/ABKNY6>,
-        <https://doi.org/10.60507/FK2/S6B1DF/CZM3I3>,
-        <https://doi.org/10.60507/FK2/S6B1DF/O12TXT>,
         <https://doi.org/10.60507/FK2/S6B1DF/WWIHZZ>,
         <https://doi.org/10.60507/FK2/S6B1DF/XGDCSI> ;
-    dcat:keyword "Photogrammetry",
-        "virtual reality application" ;
+    dcat:keyword "virtual reality application" ;
     dcat:landingPage <https://bonndata.uni-bonn.de/dataset.xhtml?persistentId=doi:10.60507/FK2/S6B1DF> .
 
 <https://doi.org/10.60507/FK2/S6B1DF#object> a crm:E22_Human_Made_Object ;
     rdfs:label "HERA - Heritage Environments in Research and Academia"@en ;
-    crm:P2_has_type <http://vocab.getty.edu/aat/300053580> ;
     crm:P46i_forms_part_of <https://bonndata.uni-bonn.de/dataverse/bcdh> .
 
 <https://doi.org/10.60507/FK2/S6B1DF/27ALPY> a crmdig:D9_Data_Object,
@@ -25753,18 +25639,6 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
     dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/S6B1DF/27ALPY> ;
     dcat:mediaType "text/plain" .
 
-<https://doi.org/10.60507/FK2/S6B1DF/6JAC2L> a crmdig:D9_Data_Object,
-        dcat:Distribution ;
-    rdfs:label "20261220_CARARE_Bonn_Center_for__S6B1DF_v1.xml" ;
-    dcterms:description "CARARE 2.0.6 XML metadata for HERA - Heritage Environments in Research and Academia." ;
-    dcterms:title "20261220_CARARE_Bonn_Center_for__S6B1DF_v1.xml" ;
-    spdx:checksum [ a spdx:Checksum ;
-            spdx:algorithm spdx:checksumAlgorithm_md5 ;
-            spdx:checksumValue "67ec31c115fc284d3e51e41f29cfed09"^^xsd:hexBinary ] ;
-    dcat:byteSize "6700"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/S6B1DF/6JAC2L> ;
-    dcat:mediaType "application/xml" .
-
 <https://doi.org/10.60507/FK2/S6B1DF/ABKNY6> a crmdig:D9_Data_Object,
         dcat:Distribution ;
     rdfs:label "HERA_EULA.txt" ;
@@ -25775,30 +25649,6 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
     dcat:byteSize "5569"^^xsd:nonNegativeInteger ;
     dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/S6B1DF/ABKNY6> ;
     dcat:mediaType "text/plain" .
-
-<https://doi.org/10.60507/FK2/S6B1DF/CZM3I3> a crmdig:D9_Data_Object,
-        dcat:Distribution ;
-    rdfs:label "README.txt" ;
-    dcterms:description "Overview, BonnData File-DOIs, and verified checksums for HERA - Heritage Environments in Research and Academia." ;
-    dcterms:title "README.txt" ;
-    spdx:checksum [ a spdx:Checksum ;
-            spdx:algorithm spdx:checksumAlgorithm_md5 ;
-            spdx:checksumValue "991fb6e5b702414e89ce4163d4fee660"^^xsd:hexBinary ] ;
-    dcat:byteSize "867"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/S6B1DF/CZM3I3> ;
-    dcat:mediaType "text/plain" .
-
-<https://doi.org/10.60507/FK2/S6B1DF/O12TXT> a crmdig:D9_Data_Object,
-        dcat:Distribution ;
-    rdfs:label "CARARE_Bonn_Center_for__S6B1DF_BagIt.tar.gz" ;
-    dcterms:description "RFC 8493 BagIt documentation archive for HERA - Heritage Environments in Research and Academia (CARARE 2.0.6 XML, README.txt, fetch.txt)." ;
-    dcterms:title "CARARE_Bonn_Center_for__S6B1DF_BagIt.tar.gz" ;
-    spdx:checksum [ a spdx:Checksum ;
-            spdx:algorithm spdx:checksumAlgorithm_md5 ;
-            spdx:checksumValue "60cbc0e9e09449af90b66eda911cd4d0"^^xsd:hexBinary ] ;
-    dcat:byteSize "3380"^^xsd:nonNegativeInteger ;
-    dcat:downloadURL <https://bonndata.uni-bonn.de/api/access/datafile/:persistentId?persistentId=doi:10.60507/FK2/S6B1DF/O12TXT> ;
-    dcat:mediaType "application/gzip" .
 
 <https://doi.org/10.60507/FK2/S6B1DF/WWIHZZ> a crmdig:D9_Data_Object,
         dcat:Distribution ;
@@ -27887,14 +27737,14 @@ Central Documentation Package (Bag 1 of 6): 05_Documentation/CARARE_Pestjenfi_AE
 <https://doi.org/10.60507/FK2/U2Y0EV#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Inner Coffin of Pestjenfi, Priest of Amun at Karnak (Base) (ÄM_52_02)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898712" ;
-            crm:P190_has_symbolic_content "obj-ha:1898712" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: ÄM 52/02" ;
             crm:P190_has_symbolic_content "ÄM 52/02" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352838" ;
-            crm:P190_has_symbolic_content "obj-ac:4352838" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4352838" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898712" ;
+            crm:P190_has_symbolic_content "obj-ha:1898712" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -28670,11 +28520,11 @@ Scaling Reference Data: TXT: marker pairs and measured distances in meters; PNG:
 <https://doi.org/10.60507/FK2/UUFXKG#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Canopic Chest for the internal organs of Ta-ir-kap (Lid) (ÄM_06_01)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352804" ;
-            crm:P190_has_symbolic_content "obj-ac:4352804" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:2471568" ;
             crm:P190_has_symbolic_content "obj-ha:2471568" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352804" ;
+            crm:P190_has_symbolic_content "obj-ac:4352804" ],
         [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: ÄM 6/01" ;
             crm:P190_has_symbolic_content "ÄM 6/01" ] ;
@@ -28928,11 +28778,11 @@ Scaling Reference Data: TXT: marker pairs and measured distances in meters; PNG:
 <https://doi.org/10.60507/FK2/VCZ94J#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Mummy of Ta-ir-kap (ÄM_05)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:756604" ;
-            crm:P190_has_symbolic_content "obj-ha:756604" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: ÄM 5" ;
             crm:P190_has_symbolic_content "ÄM 5" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:756604" ;
+            crm:P190_has_symbolic_content "obj-ha:756604" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352795" ;
             crm:P190_has_symbolic_content "obj-ac:4352795" ] ;
@@ -30680,14 +30530,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/XK29JH#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary Lekythos of Euthymache"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347884" ;
-            crm:P190_has_symbolic_content "obj-ac:4347884" ],
+            rdfs:label "SMB Inventory No.: SK 1106" ;
+            crm:P190_has_symbolic_content "SK 1106" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:697995" ;
             crm:P190_has_symbolic_content "obj-ha:697995" ],
         [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: SK 1106" ;
-            crm:P190_has_symbolic_content "SK 1106" ] ;
+            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347884" ;
+            crm:P190_has_symbolic_content "obj-ac:4347884" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300264935>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/59a389f0cbc3>,
@@ -31160,14 +31010,14 @@ Central Documentation Package (Bag 1 of 6): 05_Documentation/CARARE_Pestjenfi_AE
 <https://doi.org/10.60507/FK2/Y33UNU#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Canopic Chest for the internal organs of Pestjenfi (Lid) (ÄM_54_01)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352854" ;
-            crm:P190_has_symbolic_content "obj-ac:4352854" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898714" ;
             crm:P190_has_symbolic_content "obj-ha:1898714" ],
         [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: ÄM 54/01" ;
-            crm:P190_has_symbolic_content "ÄM 54/01" ] ;
+            crm:P190_has_symbolic_content "ÄM 54/01" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352854" ;
+            crm:P190_has_symbolic_content "obj-ac:4352854" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -31910,11 +31760,11 @@ Central Documentation Package (Bag 1 of 6): 05_Documentation/CARARE_Pestjenfi_AE
 <https://doi.org/10.60507/FK2/ZD3VQ3#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Mummy of Pestjenfi, adult male, Priest of Amun in Karnak, with wrappings (ÄM_53)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352845" ;
-            crm:P190_has_symbolic_content "obj-ac:4352845" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: ÄM 53/01" ;
             crm:P190_has_symbolic_content "ÄM 53/01" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352845" ;
+            crm:P190_has_symbolic_content "obj-ac:4352845" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:778826" ;
             crm:P190_has_symbolic_content "obj-ha:778826" ] ;
@@ -32063,14 +31913,14 @@ Central Documentation Package (Bag 1 of 6): 05_Documentation/CARARE_Pestjenfi_AE
 <https://doi.org/10.60507/FK2/ZN7WNU#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Canopic Chest for the internal organs of Pestjenfi (Base) (ÄM_54_02)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: ÄM 54/02" ;
+            crm:P190_has_symbolic_content "ÄM 54/02" ],
+        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352862" ;
             crm:P190_has_symbolic_content "obj-ac:4352862" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898715" ;
-            crm:P190_has_symbolic_content "obj-ha:1898715" ],
-        [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: ÄM 54/02" ;
-            crm:P190_has_symbolic_content "ÄM 54/02" ] ;
+            crm:P190_has_symbolic_content "obj-ha:1898715" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -35889,15 +35739,15 @@ CARARE_AKM_311_ZZDLZE_BagIt.tar.gz: Central RFC 8493 BagIt preservation package 
 <https://bcdh.uni-bonn.de/n4o/software/852125ea445c> a crmdig:D14_Software ;
     rdfs:label "Blender 5.0" .
 
+<http://vocab.getty.edu/aat/300053580> a crm:E55_Type ;
+    rdfs:label "Photogrammetry"@en .
+
 <https://bcdh.uni-bonn.de/n4o/place/82a00463d794> a crm:E53_Place ;
     rdfs:label "Tübingen" .
 
 <https://bonndata.uni-bonn.de/dataverse/mut> a crm:E78_Curated_Holding,
         dcat:DatasetSeries ;
     rdfs:label "Museum Alte Kulturen" .
-
-<http://vocab.getty.edu/aat/300053580> a crm:E55_Type ;
-    rdfs:label "Photogrammetry"@en .
 
 <https://bonndata.uni-bonn.de/dataverse/akm> a crm:E78_Curated_Holding,
         dcat:DatasetSeries ;
