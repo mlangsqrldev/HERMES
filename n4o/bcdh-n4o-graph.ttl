@@ -4906,11 +4906,11 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/19CJEQ#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary relief of a man"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: SK 736" ;
-            crm:P190_has_symbolic_content "SK 736" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:699198" ;
             crm:P190_has_symbolic_content "obj-ha:699198" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: SK 736" ;
+            crm:P190_has_symbolic_content "SK 736" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347881" ;
             crm:P190_has_symbolic_content "obj-ac:4347881" ] ;
@@ -5410,14 +5410,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/2IZ4WS#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary Stele of the Girl Silenis"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698284" ;
+            crm:P190_has_symbolic_content "obj-ha:698284" ],
+        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: SK 1492" ;
             crm:P190_has_symbolic_content "SK 1492" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4337364" ;
-            crm:P190_has_symbolic_content "obj-ac:4337364" ],
-        [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698284" ;
-            crm:P190_has_symbolic_content "obj-ha:698284" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4337364" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/323c039b0990>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
@@ -6478,14 +6478,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/5MQ2QT#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary relief of a boy"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698485" ;
+            crm:P190_has_symbolic_content "obj-ha:698485" ],
+        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: SK 1746" ;
             crm:P190_has_symbolic_content "SK 1746" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347887" ;
-            crm:P190_has_symbolic_content "obj-ac:4347887" ],
-        [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698485" ;
-            crm:P190_has_symbolic_content "obj-ha:698485" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4347887" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
         <https://bcdh.uni-bonn.de/n4o/type/72765bcca212>,
@@ -6654,11 +6654,11 @@ Scaling Reference Data: TXT: marker pairs and measured distances in meters; PNG:
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:779317" ;
             crm:P190_has_symbolic_content "obj-ha:779317" ],
         [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: ÄM 3/01" ;
-            crm:P190_has_symbolic_content "ÄM 3/01" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352764" ;
-            crm:P190_has_symbolic_content "obj-ac:4352764" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4352764" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: ÄM 3/01" ;
+            crm:P190_has_symbolic_content "ÄM 3/01" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -6936,14 +6936,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/5UYAVJ#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Attic funerary relief of Sosias and Kephisodoros"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698460" ;
-            crm:P190_has_symbolic_content "obj-ha:698460" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: SK 1708" ;
             crm:P190_has_symbolic_content "SK 1708" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4337365" ;
-            crm:P190_has_symbolic_content "obj-ac:4337365" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4337365" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698460" ;
+            crm:P190_has_symbolic_content "obj-ha:698460" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/323c039b0990>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
@@ -7726,11 +7726,11 @@ Dati 3D e rilievo: Matthias Lang, Philippe Pathé (Bonn Center for Digital Human
 <https://doi.org/10.60507/FK2/7BXA4G#object> a crm:E22_Human_Made_Object ;
     rdfs:label "3D Documentation of the Synagogue of Ostia Antica"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "BagIt Group Identifier: Ostia_Synagogue_2023" ;
-            crm:P190_has_symbolic_content "Ostia_Synagogue_2023" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "CARARE HeritageAsset ID: Ostia_Synagogue" ;
-            crm:P190_has_symbolic_content "Ostia_Synagogue" ] ;
+            crm:P190_has_symbolic_content "Ostia_Synagogue" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "BagIt Group Identifier: Ostia_Synagogue_2023" ;
+            crm:P190_has_symbolic_content "Ostia_Synagogue_2023" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300007590>,
         <http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_afff848b> ;
     crm:P46i_forms_part_of <https://bonndata.uni-bonn.de/dataverse/bcdh> ;
@@ -12324,14 +12324,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/DIN7OD#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary relief of Polyxena"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4337954" ;
-            crm:P190_has_symbolic_content "obj-ac:4337954" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698295" ;
             crm:P190_has_symbolic_content "obj-ha:698295" ],
         [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: SK 1504" ;
-            crm:P190_has_symbolic_content "SK 1504" ] ;
+            crm:P190_has_symbolic_content "SK 1504" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4337954" ;
+            crm:P190_has_symbolic_content "obj-ac:4337954" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/323c039b0990>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
@@ -12818,14 +12818,14 @@ Central Documentation Package (Bag 1 of 6): 05_Documentation/CARARE_Pestjenfi_AE
 <https://doi.org/10.60507/FK2/DOCDFS#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Middle Coffin of Pestjenfi, Priest of Amun at Karnak (Base) (ÄM_51_02)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352825" ;
-            crm:P190_has_symbolic_content "obj-ac:4352825" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: ÄM 51/02" ;
             crm:P190_has_symbolic_content "ÄM 51/02" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898709" ;
-            crm:P190_has_symbolic_content "obj-ha:1898709" ] ;
+            crm:P190_has_symbolic_content "obj-ha:1898709" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352825" ;
+            crm:P190_has_symbolic_content "obj-ac:4352825" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -13712,14 +13712,14 @@ Central Documentation Package (Bag 1 of 6): 05_Documentation/CARARE_Pestjenfi_AE
 <https://doi.org/10.60507/FK2/ECDZND#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Middle Coffin of Pestjenfi, Priest of Amun at Karnak (Lid) (ÄM_51_01)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: ÄM 51/01" ;
-            crm:P190_has_symbolic_content "ÄM 51/01" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352819" ;
             crm:P190_has_symbolic_content "obj-ac:4352819" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898708" ;
-            crm:P190_has_symbolic_content "obj-ha:1898708" ] ;
+            crm:P190_has_symbolic_content "obj-ha:1898708" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: ÄM 51/01" ;
+            crm:P190_has_symbolic_content "ÄM 51/01" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -16686,14 +16686,14 @@ Scaling Reference Data: TXT: marker pairs and measured distances in meters; PNG:
 <https://doi.org/10.60507/FK2/I9MDEV#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Anthropoid Inner Coffin of a Woman Named Ta-ir-kap (Lid) (ÄM_04_01)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:779867" ;
-            crm:P190_has_symbolic_content "obj-ha:779867" ],
+            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352781" ;
+            crm:P190_has_symbolic_content "obj-ac:4352781" ],
         [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: ÄM 4/01" ;
             crm:P190_has_symbolic_content "ÄM 4/01" ],
         [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352781" ;
-            crm:P190_has_symbolic_content "obj-ac:4352781" ] ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:779867" ;
+            crm:P190_has_symbolic_content "obj-ha:779867" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -17288,14 +17288,14 @@ Scaling Reference Data: TXT: marker pairs and measured distances in meters; PNG:
 <https://doi.org/10.60507/FK2/IVAWMG#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Anthropoid Outer Coffin of a Woman Named Ta-ir-kap (Base) (ÄM_03_02)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: ÄM 3/02" ;
+            crm:P190_has_symbolic_content "ÄM 3/02" ],
+        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352772" ;
             crm:P190_has_symbolic_content "obj-ac:4352772" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:756601" ;
-            crm:P190_has_symbolic_content "obj-ha:756601" ],
-        [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: ÄM 3/02" ;
-            crm:P190_has_symbolic_content "ÄM 3/02" ] ;
+            crm:P190_has_symbolic_content "obj-ha:756601" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -17547,14 +17547,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/IZ79XE#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Stele Giustiniani"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: SK 1482" ;
-            crm:P190_has_symbolic_content "SK 1482" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347876" ;
             crm:P190_has_symbolic_content "obj-ac:4347876" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:698276" ;
-            crm:P190_has_symbolic_content "obj-ha:698276" ] ;
+            crm:P190_has_symbolic_content "obj-ha:698276" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: SK 1482" ;
+            crm:P190_has_symbolic_content "SK 1482" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/323c039b0990>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
@@ -18118,11 +18118,11 @@ Central Documentation Package (Bag 1 of 6): 05_Documentation/CARARE_Pestjenfi_AE
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898711" ;
             crm:P190_has_symbolic_content "obj-ha:1898711" ],
         [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: ÄM 52/01" ;
-            crm:P190_has_symbolic_content "ÄM 52/01" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352832" ;
-            crm:P190_has_symbolic_content "obj-ac:4352832" ] ;
+            crm:P190_has_symbolic_content "obj-ac:4352832" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: ÄM 52/01" ;
+            crm:P190_has_symbolic_content "ÄM 52/01" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -19564,14 +19564,14 @@ Scaling Reference Data: TXT: marker pairs and measured distances in meters; PNG:
 <https://doi.org/10.60507/FK2/LIQ3SG#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Anthropoid Inner Coffin of a Woman Named Ta-ir-kap (Base) (ÄM_04_02)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352788" ;
-            crm:P190_has_symbolic_content "obj-ac:4352788" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:756603" ;
             crm:P190_has_symbolic_content "obj-ha:756603" ],
         [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: ÄM 4/02" ;
-            crm:P190_has_symbolic_content "ÄM 4/02" ] ;
+            crm:P190_has_symbolic_content "ÄM 4/02" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352788" ;
+            crm:P190_has_symbolic_content "obj-ac:4352788" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -20483,17 +20483,17 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/CARARE_SK740_Nik
     rdfs:label "Female fragment of the tomb of Nikarete"@en ;
     crm:P10_falls_within <http://vocabs.bcdh.uni-bonn.de/hector_epochs/c_acc34558> ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "SPK Berlin: https://id.smb.museum/object/699203" ;
-            crm:P190_has_symbolic_content "https://id.smb.museum/object/699203" ],
-        [ a crm:E42_Identifier ;
-            rdfs:label "Inventory Number: SK 740" ;
-            crm:P190_has_symbolic_content "SK 740" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "iDAI.objects Arachne: https://arachne.dainst.org/entity/1120897" ;
             crm:P190_has_symbolic_content "https://arachne.dainst.org/entity/1120897" ],
         [ a crm:E42_Identifier ;
             rdfs:label "Heidelberg Accession Index (HAI): https://doi.org/10.11588/diglit.69318#0219" ;
-            crm:P190_has_symbolic_content "https://doi.org/10.11588/diglit.69318#0219" ] ;
+            crm:P190_has_symbolic_content "https://doi.org/10.11588/diglit.69318#0219" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "SPK Berlin: https://id.smb.museum/object/699203" ;
+            crm:P190_has_symbolic_content "https://id.smb.museum/object/699203" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "Inventory Number: SK 740" ;
+            crm:P190_has_symbolic_content "SK 740" ] ;
     crm:P2_has_type <http://n2t.net/ark:/99152/p0z5nvh5rr9>,
         <http://vocabs.bcdh.uni-bonn.de/hector_3d_documentation/concept_70501d55>,
         <http://vocabs.bcdh.uni-bonn.de/hector_heritage_assets/concept_9b922858> ;
@@ -24507,14 +24507,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/REPGPR#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary Relief of a Woman with Female Servant, So-called Siren Relief (K 755)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: SK 755" ;
-            crm:P190_has_symbolic_content "SK 755" ],
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:699219" ;
+            crm:P190_has_symbolic_content "obj-ha:699219" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347878" ;
             crm:P190_has_symbolic_content "obj-ac:4347878" ],
         [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:699219" ;
-            crm:P190_has_symbolic_content "obj-ha:699219" ] ;
+            rdfs:label "SMB Inventory No.: SK 755" ;
+            crm:P190_has_symbolic_content "SK 755" ] ;
     crm:P2_has_type <https://bcdh.uni-bonn.de/n4o/type/323c039b0990>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/60cba265e739>,
@@ -28523,11 +28523,11 @@ Scaling Reference Data: TXT: marker pairs and measured distances in meters; PNG:
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352804" ;
             crm:P190_has_symbolic_content "obj-ac:4352804" ],
         [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: ÄM 6/01" ;
-            crm:P190_has_symbolic_content "ÄM 6/01" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:2471568" ;
-            crm:P190_has_symbolic_content "obj-ha:2471568" ] ;
+            crm:P190_has_symbolic_content "obj-ha:2471568" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: ÄM 6/01" ;
+            crm:P190_has_symbolic_content "ÄM 6/01" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -28778,14 +28778,14 @@ Scaling Reference Data: TXT: marker pairs and measured distances in meters; PNG:
 <https://doi.org/10.60507/FK2/VCZ94J#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Mummy of Ta-ir-kap (ÄM_05)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: ÄM 5" ;
-            crm:P190_has_symbolic_content "ÄM 5" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352795" ;
             crm:P190_has_symbolic_content "obj-ac:4352795" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:756604" ;
-            crm:P190_has_symbolic_content "obj-ha:756604" ] ;
+            crm:P190_has_symbolic_content "obj-ha:756604" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: ÄM 5" ;
+            crm:P190_has_symbolic_content "ÄM 5" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300262951>,
         <https://bcdh.uni-bonn.de/n4o/type/1d69254cd338>,
@@ -30530,14 +30530,14 @@ Documentation Package: RFC 8493 BagIt archive (03_Documentation/) with XSD-valid
 <https://doi.org/10.60507/FK2/XK29JH#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Funerary Lekythos of Euthymache"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347884" ;
+            crm:P190_has_symbolic_content "obj-ac:4347884" ],
+        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: SK 1106" ;
             crm:P190_has_symbolic_content "SK 1106" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:697995" ;
-            crm:P190_has_symbolic_content "obj-ha:697995" ],
-        [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4347884" ;
-            crm:P190_has_symbolic_content "obj-ac:4347884" ] ;
+            crm:P190_has_symbolic_content "obj-ha:697995" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300264935>,
         <https://bcdh.uni-bonn.de/n4o/type/479d6c5112f7>,
         <https://bcdh.uni-bonn.de/n4o/type/59a389f0cbc3>,
@@ -31010,14 +31010,14 @@ Central Documentation Package (Bag 1 of 6): 05_Documentation/CARARE_Pestjenfi_AE
 <https://doi.org/10.60507/FK2/Y33UNU#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Canopic Chest for the internal organs of Pestjenfi (Lid) (ÄM_54_01)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
+            rdfs:label "SMB Inventory No.: ÄM 54/01" ;
+            crm:P190_has_symbolic_content "ÄM 54/01" ],
+        [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352854" ;
             crm:P190_has_symbolic_content "obj-ac:4352854" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898714" ;
-            crm:P190_has_symbolic_content "obj-ha:1898714" ],
-        [ a crm:E42_Identifier ;
-            rdfs:label "SMB Inventory No.: ÄM 54/01" ;
-            crm:P190_has_symbolic_content "ÄM 54/01" ] ;
+            crm:P190_has_symbolic_content "obj-ha:1898714" ] ;
     crm:P2_has_type <http://vocab.getty.edu/aat/300011914>,
         <http://vocab.getty.edu/aat/300053580>,
         <http://vocab.getty.edu/aat/300197585>,
@@ -31913,11 +31913,11 @@ Central Documentation Package (Bag 1 of 6): 05_Documentation/CARARE_Pestjenfi_AE
 <https://doi.org/10.60507/FK2/ZN7WNU#object> a crm:E22_Human_Made_Object ;
     rdfs:label "Canopic Chest for the internal organs of Pestjenfi (Base) (ÄM_54_02)"@en ;
     crm:P1_is_identified_by [ a crm:E42_Identifier ;
-            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898715" ;
-            crm:P190_has_symbolic_content "obj-ha:1898715" ],
-        [ a crm:E42_Identifier ;
             rdfs:label "SMB Inventory No.: ÄM 54/02" ;
             crm:P190_has_symbolic_content "ÄM 54/02" ],
+        [ a crm:E42_Identifier ;
+            rdfs:label "MuseumPlus / CARARE HeritageAsset ID: obj-ha:1898715" ;
+            crm:P190_has_symbolic_content "obj-ha:1898715" ],
         [ a crm:E42_Identifier ;
             rdfs:label "MuseumPlus / CARARE Activity ID: obj-ac:4352862" ;
             crm:P190_has_symbolic_content "obj-ac:4352862" ] ;
